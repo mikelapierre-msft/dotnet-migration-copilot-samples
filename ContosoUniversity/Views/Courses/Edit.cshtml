@@ -55,13 +55,13 @@
                 {
                     <div class="current-image" style="margin-bottom: 10px;">
                         <p><strong>Current Image:</strong></p>
-                        <img src="@Url.Content(Model.TeachingMaterialImagePath)" alt="Teaching Material" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd; padding: 5px;" />
+                        <img src="@Url.Action("TeachingMaterial", "Courses", new { id = Model.CourseID })" alt="Teaching Material" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd; padding: 5px;" />
+                        @Html.ActionLink("Download", "TeachingMaterial", new { id = Model.CourseID, download = true })
                     </div>
                 }
                 <input type="file" name="teachingMaterialImage" accept="image/*" class="form-control" />
                 <small class="text-muted">Supported formats: JPG, JPEG, PNG, GIF, BMP. Max size: 5MB.</small>
                 @Html.ValidationMessage("teachingMaterialImage", "", new { @class = "text-danger" })
-                @Html.HiddenFor(model => model.TeachingMaterialImagePath)
             </div>
         </div>
 
