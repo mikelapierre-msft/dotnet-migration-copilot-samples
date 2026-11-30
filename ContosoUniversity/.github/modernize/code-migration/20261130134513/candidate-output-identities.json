@@ -1,0 +1,307 @@
+[
+  {
+    "file": "Antlr3.Runtime.dll",
+    "sha256": "8C073BB62EDF517B5476C68197C4742CA921BFAAD423E18C3031D70336A0EC29",
+    "identity": "Antlr3.Runtime, Version=3.4.1.9004, Culture=neutral, PublicKeyToken=eb42632606e9261f"
+  },
+  {
+    "file": "Azure.Core.Amqp.dll",
+    "sha256": "D4C4F77682D90241B3A52169A0FF290AAEF2BAC94A53C4CDA495CE0C46DA198C",
+    "identity": "Azure.Core.Amqp, Version=1.3.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Core.dll",
+    "sha256": "D7C14C5CCB6CF10D7A5A4D214541B6BE1C422DDEC117B20D362EA232FF38B96F",
+    "identity": "Azure.Core, Version=1.40.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Identity.dll",
+    "sha256": "BDE6F7DC6230F5795A08692EA0D4C07B8B278F82765A4D83E976E212C0EAAB52",
+    "identity": "Azure.Identity, Version=1.12.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Messaging.ServiceBus.dll",
+    "sha256": "5D29B5CF640B3DA986BA06B3207CFA6391C161EB53314E8B5322861F6F6E5425",
+    "identity": "Azure.Messaging.ServiceBus, Version=7.17.2.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Security.KeyVault.Secrets.dll",
+    "sha256": "9BA04E218867C13ED9E60E2457E1A3E627A08E8E5A7E19BA06D437A087BFB34F",
+    "identity": "Azure.Security.KeyVault.Secrets, Version=4.6.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Storage.Blobs.dll",
+    "sha256": "5DEF5CD7D2AF419B4772D2101B9B9614EB4D033CB08E5648B8E9FC81CE12B831",
+    "identity": "Azure.Storage.Blobs, Version=12.20.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "Azure.Storage.Common.dll",
+    "sha256": "BE3089C57953B8D277D2120A8F67D5898E2575314590D0694B85170DB84D5AEA",
+    "identity": "Azure.Storage.Common, Version=12.19.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "ContosoUniversity.dll",
+    "sha256": "6FADB88B65D5253DD5A1DF54DF897D504A633D97C910BE758EB170B267FAAB47",
+    "identity": "ContosoUniversity, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+  },
+  {
+    "file": "Microsoft.Azure.Amqp.dll",
+    "sha256": "7DCA762F31BA8A398F2F1ED5B8D8F2201E2D4D74FFE37DF672F211D5AC9EBCC9",
+    "identity": "Microsoft.Azure.Amqp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "Microsoft.Bcl.AsyncInterfaces.dll",
+    "sha256": "32C3234AD06FA47C1D8B13FB01338A24C26ED889971B777A8D6CE8648FF2D080",
+    "identity": "Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll",
+    "sha256": "896EA7319377BF756BD91FD1DB125E68C474080381CB3BD4F04A6B55C1125E44",
+    "identity": "Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "Microsoft.Data.SqlClient.dll",
+    "sha256": "48AC9540F83C1E98BDB14B96A079A485F29E4E3BD45A909818FAD4B1C16D5595",
+    "identity": "Microsoft.Data.SqlClient, Version=2.0.20168.4, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5"
+  },
+  {
+    "file": "Microsoft.Data.SqlClient.SNI.x64.dll",
+    "sha256": "BA3F38CBC739596841D66ABCDACE14BDF2A6969EF164194D1C6000F3949ED8E9",
+    "identity": "native"
+  },
+  {
+    "file": "Microsoft.Data.SqlClient.SNI.x86.dll",
+    "sha256": "217A067D46F87C27FE0C75BBBD70F33DA573963B9F14F35138B26A73D15C988F",
+    "identity": "native"
+  },
+  {
+    "file": "Microsoft.EntityFrameworkCore.Abstractions.dll",
+    "sha256": "4EBF454A7627F57B7C5DB689637695C87E366EFFD931355FFD17688A5F755F85",
+    "identity": "Microsoft.EntityFrameworkCore.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.EntityFrameworkCore.dll",
+    "sha256": "C04B0FAA2E61ECAF70008B92015BC5E5A044D6B2952DDB6AD168FDAE24EE2110",
+    "identity": "Microsoft.EntityFrameworkCore, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.EntityFrameworkCore.Relational.dll",
+    "sha256": "121CD98594C7FB2D0E244202381AE323BE9AA4E7DF8B9986C63CF89F5A3968E7",
+    "identity": "Microsoft.EntityFrameworkCore.Relational, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.EntityFrameworkCore.SqlServer.dll",
+    "sha256": "DA96DD84F06A9FEAC57F02FEF0C1BA4ED6A906DBB2A1763D2EDD870D3BB2B077",
+    "identity": "Microsoft.EntityFrameworkCore.SqlServer, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Caching.Abstractions.dll",
+    "sha256": "EB9F5BCDBC854AA9A9FA5580D88F1EB8CD67829B7C0023B6D483B88984E7C7FD",
+    "identity": "Microsoft.Extensions.Caching.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Caching.Memory.dll",
+    "sha256": "F8ACCA787C4752B49E975309B57E812332023A283365CE8CEB38DF53BD8DB1D2",
+    "identity": "Microsoft.Extensions.Caching.Memory, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Configuration.Abstractions.dll",
+    "sha256": "62BF9B1845BB38FB3988669E5022FD464A1BD085E1B53B97A15A228CCB4F48C9",
+    "identity": "Microsoft.Extensions.Configuration.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Configuration.Binder.dll",
+    "sha256": "ECE90408137CF2F42DB49AC4DC2831026B4F8E26B3A368094BA4E8E3F494AD9F",
+    "identity": "Microsoft.Extensions.Configuration.Binder, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Configuration.dll",
+    "sha256": "939D27837BDF59AD61FBF25A70632EB492BE04E94789DFDA089E2A9D6E117C3D",
+    "identity": "Microsoft.Extensions.Configuration, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+    "sha256": "608E766DED4C51CB631362D900AED1D99323ABAE6735F26BED0C415E7D8F6AF2",
+    "identity": "Microsoft.Extensions.DependencyInjection.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.DependencyInjection.dll",
+    "sha256": "B2E8DC6CC71263DB2B9229DB353EF27C519E37E0FD4BDB86449F2B747F52AEE2",
+    "identity": "Microsoft.Extensions.DependencyInjection, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Logging.Abstractions.dll",
+    "sha256": "B92981E9B98C6D5FB9148A166CCDD1A89320F4543027159B845D1A41D32B0B7A",
+    "identity": "Microsoft.Extensions.Logging.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Logging.dll",
+    "sha256": "9199EB2E0CD9293E287EE55965553A6064D058AD99D65D7BC2DC48E96EA52671",
+    "identity": "Microsoft.Extensions.Logging, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Options.dll",
+    "sha256": "C7493F175E53D1557B8B9F0AC4C5BD8D5096A27D3D9A59983BFD4442B1310B2B",
+    "identity": "Microsoft.Extensions.Options, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Extensions.Primitives.dll",
+    "sha256": "9B3C7F239A2DD1F92EA44E2712170AEF30DEE9165E7B964493B0AA50B9DF6475",
+    "identity": "Microsoft.Extensions.Primitives, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+  },
+  {
+    "file": "Microsoft.Identity.Client.dll",
+    "sha256": "BCAA10EDE80BD7FC552F6C685DD5528A99BEAC2E2A60C5906D979FA6200127C5",
+    "identity": "Microsoft.Identity.Client, Version=4.61.3.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae"
+  },
+  {
+    "file": "Microsoft.Identity.Client.Extensions.Msal.dll",
+    "sha256": "52B8071E17B8944D6C51B5388AA0BCBAB3D1330F99EC341818D709DA36F8A468",
+    "identity": "Microsoft.Identity.Client.Extensions.Msal, Version=4.61.3.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae"
+  },
+  {
+    "file": "Microsoft.IdentityModel.Abstractions.dll",
+    "sha256": "D3265F1CAB1188EBAC29C78E0F114FF3A0B2701C8A2F5442BD4080AFE92519B0",
+    "identity": "Microsoft.IdentityModel.Abstractions, Version=6.35.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "Microsoft.Web.Infrastructure.dll",
+    "sha256": "52A2549DDCDA0B9CA280AB801D67B2EEE8BD4E1868E70F175A2525A1E3988E46",
+    "identity": "Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "netstandard.dll",
+    "sha256": "774384E684B4F5D0D6D77668BB615578E682DF17DE501948C3F53D55220A0D25",
+    "identity": "netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "Newtonsoft.Json.dll",
+    "sha256": "E1E27AF7B07EEEDF5CE71A9255F0422816A6FC5849A483C6714E1B472044FA9D",
+    "identity": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed"
+  },
+  {
+    "file": "System.Buffers.dll",
+    "sha256": "ACCCCFBE45D9F08FFEED9916E37B33E98C65BE012CFFF6E7FA7B67210CE1FEFB",
+    "identity": "System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.ClientModel.dll",
+    "sha256": "A3376615C94A4FA64F01221E852F50B87CFDDCDFBD49F0FF95D39FA417716423",
+    "identity": "System.ClientModel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8"
+  },
+  {
+    "file": "System.Collections.Immutable.dll",
+    "sha256": "B358E6223F09113874BDD77CF201D630D1B4CFB4E6CC8A50C6C21B11F7795CE2",
+    "identity": "System.Collections.Immutable, Version=1.2.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.ComponentModel.Annotations.dll",
+    "sha256": "04113C8549185519F3202790CEB23DF609644872B9C249A56D2BCF59566102C4",
+    "identity": "System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Diagnostics.DiagnosticSource.dll",
+    "sha256": "19BA42737C1C0500373736968F3D15CB7897CB195049FD5F492E6FE1629DAAAB",
+    "identity": "System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.IO.FileSystem.AccessControl.dll",
+    "sha256": "E6026501AD4056FF2F1655B0AFDFE8923BC6E8FBAD67E1E9EF56E3002F49FBB9",
+    "identity": "System.IO.FileSystem.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.IO.Hashing.dll",
+    "sha256": "28A8785B12C096669B7810D41F995B10C088EC955A16BFC46AAABDFBE2B80F23",
+    "identity": "System.IO.Hashing, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Memory.Data.dll",
+    "sha256": "C96801B5F4B0A69186B780FC325BC26C4437F72611EB2D5A14083E776C343DED",
+    "identity": "System.Memory.Data, Version=1.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Memory.dll",
+    "sha256": "8E76318E8B06692ABF7DAB1169D27D15557F7F0A34D36AF6463EFF0FE21213C7",
+    "identity": "System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Numerics.Vectors.dll",
+    "sha256": "1D3EF8698281E7CF7371D1554AFEF5872B39F96C26DA772210A33DA041BA1183",
+    "identity": "System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Runtime.CompilerServices.Unsafe.dll",
+    "sha256": "37768488E8EF45729BC7D9A2677633C6450042975BB96516E186DA6CB9CD0DCF",
+    "identity": "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Security.AccessControl.dll",
+    "sha256": "1FDA491EEBDB19EA0A83CF6C16AB5DD004A1BFDFC845EDE017EBE0945BEB927F",
+    "identity": "System.Security.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Security.Cryptography.ProtectedData.dll",
+    "sha256": "CD96124E4295EBF667624C8598B1CB30E0C7461E238BB6D0E76A83E22F19C148",
+    "identity": "System.Security.Cryptography.ProtectedData, Version=4.0.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Security.Principal.Windows.dll",
+    "sha256": "B4D8E15ADC235D0E858E39B5133E5D00A4BAA8C94F4F39E3B5E791B0F9C0C806",
+    "identity": "System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  },
+  {
+    "file": "System.Text.Encodings.Web.dll",
+    "sha256": "09F7D7E7F98BE4C21C4DBA8C3BE7BF9516DBAE6DDDFB1B827188A9BD874C6724",
+    "identity": "System.Text.Encodings.Web, Version=4.0.5.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Text.Json.dll",
+    "sha256": "D2608254043E5B19F6E8335569FC2DD72AE4CE11A3DF0D3F1425AC158DF93237",
+    "identity": "System.Text.Json, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Threading.Tasks.Extensions.dll",
+    "sha256": "4F81FFD0DC7204DB75AFC35EA4291769B07C440592F28894260EEA76626A23C6",
+    "identity": "System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+  },
+  {
+    "file": "System.Web.Helpers.dll",
+    "sha256": "90E1D71B1C2D1613395DF0C226E159A30A2B8D8795AE82D72EEC3E138101BDDC",
+    "identity": "System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.Mvc.dll",
+    "sha256": "D4072EF03693A6544A4838083A2CAB2AEB7997D593378ADC5DA3CE52913E8F62",
+    "identity": "System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.Optimization.dll",
+    "sha256": "321B29486A5C3195574552AD05DBA2199572DB3A3BA3952BD1EE768CC3F8CEDD",
+    "identity": "System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.Razor.dll",
+    "sha256": "0A66030AFDA0C793EE7A955DCF9A89BD94625B907E2B9E063EF1192A14FA1964",
+    "identity": "System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.WebPages.Deployment.dll",
+    "sha256": "63421258E8921126AFFB7129BA37F8FBDE108E435343663FF941396CA1615B2D",
+    "identity": "System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.WebPages.dll",
+    "sha256": "13B6BCAF3BC39CCE563D78264B261D1EED3D719DFDCF84991B69FCDBE3DFD458",
+    "identity": "System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "System.Web.WebPages.Razor.dll",
+    "sha256": "FCAEFE91C8315A52ABAC5103AB6C21B12A01272FB632851720ADD7565A06E158",
+    "identity": "System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  {
+    "file": "WebGrease.dll",
+    "sha256": "BBE6B3B04A07561F362FFBCB7B20DCE1FA30090394E3F7FD32541FCB80FFD29D",
+    "identity": "WebGrease, Version=1.5.2.14234, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  }
+]

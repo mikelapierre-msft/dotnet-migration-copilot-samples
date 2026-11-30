@@ -1,16 +1,28 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using ContosoUniversity.Data;
 using ContosoUniversity.Models.SchoolViewModels;
+using ContosoUniversity.Services;
 
 namespace ContosoUniversity.Controllers
 {
     public class HomeController : BaseController
     {
-        public ActionResult Index()
+        private readonly IDemoBannerService demoBanner;
+
+        public HomeController() : this(new DemoBannerService()) { }
+
+        public HomeController(IDemoBannerService demoBanner)
         {
-            return View();
+            this.demoBanner = demoBanner ?? throw new System.ArgumentNullException(nameof(demoBanner));
+        }
+
+        public async Task<ActionResult> Index(CancellationToken cancellationToken)
+        {
+            return View(await demoBanner.ReadAsync(cancellationToken));
         }
 
         public ActionResult About()

@@ -1,0 +1,28 @@
+$ErrorActionPreference='Stop'
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$evidence=Join-Path $root '.github\modernize\code-migration\20261130134513'
+$sandbox=Join-Path $env:TEMP 'contoso-task003-checks'
+[IO.Directory]::CreateDirectory($sandbox) | Out-Null
+$references=@()
+foreach($dll in (Get-ChildItem "$root\bin" -File -Filter '*.dll')) {
+    try {[void][Reflection.AssemblyName]::GetAssemblyName($dll.FullName)}
+    catch [BadImageFormatException] {continue}
+    [IO.File]::Copy($dll.FullName,(Join-Path $sandbox $dll.Name),$true)
+    if($dll.Name -notmatch '^(ContosoUniversity|Microsoft\.EntityFrameworkCore).*\.dll$') {$references+="/r:$($dll.FullName)"}
+}
+$runtime=([xml][IO.File]::ReadAllText("$root\Web.config")).configuration.runtime.OuterXml
+[IO.File]::WriteAllText("$sandbox\DemoBannerChecks.exe.config",("<configuration>"+$runtime+"</configuration>"))
+$compiler='C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\Roslyn\csc.exe'
+$sources=@("$PSScriptRoot\DemoBannerChecks.cs","$root\Services\DemoBannerService.cs",
+    "$root\Services\AzureClientConfiguration.cs","$root\Services\TeachingMaterialReference.cs",
+    "$root\Controllers\HomeController.cs","$root\Models\SchoolViewModels\EnrollmentDateGroup.cs")
+$compile=@(& $compiler /nologo /target:exe /define:TRACE /langversion:latest "/out:$sandbox\DemoBannerChecks.exe" /r:System.Configuration.dll /r:System.ComponentModel.DataAnnotations.dll /r:System.Web.dll /r:System.Web.Extensions.dll /r:System.Web.Abstractions.dll /r:System.Web.Routing.dll /r:System.Xml.Linq.dll /r:System.Net.Http.dll @references @sources 2>&1)
+$exit=$LASTEXITCODE
+[IO.File]::WriteAllLines("$evidence\banner-compile.log",[string[]]$compile)
+$compile | Write-Output
+if($exit) {exit $exit}
+$output=@(& "$sandbox\DemoBannerChecks.exe" $root 2>&1)
+$exit=$LASTEXITCODE
+[IO.File]::WriteAllLines("$evidence\banner-checks.log",[string[]]$output)
+$output | Write-Output
+exit $exit

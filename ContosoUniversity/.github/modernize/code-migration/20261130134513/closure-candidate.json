@@ -1,0 +1,1951 @@
+{
+  "target": "net48",
+  "mode": "candidate",
+  "explicitPinCount": 65,
+  "nodeCount": 70,
+  "edgeCount": 112,
+  "issueCount": 9,
+  "unexpandedCount": 4,
+  "nodes": [
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Antlr",
+      "version": "3.4.1.9004",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\antlr\\3.4.1.9004\\antlr.nuspec",
+      "nuspecSHA256": "8914DBF62CA86B95E18E21B86910578E2B55EBF21D0F34BC3F49EC3A8BA5029A",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net472",
+      "installed": true,
+      "id": "Azure.Core",
+      "version": "1.40.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\azure.core\\1.40.0\\azure.core.nuspec",
+      "nuspecSHA256": "1C86103A9BBC7CEDF73391095E8E72A634269D6DE8C4D206E3445A53FD986675",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Core.Amqp",
+      "version": "1.3.0",
+      "nuspec": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity\\packages\\Azure.Core.Amqp.1.3.0\\Azure.Core.Amqp.nuspec",
+      "nuspecSHA256": "C6782F05531A802CEB8A9FDDAFF7D3369CB9256EB561A607A43F373304906365",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Identity",
+      "version": "1.12.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\azure.identity\\1.12.0\\azure.identity.nuspec",
+      "nuspecSHA256": "D3FDD657C5068701D43B7FB281E2D93BAC03E0B344D86DBF78CA659CD12397E8",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Messaging.ServiceBus",
+      "version": "7.17.2",
+      "nuspec": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity\\packages\\Azure.Messaging.ServiceBus.7.17.2\\Azure.Messaging.ServiceBus.nuspec",
+      "nuspecSHA256": "CB8B1B4F3E7467B78329557585E57CDA89211F2563C052B900C51AC7CAD54494",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Security.KeyVault.Secrets",
+      "version": "4.6.0",
+      "nuspec": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity\\packages\\Azure.Security.KeyVault.Secrets.4.6.0\\Azure.Security.KeyVault.Secrets.nuspec",
+      "nuspecSHA256": "E73799250EE3D6B122A452D8A7FE27E9577C630D019086C9608C6FF8DFD44DBF",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Storage.Blobs",
+      "version": "12.20.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\azure.storage.blobs\\12.20.0\\azure.storage.blobs.nuspec",
+      "nuspecSHA256": "D8C6903F62CD56EBE8CE310394C99828D97F00F48F7D8525EB236CB8922A0C57",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Azure.Storage.Common",
+      "version": "12.19.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\azure.storage.common\\12.19.0\\azure.storage.common.nuspec",
+      "nuspecSHA256": "0AEE7BAE518F6A7EA4134EB3969F126585F3C9289F7A74B7F3878EB7350E1851",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "bootstrap",
+      "version": "5.3.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\bootstrap\\5.3.3\\bootstrap.nuspec",
+      "nuspecSHA256": "7E3446AA07102170B063283ACE16997F76CF2927BA4582C3254F0685D1E203C3",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "jQuery",
+      "version": "3.7.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\jquery\\3.7.1\\jquery.nuspec",
+      "nuspecSHA256": "E56377F74DB91A91D94F03D851E1B3D4BCB28EF053BD48EECCB30022EF49FC47",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "jQuery.Validation",
+      "version": "1.21.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\jquery.validation\\1.21.0\\jquery.validation.nuspec",
+      "nuspecSHA256": "E214CD4A34F8EC83CEC4859DF7227A5F3BCC19C7ED1DD4810B999CB395FF407E",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.AspNet.Mvc",
+      "version": "5.2.9",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.aspnet.mvc\\5.2.9\\microsoft.aspnet.mvc.nuspec",
+      "nuspecSHA256": "82C94B8ACCEBF55BAC0E642CE5D51C4C33D7A33F6118935027F107ACD1DC981D",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.AspNet.Razor",
+      "version": "3.2.9",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.aspnet.razor\\3.2.9\\microsoft.aspnet.razor.nuspec",
+      "nuspecSHA256": "16B6475AC6CB1ED427C4E45077C012FED9234941147E1629F76BA5057CFA9E31",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.AspNet.Web.Optimization",
+      "version": "1.1.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.aspnet.web.optimization\\1.1.3\\microsoft.aspnet.web.optimization.nuspec",
+      "nuspecSHA256": "DE12E9262158D4DF4809817C59ECC5D01EB8A681CF162029372BA75AD4C20C39",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.AspNet.WebPages",
+      "version": "3.2.9",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.aspnet.webpages\\3.2.9\\microsoft.aspnet.webpages.nuspec",
+      "nuspecSHA256": "3C1E171EDC625A613D3407111626C13AF26449C09BFE212B535D5328907FEB8A",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net45",
+      "installed": true,
+      "id": "Microsoft.Azure.Amqp",
+      "version": "2.6.4",
+      "nuspec": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity\\packages\\Microsoft.Azure.Amqp.2.6.4\\Microsoft.Azure.Amqp.nuspec",
+      "nuspecSHA256": "ABDEEACD04D504F880A8F92030E13DDF8BC71C651E89D3C5549133630FEA3404",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "1.1.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\1.1.1\\microsoft.bcl.asyncinterfaces.nuspec",
+      "nuspecSHA256": "50D63BEEFBD661903D7FC53F0B5D99D9C499AF4C27D4662078CEBFF78CD1DA21",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "Microsoft.Bcl.HashCode",
+      "version": "1.1.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.bcl.hashcode\\1.1.1\\microsoft.bcl.hashcode.nuspec",
+      "nuspecSHA256": "02403B9BA6B8DB960D3D1BA49B069B2D38299523FFB66BAABEBC9468743D2DEB",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.CodeDom.Providers.DotNetCompilerPlatform",
+      "version": "2.0.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.codedom.providers.dotnetcompilerplatform\\2.0.1\\microsoft.codedom.providers.dotnetcompilerplatform.nuspec",
+      "nuspecSHA256": "42ECC779D9A9B5C90ACC9FD7377BEF70E0774E139E19B312997B0CD998EA37F5",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net46",
+      "installed": true,
+      "id": "Microsoft.Data.SqlClient",
+      "version": "2.1.4",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.data.sqlclient\\2.1.4\\microsoft.data.sqlclient.nuspec",
+      "nuspecSHA256": "52503A07253C0E22E6BF33F9DDEDC174E410B263595BDE895E08AA856054D4B5",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.Data.SqlClient.SNI.runtime",
+      "version": "2.1.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.data.sqlclient.sni.runtime\\2.1.1\\microsoft.data.sqlclient.sni.runtime.nuspec",
+      "nuspecSHA256": "2D7DAB8A81DCC52DCEB84ACE9C3FF2C4AADD3820F148890EE4D559E0105F0A89",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore\\3.1.32\\microsoft.entityframeworkcore.nuspec",
+      "nuspecSHA256": "7E62CDC97325ECFC3FFE2DA0B121B927E858ADEB6EB12D4DBDA2284F8A90A30E",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore.Abstractions",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\3.1.32\\microsoft.entityframeworkcore.abstractions.nuspec",
+      "nuspecSHA256": "FE9786753BD22CF05B2AE1E6D5EF9D12A275309D3EAB5BD2EBE9B612A13AAAD3",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore.Analyzers",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\3.1.32\\microsoft.entityframeworkcore.analyzers.nuspec",
+      "nuspecSHA256": "D75FAA7C182511DFCD8EDB97B25AC633EF9AFB5CE51AB4BBAC1E23CD535275DE",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\3.1.32\\microsoft.entityframeworkcore.relational.nuspec",
+      "nuspecSHA256": "BDD31AB07FA7F81A23F702AFADDB5DA3823F21139B78ED6459F9B2302D35E3A1",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\3.1.32\\microsoft.entityframeworkcore.sqlserver.nuspec",
+      "nuspecSHA256": "62975A540DE0355958A594CF997AAF3DA10763FA23B29BC617C5CB43182133E4",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.EntityFrameworkCore.Tools",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\3.1.32\\microsoft.entityframeworkcore.tools.nuspec",
+      "nuspecSHA256": "64EC7E1E765A60ECBE60516892129526A01DE805124D01E46C634684EF861CA8",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Caching.Abstractions",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\3.1.32\\microsoft.extensions.caching.abstractions.nuspec",
+      "nuspecSHA256": "E381AA6690942AA8B656B29A527E0094B2FC5880861F892D07C173B5C7CD3D4B",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Caching.Memory",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.caching.memory\\3.1.32\\microsoft.extensions.caching.memory.nuspec",
+      "nuspecSHA256": "564A46FFBBA089F59BE49D22B6D29EBE5D98588D6E9C45EFA0E381FA2EB10748",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Configuration",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.configuration\\3.1.32\\microsoft.extensions.configuration.nuspec",
+      "nuspecSHA256": "BE2985407015D47A156E181BCA4171726147BF8CFDF00EDC4CCC4BEA197C68D0",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\3.1.32\\microsoft.extensions.configuration.abstractions.nuspec",
+      "nuspecSHA256": "D0F7A79B51611FBA49C052E00232EF2D698B7FE27F4AC2AC766A65035663102E",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Configuration.Binder",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.configuration.binder\\3.1.32\\microsoft.extensions.configuration.binder.nuspec",
+      "nuspecSHA256": "29D0B1403249DB8F57DDC8A8506625F8E32CE8803DD4539384A38E5E9CE8CDFA",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "Microsoft.Extensions.DependencyInjection",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\3.1.32\\microsoft.extensions.dependencyinjection.nuspec",
+      "nuspecSHA256": "EDF7C9337897444D2B956550BA5AF5F6A3EE081AB6F714DBF23F3468CBB02DCB",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\3.1.32\\microsoft.extensions.dependencyinjection.abstractions.nuspec",
+      "nuspecSHA256": "4132DCEBC1029A0B463540307F62BA0C7DD9CF9B6A0E42C2BF4BB05AADC37CC7",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Logging",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.logging\\3.1.32\\microsoft.extensions.logging.nuspec",
+      "nuspecSHA256": "B177B92E72ECE6797C722204744EDF1FA3B3987352D392475E946C83A5E5788B",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\3.1.32\\microsoft.extensions.logging.abstractions.nuspec",
+      "nuspecSHA256": "D5924508D32A3CC16BC012A394076221EBCE15F9C4EDD56A10A71A03D0C2E0AD",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Options",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.options\\3.1.32\\microsoft.extensions.options.nuspec",
+      "nuspecSHA256": "4BBB07DCF73CD8C79D9022BEF7BC1E5BBC6647C97166D80A0AB5BFF1B89BF537",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Extensions.Primitives",
+      "version": "3.1.32",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.extensions.primitives\\3.1.32\\microsoft.extensions.primitives.nuspec",
+      "nuspecSHA256": "EFD0C4663AC413299CA463598AE2FACE32E5C938207EEBA9EB3C9176EFB63A85",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net462",
+      "installed": true,
+      "id": "Microsoft.Identity.Client",
+      "version": "4.61.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.identity.client\\4.61.3\\microsoft.identity.client.nuspec",
+      "nuspecSHA256": "D0D78F4ED1E0B40E27EE88AB1A8C8821BF64C19595431E0A6AB1817C141CEAE0",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "Microsoft.Identity.Client.Extensions.Msal",
+      "version": "4.61.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.identity.client.extensions.msal\\4.61.3\\microsoft.identity.client.extensions.msal.nuspec",
+      "nuspecSHA256": "2C38103A2628274CAEE9D40472E8961BA34A113C1D7DD1F1D1AC14676E526E41",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net472",
+      "installed": true,
+      "id": "Microsoft.IdentityModel.Abstractions",
+      "version": "6.35.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.identitymodel.abstractions\\6.35.0\\microsoft.identitymodel.abstractions.nuspec",
+      "nuspecSHA256": "8D1718C51429E55CD8097A869A9F7BC971B62E65359D6029AEA138059A8F45FF",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.jQuery.Unobtrusive.Validation",
+      "version": "4.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.jquery.unobtrusive.validation\\4.0.0\\microsoft.jquery.unobtrusive.validation.nuspec",
+      "nuspecSHA256": "C38722463BA2BEC019A03516F1D9422AE5DD9A993A5F15894C72AB78B3482463",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.Web.Infrastructure",
+      "version": "2.0.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.web.infrastructure\\2.0.1\\microsoft.web.infrastructure.nuspec",
+      "nuspecSHA256": "943975C6E86BCCFF13FA6A537A8AEAFA9330DAF8BD8111038992CD0BD9043946",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Modernizr",
+      "version": "2.6.2",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\modernizr\\2.6.2\\modernizr.nuspec",
+      "nuspecSHA256": "73AE82BB73186A91E69DD3F584AA4B77D0EE08366D62E70788338A21B3F88D2F",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "NETStandard.Library",
+      "version": "2.0.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\netstandard.library\\2.0.3\\netstandard.library.nuspec",
+      "nuspecSHA256": "BE3EB47978BC0DCFF6109C6706BFEE6315792DCB83DC6C59998F9CCC4E1AB270",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net45",
+      "installed": true,
+      "id": "Newtonsoft.Json",
+      "version": "13.0.3",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.nuspec",
+      "nuspecSHA256": "64AEFFCA22289EEB3BD32CBE72722AC878D2EADCEE9F8885F17DAA2E8357C518",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Buffers",
+      "version": "4.5.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.nuspec",
+      "nuspecSHA256": "353A5C2810BFB22DE50B87616F426D4D2C8AAC2040802C68E2CAADEDBFE66B8E",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "netstandard2.0",
+      "installed": true,
+      "id": "System.ClientModel",
+      "version": "1.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.clientmodel\\1.0.0\\system.clientmodel.nuspec",
+      "nuspecSHA256": "0CD8DDE085FEBA0CC1BDF67892595B3DE4C9B9AB4987862FE6BFD7923BAA6B9F",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Collections.Immutable",
+      "version": "1.7.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.collections.immutable\\1.7.1\\system.collections.immutable.nuspec",
+      "nuspecSHA256": "F7D509E25FE0C43F5B7845D9BF46F42CC3F0F3CC4D1FF68B4C0B5AC587940F4B",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.ComponentModel.Annotations",
+      "version": "4.7.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.componentmodel.annotations\\4.7.0\\system.componentmodel.annotations.nuspec",
+      "nuspecSHA256": "10D7ABAF3FFBA4AF2F7C1A995DD4D74A1226A0053E1F2E8FCA17150FD965805C",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Diagnostics.DiagnosticSource",
+      "version": "6.0.1",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.diagnostics.diagnosticsource\\6.0.1\\system.diagnostics.diagnosticsource.nuspec",
+      "nuspecSHA256": "A7B013CD6FAD8353A2774769259E783C9B1D88C0193335A98E58513CDFEBDFD7",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.IO.FileSystem.AccessControl",
+      "version": "5.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.io.filesystem.accesscontrol\\5.0.0\\system.io.filesystem.accesscontrol.nuspec",
+      "nuspecSHA256": "C18048E5FDD724B939C3F5A6FB710313BA3097C7C567F90804E650AB021737FB",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.IO.Hashing",
+      "version": "6.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.io.hashing\\6.0.0\\system.io.hashing.nuspec",
+      "nuspecSHA256": "60881E58A2F457C37BAA649CD128037CD0BA56323C19A26BBFFEC1A40D874B95",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Memory",
+      "version": "4.5.4",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.memory\\4.5.4\\system.memory.nuspec",
+      "nuspecSHA256": "B58115244A5D8817C65017D55B2D3A4EDE57FEB1A0F55AB4A70493A23460EA89",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Memory.Data",
+      "version": "1.0.2",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.memory.data\\1.0.2\\system.memory.data.nuspec",
+      "nuspecSHA256": "9176D729F4BEAFEE86B42A12E449075D59C482F460CF47E7384C7CE9CC1B673B",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net46",
+      "installed": true,
+      "id": "System.Numerics.Vectors",
+      "version": "4.5.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.nuspec",
+      "nuspecSHA256": "E88AA01F9C9F763F66D643FC093EB3FA885141847F61FAC13C2A9AD7A60A29E9",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Runtime.CompilerServices.Unsafe",
+      "version": "6.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.nuspec",
+      "nuspecSHA256": "EDACCFD50EEBADF418188DB5A19CB7B24C887FBBC638F2E4D402FF94BBCC14DC",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Security.AccessControl",
+      "version": "5.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.security.accesscontrol\\5.0.0\\system.security.accesscontrol.nuspec",
+      "nuspecSHA256": "04E2207FEC8B7AE888C3CA0CD759D38888966211F67B276F78BE03D414FF20B8",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Security.Cryptography.ProtectedData",
+      "version": "4.7.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.7.0\\system.security.cryptography.protecteddata.nuspec",
+      "nuspecSHA256": "B6E7A6DAE6A4ADEEE12A1C7C8D28DF8CECD14FF25FFD98BA91D6A3B63D86ADEF",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Security.Principal.Windows",
+      "version": "5.0.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.security.principal.windows\\5.0.0\\system.security.principal.windows.nuspec",
+      "nuspecSHA256": "ED55220555995A78DD6D708CF9BAC9A86F6D93589CD427EF501C87DDBCBF5E83",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Text.Encodings.Web",
+      "version": "4.7.2",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.text.encodings.web\\4.7.2\\system.text.encodings.web.nuspec",
+      "nuspecSHA256": "3556C96CA3BECEA28C6FECFA3E81668099FB4833E83AE21EE35C9885BEA8FF51",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Text.Json",
+      "version": "4.7.2",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.text.json\\4.7.2\\system.text.json.nuspec",
+      "nuspecSHA256": "C5B58035722756D2913530833E813F454BF0892EED154C2A5B1BDF959A013A6C",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net461",
+      "installed": true,
+      "id": "System.Threading.Tasks.Extensions",
+      "version": "4.5.4",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.nuspec",
+      "nuspecSHA256": "942BD07AA8206C8A2B4923DFE013FD617B28D89130EEBABC802D86491BF2FC6F",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "net47",
+      "installed": true,
+      "id": "System.ValueTuple",
+      "version": "4.5.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\system.valuetuple\\4.5.0\\system.valuetuple.nuspec",
+      "nuspecSHA256": "1A18B7BD0AE23A29017093FBFFA3773AA91F7626449DD590A8C6DFBB5A0E8C68",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "WebGrease",
+      "version": "1.5.2",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\webgrease\\1.5.2\\webgrease.nuspec",
+      "nuspecSHA256": "DFFC17F5CAB8A910E4512E119E5365846EAAE93B529D8676714442486E098711",
+      "nupkgPresent": true,
+      "pinned": true
+    },
+    {
+      "pinned": false,
+      "missing": true,
+      "version": "2.1.1",
+      "unexpanded": true,
+      "id": "Microsoft.Data.SqlClient.SNI"
+    },
+    {
+      "pinned": false,
+      "missing": true,
+      "version": "6.8.0",
+      "unexpanded": true,
+      "id": "Microsoft.IdentityModel.Protocols.OpenIdConnect"
+    },
+    {
+      "pinned": false,
+      "missing": true,
+      "version": "6.8.0",
+      "unexpanded": true,
+      "id": "Microsoft.IdentityModel.JsonWebTokens"
+    },
+    {
+      "pinned": false,
+      "missing": true,
+      "version": "3.1.32",
+      "unexpanded": true,
+      "id": "Microsoft.EntityFrameworkCore.Design"
+    },
+    {
+      "group": "ungrouped",
+      "installed": true,
+      "id": "Microsoft.NETCore.Platforms",
+      "version": "1.1.0",
+      "nuspec": "C:\\Users\\milapier\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.nuspec",
+      "nuspecSHA256": "20FA15A4509E2DFF05D0BF2FC1F9EC4F59DD948F2C327E7F92D7C12CE3414B88",
+      "nupkgPresent": true,
+      "pinned": false
+    }
+  ],
+  "edges": [
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "1.1.1",
+      "fromVersion": "1.40.0",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "range": "1.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "1.0.0",
+      "fromVersion": "1.40.0",
+      "to": "System.ClientModel",
+      "range": "1.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "6.0.1",
+      "fromVersion": "1.40.0",
+      "to": "System.Diagnostics.DiagnosticSource",
+      "range": "6.0.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "1.0.2",
+      "fromVersion": "1.40.0",
+      "to": "System.Memory.Data",
+      "range": "1.0.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "4.5.0",
+      "fromVersion": "1.40.0",
+      "to": "System.Numerics.Vectors",
+      "range": "4.5.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "4.7.2",
+      "fromVersion": "1.40.0",
+      "to": "System.Text.Encodings.Web",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "4.7.2",
+      "fromVersion": "1.40.0",
+      "to": "System.Text.Json",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core",
+      "pin": "4.5.4",
+      "fromVersion": "1.40.0",
+      "to": "System.Threading.Tasks.Extensions",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core.Amqp",
+      "pin": "2.6.4",
+      "fromVersion": "1.3.0",
+      "to": "Microsoft.Azure.Amqp",
+      "range": "2.6.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core.Amqp",
+      "pin": "4.5.4",
+      "fromVersion": "1.3.0",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Core.Amqp",
+      "pin": "1.0.2",
+      "fromVersion": "1.3.0",
+      "to": "System.Memory.Data",
+      "range": "1.0.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "1.40.0",
+      "fromVersion": "1.12.0",
+      "to": "Azure.Core",
+      "range": "1.40.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.61.3",
+      "fromVersion": "1.12.0",
+      "to": "Microsoft.Identity.Client",
+      "range": "4.61.3"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.61.3",
+      "fromVersion": "1.12.0",
+      "to": "Microsoft.Identity.Client.Extensions.Msal",
+      "range": "4.61.3"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.5.4",
+      "fromVersion": "1.12.0",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.7.0",
+      "fromVersion": "1.12.0",
+      "to": "System.Security.Cryptography.ProtectedData",
+      "range": "4.7.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.7.2",
+      "fromVersion": "1.12.0",
+      "to": "System.Text.Json",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Identity",
+      "pin": "4.5.4",
+      "fromVersion": "1.12.0",
+      "to": "System.Threading.Tasks.Extensions",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Messaging.ServiceBus",
+      "pin": "1.40.0",
+      "fromVersion": "7.17.2",
+      "to": "Azure.Core",
+      "range": "1.37.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Messaging.ServiceBus",
+      "pin": "1.3.0",
+      "fromVersion": "7.17.2",
+      "to": "Azure.Core.Amqp",
+      "range": "1.3.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Messaging.ServiceBus",
+      "pin": "2.6.4",
+      "fromVersion": "7.17.2",
+      "to": "Microsoft.Azure.Amqp",
+      "range": "2.6.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Messaging.ServiceBus",
+      "pin": "1.1.1",
+      "fromVersion": "7.17.2",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "range": "1.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Messaging.ServiceBus",
+      "pin": "1.0.2",
+      "fromVersion": "7.17.2",
+      "to": "System.Memory.Data",
+      "range": "1.0.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Security.KeyVault.Secrets",
+      "pin": "1.40.0",
+      "fromVersion": "4.6.0",
+      "to": "Azure.Core",
+      "range": "1.37.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Security.KeyVault.Secrets",
+      "pin": "4.5.4",
+      "fromVersion": "4.6.0",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Security.KeyVault.Secrets",
+      "pin": "4.7.2",
+      "fromVersion": "4.6.0",
+      "to": "System.Text.Json",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Security.KeyVault.Secrets",
+      "pin": "4.5.4",
+      "fromVersion": "4.6.0",
+      "to": "System.Threading.Tasks.Extensions",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Storage.Blobs",
+      "pin": "12.19.0",
+      "fromVersion": "12.20.0",
+      "to": "Azure.Storage.Common",
+      "range": "12.19.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Storage.Blobs",
+      "pin": "4.7.2",
+      "fromVersion": "12.20.0",
+      "to": "System.Text.Json",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Storage.Common",
+      "pin": "1.40.0",
+      "fromVersion": "12.19.0",
+      "to": "Azure.Core",
+      "range": "1.39.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Azure.Storage.Common",
+      "pin": "6.0.0",
+      "fromVersion": "12.19.0",
+      "to": "System.IO.Hashing",
+      "range": "6.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "jQuery.Validation",
+      "pin": "3.7.1",
+      "fromVersion": "1.21.0",
+      "to": "jQuery",
+      "range": "1.4.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.Mvc",
+      "pin": "3.2.9",
+      "fromVersion": "5.2.9",
+      "to": "Microsoft.AspNet.WebPages",
+      "range": "[3.2.9, 3.3.0)"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.Mvc",
+      "pin": "3.2.9",
+      "fromVersion": "5.2.9",
+      "to": "Microsoft.AspNet.Razor",
+      "range": "[3.2.9, 3.3.0)"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.Web.Optimization",
+      "pin": "2.0.1",
+      "fromVersion": "1.1.3",
+      "to": "Microsoft.Web.Infrastructure",
+      "range": "1.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.Web.Optimization",
+      "pin": "1.5.2",
+      "fromVersion": "1.1.3",
+      "to": "WebGrease",
+      "range": "1.5.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.WebPages",
+      "pin": "2.0.1",
+      "fromVersion": "3.2.9",
+      "to": "Microsoft.Web.Infrastructure",
+      "range": "1.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.AspNet.WebPages",
+      "pin": "3.2.9",
+      "fromVersion": "3.2.9",
+      "to": "Microsoft.AspNet.Razor",
+      "range": "[3.2.9, 3.3.0)"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Bcl.AsyncInterfaces",
+      "pin": "4.5.4",
+      "fromVersion": "1.1.1",
+      "to": "System.Threading.Tasks.Extensions",
+      "range": "4.5.4"
+    },
+    {
+      "valid": false,
+      "fromPinned": true,
+      "from": "Microsoft.Data.SqlClient",
+      "pin": null,
+      "fromVersion": "2.1.4",
+      "to": "Microsoft.Data.SqlClient.SNI",
+      "range": "2.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Data.SqlClient",
+      "pin": "4.61.3",
+      "fromVersion": "2.1.4",
+      "to": "Microsoft.Identity.Client",
+      "range": "4.21.1"
+    },
+    {
+      "valid": false,
+      "fromPinned": true,
+      "from": "Microsoft.Data.SqlClient",
+      "pin": null,
+      "fromVersion": "2.1.4",
+      "to": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+      "range": "6.8.0"
+    },
+    {
+      "valid": false,
+      "fromPinned": true,
+      "from": "Microsoft.Data.SqlClient",
+      "pin": null,
+      "fromVersion": "2.1.4",
+      "to": "Microsoft.IdentityModel.JsonWebTokens",
+      "range": "6.8.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.EntityFrameworkCore.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.EntityFrameworkCore.Analyzers",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "1.1.1",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "range": "1.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "1.1.1",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Bcl.HashCode",
+      "range": "1.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Caching.Memory",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.DependencyInjection",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Logging",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "1.7.1",
+      "fromVersion": "3.1.32",
+      "to": "System.Collections.Immutable",
+      "range": "1.7.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "4.7.0",
+      "fromVersion": "3.1.32",
+      "to": "System.ComponentModel.Annotations",
+      "range": "4.7.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore",
+      "pin": "6.0.1",
+      "fromVersion": "3.1.32",
+      "to": "System.Diagnostics.DiagnosticSource",
+      "range": "4.7.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore.Relational",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.EntityFrameworkCore",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore.SqlServer",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.EntityFrameworkCore.Relational",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore.SqlServer",
+      "pin": "2.1.4",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Data.SqlClient",
+      "range": "1.1.3"
+    },
+    {
+      "valid": false,
+      "fromPinned": true,
+      "from": "Microsoft.EntityFrameworkCore.Tools",
+      "pin": null,
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.EntityFrameworkCore.Design",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Caching.Abstractions",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Primitives",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Caching.Memory",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Caching.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Caching.Memory",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Caching.Memory",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Logging.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Caching.Memory",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Options",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Configuration",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Configuration.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Configuration.Abstractions",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Primitives",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Configuration.Binder",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Configuration",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.DependencyInjection",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.DependencyInjection",
+      "pin": "1.1.1",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "range": "1.1.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Logging",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Configuration.Binder",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Logging",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.DependencyInjection",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Logging",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Logging.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Logging",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Options",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Options",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Options",
+      "pin": "3.1.32",
+      "fromVersion": "3.1.32",
+      "to": "Microsoft.Extensions.Primitives",
+      "range": "3.1.32"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Options",
+      "pin": "4.7.0",
+      "fromVersion": "3.1.32",
+      "to": "System.ComponentModel.Annotations",
+      "range": "4.7.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Primitives",
+      "pin": "4.5.4",
+      "fromVersion": "3.1.32",
+      "to": "System.Memory",
+      "range": "4.5.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Extensions.Primitives",
+      "pin": "6.0.0",
+      "fromVersion": "3.1.32",
+      "to": "System.Runtime.CompilerServices.Unsafe",
+      "range": "4.7.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Identity.Client",
+      "pin": "6.35.0",
+      "fromVersion": "4.61.3",
+      "to": "Microsoft.IdentityModel.Abstractions",
+      "range": "6.35.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Identity.Client",
+      "pin": "6.0.1",
+      "fromVersion": "4.61.3",
+      "to": "System.Diagnostics.DiagnosticSource",
+      "range": "6.0.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Identity.Client.Extensions.Msal",
+      "pin": "4.61.3",
+      "fromVersion": "4.61.3",
+      "to": "Microsoft.Identity.Client",
+      "range": "4.61.3"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Identity.Client.Extensions.Msal",
+      "pin": "5.0.0",
+      "fromVersion": "4.61.3",
+      "to": "System.IO.FileSystem.AccessControl",
+      "range": "5.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.Identity.Client.Extensions.Msal",
+      "pin": "4.7.0",
+      "fromVersion": "4.61.3",
+      "to": "System.Security.Cryptography.ProtectedData",
+      "range": "4.5.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.jQuery.Unobtrusive.Validation",
+      "pin": "3.7.1",
+      "fromVersion": "4.0.0",
+      "to": "jQuery",
+      "range": "1.8.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "Microsoft.jQuery.Unobtrusive.Validation",
+      "pin": "1.21.0",
+      "fromVersion": "4.0.0",
+      "to": "jQuery.Validation",
+      "range": "1.8.0.1"
+    },
+    {
+      "valid": false,
+      "fromPinned": true,
+      "from": "NETStandard.Library",
+      "pin": null,
+      "fromVersion": "2.0.3",
+      "to": "Microsoft.NETCore.Platforms",
+      "range": "1.1.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.ClientModel",
+      "pin": "1.0.2",
+      "fromVersion": "1.0.0",
+      "to": "System.Memory.Data",
+      "range": "1.0.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.ClientModel",
+      "pin": "4.7.2",
+      "fromVersion": "1.0.0",
+      "to": "System.Text.Json",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Collections.Immutable",
+      "pin": "4.5.4",
+      "fromVersion": "1.7.1",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Diagnostics.DiagnosticSource",
+      "pin": "6.0.0",
+      "fromVersion": "6.0.1",
+      "to": "System.Runtime.CompilerServices.Unsafe",
+      "range": "6.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Diagnostics.DiagnosticSource",
+      "pin": "4.5.4",
+      "fromVersion": "6.0.1",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.IO.FileSystem.AccessControl",
+      "pin": "5.0.0",
+      "fromVersion": "5.0.0",
+      "to": "System.Security.AccessControl",
+      "range": "5.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.IO.FileSystem.AccessControl",
+      "pin": "5.0.0",
+      "fromVersion": "5.0.0",
+      "to": "System.Security.Principal.Windows",
+      "range": "5.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.IO.Hashing",
+      "pin": "4.5.1",
+      "fromVersion": "6.0.0",
+      "to": "System.Buffers",
+      "range": "4.5.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.IO.Hashing",
+      "pin": "4.5.4",
+      "fromVersion": "6.0.0",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Memory",
+      "pin": "4.5.1",
+      "fromVersion": "4.5.4",
+      "to": "System.Buffers",
+      "range": "4.5.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Memory",
+      "pin": "4.5.0",
+      "fromVersion": "4.5.4",
+      "to": "System.Numerics.Vectors",
+      "range": "4.5.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Memory",
+      "pin": "6.0.0",
+      "fromVersion": "4.5.4",
+      "to": "System.Runtime.CompilerServices.Unsafe",
+      "range": "4.5.3"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Memory.Data",
+      "pin": "4.7.2",
+      "fromVersion": "1.0.2",
+      "to": "System.Text.Encodings.Web",
+      "range": "4.7.2"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Memory.Data",
+      "pin": "4.7.2",
+      "fromVersion": "1.0.2",
+      "to": "System.Text.Json",
+      "range": "4.6.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Security.AccessControl",
+      "pin": "5.0.0",
+      "fromVersion": "5.0.0",
+      "to": "System.Security.Principal.Windows",
+      "range": "5.0.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Encodings.Web",
+      "pin": "4.5.1",
+      "fromVersion": "4.7.2",
+      "to": "System.Buffers",
+      "range": "4.5.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Encodings.Web",
+      "pin": "4.5.4",
+      "fromVersion": "4.7.2",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "1.1.1",
+      "fromVersion": "4.7.2",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "range": "1.1.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.5.1",
+      "fromVersion": "4.7.2",
+      "to": "System.Buffers",
+      "range": "4.5.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.5.4",
+      "fromVersion": "4.7.2",
+      "to": "System.Memory",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.5.0",
+      "fromVersion": "4.7.2",
+      "to": "System.Numerics.Vectors",
+      "range": "4.5.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "6.0.0",
+      "fromVersion": "4.7.2",
+      "to": "System.Runtime.CompilerServices.Unsafe",
+      "range": "4.7.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.7.2",
+      "fromVersion": "4.7.2",
+      "to": "System.Text.Encodings.Web",
+      "range": "4.7.1"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.5.4",
+      "fromVersion": "4.7.2",
+      "to": "System.Threading.Tasks.Extensions",
+      "range": "4.5.4"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Text.Json",
+      "pin": "4.5.0",
+      "fromVersion": "4.7.2",
+      "to": "System.ValueTuple",
+      "range": "4.5.0"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "System.Threading.Tasks.Extensions",
+      "pin": "6.0.0",
+      "fromVersion": "4.5.4",
+      "to": "System.Runtime.CompilerServices.Unsafe",
+      "range": "4.5.3"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "WebGrease",
+      "pin": "3.4.1.9004",
+      "fromVersion": "1.5.2",
+      "to": "Antlr",
+      "range": "3.4.1.9004"
+    },
+    {
+      "valid": true,
+      "fromPinned": true,
+      "from": "WebGrease",
+      "pin": "13.0.3",
+      "fromVersion": "1.5.2",
+      "to": "Newtonsoft.Json",
+      "range": "5.0.4"
+    }
+  ],
+  "issues": [
+    "Microsoft.Data.SqlClient 2.1.4 -> Microsoft.Data.SqlClient.SNI 2.1.1; selected=",
+    "Microsoft.Data.SqlClient 2.1.4 -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0; selected=",
+    "Microsoft.Data.SqlClient 2.1.4 -> Microsoft.IdentityModel.JsonWebTokens 6.8.0; selected=",
+    "Microsoft.EntityFrameworkCore.Tools 3.1.32 -> Microsoft.EntityFrameworkCore.Design 3.1.32; selected=",
+    "NETStandard.Library 2.0.3 -> Microsoft.NETCore.Platforms 1.1.0; selected=",
+    "Missing local nuspec/payload: Microsoft.Data.SqlClient.SNI 2.1.1",
+    "Missing local nuspec/payload: Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0",
+    "Missing local nuspec/payload: Microsoft.IdentityModel.JsonWebTokens 6.8.0",
+    "Missing local nuspec/payload: Microsoft.EntityFrameworkCore.Design 3.1.32"
+  ],
+  "hintPaths": [
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Web.Infrastructure.2.0.1\\lib\\net40\\Microsoft.Web.Infrastructure.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.WebPages.3.2.9\\lib\\net45\\System.Web.Helpers.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.Mvc.5.2.9\\lib\\net45\\System.Web.Mvc.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.Web.Optimization.1.1.3\\lib\\net40\\System.Web.Optimization.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.Razor.3.2.9\\lib\\net45\\System.Web.Razor.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.WebPages.3.2.9\\lib\\net45\\System.Web.WebPages.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.WebPages.3.2.9\\lib\\net45\\System.Web.WebPages.Deployment.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.AspNet.WebPages.3.2.9\\lib\\net45\\System.Web.WebPages.Razor.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Newtonsoft.Json.13.0.3\\lib\\net45\\Newtonsoft.Json.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\WebGrease.1.5.2\\lib\\WebGrease.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Antlr.3.4.1.9004\\lib\\Antlr3.Runtime.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.EntityFrameworkCore.3.1.32\\lib\\netstandard2.0\\Microsoft.EntityFrameworkCore.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.EntityFrameworkCore.Abstractions.3.1.32\\lib\\netstandard2.0\\Microsoft.EntityFrameworkCore.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.EntityFrameworkCore.SqlServer.3.1.32\\lib\\netstandard2.0\\Microsoft.EntityFrameworkCore.SqlServer.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.EntityFrameworkCore.Relational.3.1.32\\lib\\netstandard2.0\\Microsoft.EntityFrameworkCore.Relational.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Data.SqlClient.2.1.4\\lib\\net46\\Microsoft.Data.SqlClient.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Bcl.AsyncInterfaces.1.1.1\\lib\\netstandard2.0\\Microsoft.Bcl.AsyncInterfaces.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Threading.Tasks.Extensions.4.5.4\\lib\\net461\\System.Threading.Tasks.Extensions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.DependencyInjection.Abstractions.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.DependencyInjection.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.DependencyInjection.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Caching.Abstractions.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Caching.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Caching.Memory.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Caching.Memory.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Configuration.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Configuration.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Configuration.Abstractions.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Configuration.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Configuration.Binder.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Configuration.Binder.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Logging.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Logging.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Logging.Abstractions.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Logging.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Options.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Options.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Extensions.Primitives.3.1.32\\lib\\netstandard2.0\\Microsoft.Extensions.Primitives.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Diagnostics.DiagnosticSource.6.0.1\\lib\\net461\\System.Diagnostics.DiagnosticSource.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Collections.Immutable.1.7.1\\lib\\netstandard2.0\\System.Collections.Immutable.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.ComponentModel.Annotations.4.7.0\\lib\\net461\\System.ComponentModel.Annotations.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Identity.Client.4.61.3\\lib\\net462\\Microsoft.Identity.Client.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Core.1.40.0\\lib\\net472\\Azure.Core.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Identity.1.12.0\\lib\\netstandard2.0\\Azure.Identity.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Messaging.ServiceBus.7.17.2\\lib\\netstandard2.0\\Azure.Messaging.ServiceBus.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Security.KeyVault.Secrets.4.6.0\\lib\\netstandard2.0\\Azure.Security.KeyVault.Secrets.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Core.Amqp.1.3.0\\lib\\netstandard2.0\\Azure.Core.Amqp.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Azure.Amqp.2.6.4\\lib\\net45\\Microsoft.Azure.Amqp.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Storage.Blobs.12.20.0\\lib\\netstandard2.0\\Azure.Storage.Blobs.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Azure.Storage.Common.12.19.0\\lib\\netstandard2.0\\Azure.Storage.Common.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.Identity.Client.Extensions.Msal.4.61.3\\lib\\netstandard2.0\\Microsoft.Identity.Client.Extensions.Msal.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.IdentityModel.Abstractions.6.35.0\\lib\\net472\\Microsoft.IdentityModel.Abstractions.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Buffers.4.5.1\\lib\\net461\\System.Buffers.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.ClientModel.1.0.0\\lib\\netstandard2.0\\System.ClientModel.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.IO.FileSystem.AccessControl.5.0.0\\lib\\net461\\System.IO.FileSystem.AccessControl.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.IO.Hashing.6.0.0\\lib\\net461\\System.IO.Hashing.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Memory.4.5.4\\lib\\net461\\System.Memory.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Memory.Data.1.0.2\\lib\\net461\\System.Memory.Data.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Numerics.Vectors.4.5.0\\lib\\net46\\System.Numerics.Vectors.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Runtime.CompilerServices.Unsafe.6.0.0\\lib\\net461\\System.Runtime.CompilerServices.Unsafe.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Security.AccessControl.5.0.0\\lib\\net461\\System.Security.AccessControl.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Security.Cryptography.ProtectedData.4.7.0\\lib\\net461\\System.Security.Cryptography.ProtectedData.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Security.Principal.Windows.5.0.0\\lib\\net461\\System.Security.Principal.Windows.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Text.Encodings.Web.4.7.2\\lib\\net461\\System.Text.Encodings.Web.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\System.Text.Json.4.7.2\\lib\\net461\\System.Text.Json.dll"
+    },
+    {
+      "exists": true,
+      "path": "packages\\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\\lib\\net45\\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll"
+    }
+  ],
+  "note": "Unpinned nodes use declared minimum ONLY to enumerate missing obligations, never as installed/resolved versions. All applicable groups are selected for actual net48 using NuGet FrameworkReducer. Every pin is a root; no first-error termination."
+}

@@ -1,0 +1,528 @@
+{
+  "task": "003-transform-key-vault-demobanner",
+  "status": "complete-local-offline",
+  "sessionId": "c41c2159-bcc1-4adc-a48e-82001e9786b4",
+  "branch": "modernize/dotnet-20261130171430",
+  "baselineCommit": "5b56b3e9b59323545db81a93b94efb11460c3405",
+  "implementation": "Direct Azure.Security.KeyVault.Secrets4.6.0 SecretClient.GetSecretAsync for DemoBanner only; normal Razor encoding; shared explicit MI/isolated CLI; safe unavailable states;3s network/5s total cancellation; no substitution/fallback/write/enumeration.",
+  "build": {
+    "tool": "required build wrapper succeeded, then exact Windows MSBuild Release Rebuild",
+    "MSB3247": 0,
+    "warnings": 0,
+    "MSB3277": 0,
+    "errors": 0,
+    "exitCode": 0
+  },
+  "checks": {
+    "signatures": 596,
+    "unionAndPreservation": 544,
+    "sharedConsumers": 11,
+    "banner": 512,
+    "failed": 0,
+    "blob": 178,
+    "notificationsSendANDReceive": 311,
+    "isolated": 73
+  },
+  "original": {
+    "pins": 45,
+    "nodes": 50,
+    "edges": 56,
+    "unresolved": 14
+  },
+  "preTask003": {
+    "pins": 64,
+    "nodes": 69,
+    "edges": 108,
+    "unresolved": 9
+  },
+  "candidate": {
+    "pins": 65,
+    "nodes": 70,
+    "edges": 112,
+    "unresolved": 9
+  },
+  "fullChangedSDKUnion": {
+    "pins": 28,
+    "privateAssemblies": 27,
+    "satisfiedRanges": 62,
+    "roots": [
+      "Azure.Core",
+      "Azure.Core.Amqp",
+      "Azure.Identity",
+      "Azure.Messaging.ServiceBus",
+      "Azure.Security.KeyVault.Secrets",
+      "Azure.Storage.Blobs",
+      "Azure.Storage.Common",
+      "Microsoft.Azure.Amqp",
+      "Microsoft.Identity.Client",
+      "Microsoft.Identity.Client.Extensions.Msal",
+      "Microsoft.IdentityModel.Abstractions",
+      "System.ClientModel",
+      "System.Diagnostics.DiagnosticSource",
+      "System.IO.FileSystem.AccessControl",
+      "System.IO.Hashing",
+      "System.Memory.Data",
+      "System.Runtime.CompilerServices.Unsafe",
+      "System.Security.AccessControl",
+      "System.Security.Cryptography.ProtectedData",
+      "System.Security.Principal.Windows",
+      "System.Text.Encodings.Web",
+      "System.Text.Json",
+      "System.ValueTuple"
+    ],
+    "resolvedAssemblyEdges": 148,
+    "unresolvedIntroduced": 0,
+    "rangeViolations": 0,
+    "assets": [
+      {
+        "outputHashMatches": true,
+        "sha256": "D7C14C5CCB6CF10D7A5A4D214541B6BE1C422DDEC117B20D362EA232FF38B96F",
+        "identity": "Azure.Core, Version=1.40.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "1.40.0",
+        "libGroup": "net472",
+        "assembly": "Azure.Core",
+        "dependencyGroup": "net472",
+        "package": "Azure.Core"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "D4C4F77682D90241B3A52169A0FF290AAEF2BAC94A53C4CDA495CE0C46DA198C",
+        "identity": "Azure.Core.Amqp, Version=1.3.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "1.3.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Core.Amqp",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Core.Amqp"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "BDE6F7DC6230F5795A08692EA0D4C07B8B278F82765A4D83E976E212C0EAAB52",
+        "identity": "Azure.Identity, Version=1.12.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "1.12.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Identity",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Identity"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "5D29B5CF640B3DA986BA06B3207CFA6391C161EB53314E8B5322861F6F6E5425",
+        "identity": "Azure.Messaging.ServiceBus, Version=7.17.2.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "7.17.2",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Messaging.ServiceBus",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Messaging.ServiceBus"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "9BA04E218867C13ED9E60E2457E1A3E627A08E8E5A7E19BA06D437A087BFB34F",
+        "identity": "Azure.Security.KeyVault.Secrets, Version=4.6.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "4.6.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Security.KeyVault.Secrets",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Security.KeyVault.Secrets"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "5DEF5CD7D2AF419B4772D2101B9B9614EB4D033CB08E5648B8E9FC81CE12B831",
+        "identity": "Azure.Storage.Blobs, Version=12.20.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "12.20.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Storage.Blobs",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Storage.Blobs"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "BE3089C57953B8D277D2120A8F67D5898E2575314590D0694B85170DB84D5AEA",
+        "identity": "Azure.Storage.Common, Version=12.19.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "12.19.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "Azure.Storage.Common",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Azure.Storage.Common"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "7DCA762F31BA8A398F2F1ED5B8D8F2201E2D4D74FFE37DF672F211D5AC9EBCC9",
+        "identity": "Microsoft.Azure.Amqp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35",
+        "version": "2.6.4",
+        "libGroup": "net45",
+        "assembly": "Microsoft.Azure.Amqp",
+        "dependencyGroup": "net45",
+        "package": "Microsoft.Azure.Amqp"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "32C3234AD06FA47C1D8B13FB01338A24C26ED889971B777A8D6CE8648FF2D080",
+        "identity": "Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "1.1.1",
+        "libGroup": "netstandard2.0",
+        "assembly": "Microsoft.Bcl.AsyncInterfaces",
+        "dependencyGroup": "net461",
+        "package": "Microsoft.Bcl.AsyncInterfaces"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "BCAA10EDE80BD7FC552F6C685DD5528A99BEAC2E2A60C5906D979FA6200127C5",
+        "identity": "Microsoft.Identity.Client, Version=4.61.3.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae",
+        "version": "4.61.3",
+        "libGroup": "net462",
+        "assembly": "Microsoft.Identity.Client",
+        "dependencyGroup": "net462",
+        "package": "Microsoft.Identity.Client"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "52B8071E17B8944D6C51B5388AA0BCBAB3D1330F99EC341818D709DA36F8A468",
+        "identity": "Microsoft.Identity.Client.Extensions.Msal, Version=4.61.3.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae",
+        "version": "4.61.3",
+        "libGroup": "netstandard2.0",
+        "assembly": "Microsoft.Identity.Client.Extensions.Msal",
+        "dependencyGroup": "netstandard2.0",
+        "package": "Microsoft.Identity.Client.Extensions.Msal"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "D3265F1CAB1188EBAC29C78E0F114FF3A0B2701C8A2F5442BD4080AFE92519B0",
+        "identity": "Microsoft.IdentityModel.Abstractions, Version=6.35.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35",
+        "version": "6.35.0",
+        "libGroup": "net472",
+        "assembly": "Microsoft.IdentityModel.Abstractions",
+        "dependencyGroup": "net472",
+        "package": "Microsoft.IdentityModel.Abstractions"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "ACCCCFBE45D9F08FFEED9916E37B33E98C65BE012CFFF6E7FA7B67210CE1FEFB",
+        "identity": "System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "4.5.1",
+        "libGroup": "net461",
+        "assembly": "System.Buffers",
+        "dependencyGroup": "net461",
+        "package": "System.Buffers"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "A3376615C94A4FA64F01221E852F50B87CFDDCDFBD49F0FF95D39FA417716423",
+        "identity": "System.ClientModel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8",
+        "version": "1.0.0",
+        "libGroup": "netstandard2.0",
+        "assembly": "System.ClientModel",
+        "dependencyGroup": "netstandard2.0",
+        "package": "System.ClientModel"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "19BA42737C1C0500373736968F3D15CB7897CB195049FD5F492E6FE1629DAAAB",
+        "identity": "System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "6.0.1",
+        "libGroup": "net461",
+        "assembly": "System.Diagnostics.DiagnosticSource",
+        "dependencyGroup": "net461",
+        "package": "System.Diagnostics.DiagnosticSource"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "E6026501AD4056FF2F1655B0AFDFE8923BC6E8FBAD67E1E9EF56E3002F49FBB9",
+        "identity": "System.IO.FileSystem.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "5.0.0",
+        "libGroup": "net461",
+        "assembly": "System.IO.FileSystem.AccessControl",
+        "dependencyGroup": "net461",
+        "package": "System.IO.FileSystem.AccessControl"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "28A8785B12C096669B7810D41F995B10C088EC955A16BFC46AAABDFBE2B80F23",
+        "identity": "System.IO.Hashing, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "6.0.0",
+        "libGroup": "net461",
+        "assembly": "System.IO.Hashing",
+        "dependencyGroup": "net461",
+        "package": "System.IO.Hashing"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "8E76318E8B06692ABF7DAB1169D27D15557F7F0A34D36AF6463EFF0FE21213C7",
+        "identity": "System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "4.5.4",
+        "libGroup": "net461",
+        "assembly": "System.Memory",
+        "dependencyGroup": "net461",
+        "package": "System.Memory"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "C96801B5F4B0A69186B780FC325BC26C4437F72611EB2D5A14083E776C343DED",
+        "identity": "System.Memory.Data, Version=1.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "1.0.2",
+        "libGroup": "net461",
+        "assembly": "System.Memory.Data",
+        "dependencyGroup": "net461",
+        "package": "System.Memory.Data"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "1D3EF8698281E7CF7371D1554AFEF5872B39F96C26DA772210A33DA041BA1183",
+        "identity": "System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "4.5.0",
+        "libGroup": "net46",
+        "assembly": "System.Numerics.Vectors",
+        "dependencyGroup": "net46",
+        "package": "System.Numerics.Vectors"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "37768488E8EF45729BC7D9A2677633C6450042975BB96516E186DA6CB9CD0DCF",
+        "identity": "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "6.0.0",
+        "libGroup": "net461",
+        "assembly": "System.Runtime.CompilerServices.Unsafe",
+        "dependencyGroup": "net461",
+        "package": "System.Runtime.CompilerServices.Unsafe"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "1FDA491EEBDB19EA0A83CF6C16AB5DD004A1BFDFC845EDE017EBE0945BEB927F",
+        "identity": "System.Security.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "5.0.0",
+        "libGroup": "net461",
+        "assembly": "System.Security.AccessControl",
+        "dependencyGroup": "net461",
+        "package": "System.Security.AccessControl"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "CD96124E4295EBF667624C8598B1CB30E0C7461E238BB6D0E76A83E22F19C148",
+        "identity": "System.Security.Cryptography.ProtectedData, Version=4.0.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "4.7.0",
+        "libGroup": "net461",
+        "assembly": "System.Security.Cryptography.ProtectedData",
+        "dependencyGroup": "net461",
+        "package": "System.Security.Cryptography.ProtectedData"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "B4D8E15ADC235D0E858E39B5133E5D00A4BAA8C94F4F39E3B5E791B0F9C0C806",
+        "identity": "System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "version": "5.0.0",
+        "libGroup": "net461",
+        "assembly": "System.Security.Principal.Windows",
+        "dependencyGroup": "net461",
+        "package": "System.Security.Principal.Windows"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "09F7D7E7F98BE4C21C4DBA8C3BE7BF9516DBAE6DDDFB1B827188A9BD874C6724",
+        "identity": "System.Text.Encodings.Web, Version=4.0.5.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "4.7.2",
+        "libGroup": "net461",
+        "assembly": "System.Text.Encodings.Web",
+        "dependencyGroup": "net461",
+        "package": "System.Text.Encodings.Web"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "D2608254043E5B19F6E8335569FC2DD72AE4CE11A3DF0D3F1425AC158DF93237",
+        "identity": "System.Text.Json, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "4.7.2",
+        "libGroup": "net461",
+        "assembly": "System.Text.Json",
+        "dependencyGroup": "net461",
+        "package": "System.Text.Json"
+      },
+      {
+        "outputHashMatches": true,
+        "sha256": "4F81FFD0DC7204DB75AFC35EA4291769B07C440592F28894260EEA76626A23C6",
+        "identity": "System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "version": "4.5.4",
+        "libGroup": "net461",
+        "assembly": "System.Threading.Tasks.Extensions",
+        "dependencyGroup": "net461",
+        "package": "System.Threading.Tasks.Extensions"
+      },
+      {
+        "group": "net47",
+        "frameworkProvided": true,
+        "package": "System.ValueTuple"
+      }
+    ]
+  },
+  "incrementalKeyVault": {
+    "newPackages": 1,
+    "newDirectRanges": 4,
+    "pins": 14,
+    "satisfiedRanges": 33
+  },
+  "preservation": "All existing pins/references/redirects,SQL connection/configuration,Global.asax.cs,Data/,models,Blob/ServiceBus/shared sources unchanged. net48/MVC5.2.9/classic/Windows retained.",
+  "consistency": {
+    "major": 0,
+    "toolCalled": true,
+    "critical": 0,
+    "review": "No unintended application behavior differences; only authorized additive demo"
+  },
+  "completeness": {
+    "toolCalled": true,
+    "activeIssues": 0,
+    "actualSearches": 6,
+    "testProhibitionMatchesRetained": true
+  },
+  "cve": {
+    "inheritedUnchanged": "SqlClient GHSA-98g6-xh36-x2p7",
+    "error": "TypeError: fetch failed",
+    "status": "unavailable",
+    "securityCleanClaim": false
+  },
+  "standardTestTool": {
+    "command": "dotnet test solution --framework net48 --verbosity normal --no-build",
+    "status": "failed-before-execution",
+    "actualOfflineTests": "source-compiled harnesses above"
+  },
+  "limits": {
+    "wholeAppInheritedUnresolved": [
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Tokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> System.IdentityModel.Tokens.Jwt 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.JsonWebTokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Logging 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException"
+    ],
+    "localDBUnchanged": true,
+    "liveTestsRun": false,
+    "unknownMetadataSubgraphs": 4,
+    "fullAppClosureClaim": false,
+    "missingDeclaredPins": 5,
+    "azureGoldenReady": false
+  },
+  "boundaries": {
+    "remoteRefsChanged": false,
+    "resourceOrRBACChanged": false,
+    "secretsReadOrWritten": false,
+    "AzureCalled": false,
+    "appStarted": false,
+    "PRCreated": false,
+    "deployed": false,
+    "pushed": false,
+    "realTokenAcquired": false,
+    "SQLConnected": false
+  },
+  "sourceHashes": [
+    {
+      "sha256": "34DF08D959369C9F99D4DC67A30CD5D3B97D523912632CE027E1037BB5831A6F",
+      "file": "ContosoUniversity.csproj"
+    },
+    {
+      "sha256": "5F91827B4A9A4E25712E0CBBA0C377C9AA51FC037F4A7D95E70FD24A4DEE47E2",
+      "file": "packages.config"
+    },
+    {
+      "sha256": "555FDB9164C1362F99D1B106CA1B271310C86CEF62912809F4C1ABFF89BF2719",
+      "file": "Web.config"
+    },
+    {
+      "sha256": "E5AD305CF719D8F8B9B2F33E9B68161721CC1B8A3D60F8427D76712B4DA38EFE",
+      "file": "Controllers\\HomeController.cs"
+    },
+    {
+      "sha256": "703C4947AAF6FA47E1A60D1BE81BD26BF269C37E543AA86416479495725F7885",
+      "file": "Views\\Home\\Index.cshtml"
+    },
+    {
+      "sha256": "8A7CE499FCA512F7C298FAF3A3F72AAF61A354DF780BA65962193C964CD70685",
+      "file": "Services\\DemoBannerService.cs"
+    }
+  ],
+  "rawEvidence": ".github/modernize/code-migration/20261130134513 (local existing ignore policy retained)",
+  "evidenceHashes": [
+    {
+      "sha256": "F6FCB7E8BB998EF6E7E3026DFA9777C35B23447D98BA492E54D0086A4FDBB9FF",
+      "file": "banner-checks.log"
+    },
+    {
+      "sha256": "F924D44ED6DAA5205919D06EDFDB749E41864B8FE5974CF0F6E7378E8F0B74B0",
+      "file": "banner-compile.log"
+    },
+    {
+      "sha256": "70DED81601924F3BF42B652B26426756985731682D86808637E029054AE24258",
+      "file": "baseline-assembly-checks.log"
+    },
+    {
+      "sha256": "27FFAA60692ABC6B634C5D84995CB665B40FA106C8B366853B70E2A8173D150A",
+      "file": "baseline-hashes.json"
+    },
+    {
+      "sha256": "8D05F9845D389F6543A4212E1AD08A973BB9739945856A32F1DF92C42BD988DF",
+      "file": "baseline-output-identities.json"
+    },
+    {
+      "sha256": "57CE46A3900ADF75032A8E7429FCDDA512D4385E61384432439426AE1788B989",
+      "file": "baseline-source.zip"
+    },
+    {
+      "sha256": "90F682DCCEBB61B7CC743692E16F9B8429ADC16B2FDE7A129DC8CF04C9B84618",
+      "file": "blob-regression-compile.log"
+    },
+    {
+      "sha256": "559431BC04048188B8FC2B20A6E956281E5F48F2050966FAC8DBC071E0C1262B",
+      "file": "BlobChecks-regression.log"
+    },
+    {
+      "sha256": "2AC19384F530B81BC5CB39BB22A49FBF64F0101A6631ADAE6CBEA95BA681A695",
+      "file": "build.log"
+    },
+    {
+      "sha256": "85FB1BECCC371569D6E1D7AB73E520B2CA7F30AE134CFD7034CB520508EB7C7F",
+      "file": "candidate-assembly-checks.log"
+    },
+    {
+      "sha256": "BF1FB483EB0ED9780A616D9DA4E83FB398586F81BD2EA1839F69228C8F8916A7",
+      "file": "candidate-hashes.json"
+    },
+    {
+      "sha256": "6986F048CB30BC270EDACF57AF400294E91BD352217665C95FD7D8494622F02A",
+      "file": "candidate-output-identities.json"
+    },
+    {
+      "sha256": "008DB06BFFEF58BDE96F7780E8CF09AE2AAA2845C3BD933252304EAE39EBCA01",
+      "file": "closure-baseline.json"
+    },
+    {
+      "sha256": "8FB5A5D99C3F124C6E15C43E1312FB5E311DCB16CAA8F0AC254FE2D7A2DA3879",
+      "file": "closure-candidate.json"
+    },
+    {
+      "sha256": "6B9292D12F1A85F0DD84087DE0F8147DEA26427E3833688A0454A35784E48765",
+      "file": "isolated-compile.log"
+    },
+    {
+      "sha256": "D50E42BD275902AD4F619FE44DDDF218D0A520C6C9C516DF5418B79ADFCFBA8C",
+      "file": "notification-checks.log"
+    },
+    {
+      "sha256": "CE9047DB5891BC3639435455296C58071809ADC39233B22F08688C292658AAD8",
+      "file": "notification-compile.log"
+    },
+    {
+      "sha256": "1FBE6806E5746AFDD20DBE6E3942BB04FD013777099808F105A42918AD49879B",
+      "file": "OfflineChecks-regression.log"
+    },
+    {
+      "sha256": "E490692911B789C12E0E7C24D10BBFB533964E2906474D5CC15594FC2977EC31",
+      "file": "SharedConsumers-regression.log"
+    },
+    {
+      "sha256": "731EE4967484C51617C2731D8062485C932F5EB76F612EBA5D3821C3C2B90136",
+      "file": "union.json"
+    }
+  ],
+  "requiredCommitTrailers": [
+    "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+    "Copilot-Session: b0636eeb-0703-40ef-94cb-131d91d513b0"
+  ]
+}

@@ -1,0 +1,434 @@
+LOAD Antlr3.Runtime 3.4.1.9004
+LOAD Azure.Core.Amqp 1.3.0.0
+LOAD Azure.Core 1.40.0.0
+LOAD Azure.Identity 1.12.0.0
+LOAD Azure.Messaging.ServiceBus 7.17.2.0
+LOAD Azure.Storage.Blobs 12.20.0.0
+LOAD Azure.Storage.Common 12.19.0.0
+LOAD ContosoUniversity 1.0.0.0
+LOAD Microsoft.Azure.Amqp 2.4.0.0
+LOAD Microsoft.Bcl.AsyncInterfaces 1.0.0.0
+LOAD Microsoft.CodeDom.Providers.DotNetCompilerPlatform 2.0.1.0
+LOAD Microsoft.Data.SqlClient 2.0.20168.4
+LOAD Microsoft.EntityFrameworkCore.Abstractions 3.1.32.0
+LOAD Microsoft.EntityFrameworkCore 3.1.32.0
+LOAD Microsoft.EntityFrameworkCore.Relational 3.1.32.0
+LOAD Microsoft.EntityFrameworkCore.SqlServer 3.1.32.0
+LOAD Microsoft.Extensions.Caching.Abstractions 3.1.32.0
+LOAD Microsoft.Extensions.Caching.Memory 3.1.32.0
+LOAD Microsoft.Extensions.Configuration.Abstractions 3.1.32.0
+LOAD Microsoft.Extensions.Configuration.Binder 3.1.32.0
+LOAD Microsoft.Extensions.Configuration 3.1.32.0
+LOAD Microsoft.Extensions.DependencyInjection.Abstractions 3.1.32.0
+LOAD Microsoft.Extensions.DependencyInjection 3.1.32.0
+LOAD Microsoft.Extensions.Logging.Abstractions 3.1.32.0
+LOAD Microsoft.Extensions.Logging 3.1.32.0
+LOAD Microsoft.Extensions.Options 3.1.32.0
+LOAD Microsoft.Extensions.Primitives 3.1.32.0
+LOAD Microsoft.Identity.Client 4.61.3.0
+LOAD Microsoft.Identity.Client.Extensions.Msal 4.61.3.0
+LOAD Microsoft.IdentityModel.Abstractions 6.35.0.0
+LOAD Microsoft.Web.Infrastructure 2.0.1.0
+LOAD netstandard 2.0.0.0
+LOAD Newtonsoft.Json 13.0.0.0
+LOAD System.Buffers 4.0.3.0
+LOAD System.ClientModel 1.0.0.0
+LOAD System.Collections.Immutable 1.2.5.0
+LOAD System.ComponentModel.Annotations 4.2.1.0
+LOAD System.Diagnostics.DiagnosticSource 6.0.0.1
+LOAD System.IO.FileSystem.AccessControl 5.0.0.0
+LOAD System.IO.Hashing 6.0.0.0
+LOAD System.Memory.Data 1.0.2.0
+LOAD System.Memory 4.0.1.1
+LOAD System.Numerics.Vectors 4.1.4.0
+LOAD System.Runtime.CompilerServices.Unsafe 6.0.0.0
+LOAD System.Security.AccessControl 5.0.0.0
+LOAD System.Security.Cryptography.ProtectedData 4.0.5.0
+LOAD System.Security.Principal.Windows 5.0.0.0
+LOAD System.Text.Encodings.Web 4.0.5.1
+LOAD System.Text.Json 4.0.1.2
+LOAD System.Threading.Tasks.Extensions 4.2.0.1
+LOAD System.Web.Helpers 3.0.0.0
+LOAD System.Web.Mvc 5.2.9.0
+LOAD System.Web.Optimization 1.1.0.0
+LOAD System.Web.Razor 3.0.0.0
+LOAD System.Web.WebPages.Deployment 3.0.0.0
+LOAD System.Web.WebPages 3.0.0.0
+LOAD System.Web.WebPages.Razor 3.0.0.0
+LOAD WebGrease 1.5.2.14234
+RESOLVE Antlr3.Runtime -> mscorlib 2.0.0.0 => 4.0.0.0
+RESOLVE Antlr3.Runtime -> System 2.0.0.0 => 4.0.0.0
+RESOLVE Azure.Core.Amqp -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Azure.Core.Amqp -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Core.Amqp -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Core.Amqp -> Microsoft.Azure.Amqp 2.4.0.0 => 2.4.0.0
+RESOLVE Azure.Core -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Azure.Core -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Core -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Azure.Core -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Azure.Core -> System.Text.Json 4.0.1.2 => 4.0.1.2
+RESOLVE Azure.Core -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Core -> System.ClientModel 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Core -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Core -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Azure.Core -> System.Buffers 4.0.3.0 => 4.0.3.0
+RESOLVE Azure.Core -> System.Net.Http 4.2.0.0 => 4.0.0.0
+RESOLVE Azure.Core -> System.Diagnostics.DiagnosticSource 6.0.0.1 => 6.0.0.1
+RESOLVE Azure.Identity -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Azure.Identity -> Azure.Core 1.40.0.0 => 1.40.0.0
+RESOLVE Azure.Identity -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Azure.Identity -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Identity -> System.Diagnostics.DiagnosticSource 6.0.0.0 => 6.0.0.1
+RESOLVE Azure.Identity -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Identity -> Microsoft.Identity.Client 4.61.3.0 => 4.61.3.0
+RESOLVE Azure.Identity -> System.Text.Json 4.0.1.2 => 4.0.1.2
+RESOLVE Azure.Identity -> Microsoft.Identity.Client.Extensions.Msal 4.61.3.0 => 4.61.3.0
+RESOLVE Azure.Identity -> System.Text.Encodings.Web 4.0.5.1 => 4.0.5.1
+RESOLVE Azure.Identity -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Identity -> System.Security.Cryptography.ProtectedData 4.0.5.0 => 4.0.5.0
+RESOLVE Azure.Identity -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE Azure.Messaging.ServiceBus -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Azure.Messaging.ServiceBus -> Azure.Core 1.37.0.0 => 1.40.0.0
+RESOLVE Azure.Messaging.ServiceBus -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Messaging.ServiceBus -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Messaging.ServiceBus -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Azure.Messaging.ServiceBus -> Microsoft.Azure.Amqp 2.4.0.0 => 2.4.0.0
+RESOLVE Azure.Messaging.ServiceBus -> Azure.Core.Amqp 1.3.0.0 => 1.3.0.0
+RESOLVE Azure.Messaging.ServiceBus -> System.Diagnostics.DiagnosticSource 6.0.0.0 => 6.0.0.1
+RESOLVE Azure.Messaging.ServiceBus -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Messaging.ServiceBus -> System.Runtime.CompilerServices.Unsafe 6.0.0.0 => 6.0.0.0
+RESOLVE Azure.Messaging.ServiceBus -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE Azure.Storage.Blobs -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Azure.Storage.Blobs -> Azure.Core 1.39.0.0 => 1.40.0.0
+RESOLVE Azure.Storage.Blobs -> System.Text.Json 4.0.1.2 => 4.0.1.2
+RESOLVE Azure.Storage.Blobs -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Azure.Storage.Blobs -> Azure.Storage.Common 12.19.0.0 => 12.19.0.0
+RESOLVE Azure.Storage.Blobs -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Storage.Blobs -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Storage.Blobs -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Storage.Blobs -> System.Diagnostics.DiagnosticSource 6.0.0.0 => 6.0.0.1
+RESOLVE Azure.Storage.Blobs -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE Azure.Storage.Blobs -> System.IO.Hashing 6.0.0.0 => 6.0.0.0
+RESOLVE Azure.Storage.Blobs -> System.ClientModel 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Storage.Blobs -> System.Runtime.CompilerServices.Unsafe 6.0.0.0 => 6.0.0.0
+RESOLVE Azure.Storage.Common -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Azure.Storage.Common -> Azure.Core 1.39.0.0 => 1.40.0.0
+RESOLVE Azure.Storage.Common -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE Azure.Storage.Common -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Azure.Storage.Common -> System.Text.Json 4.0.1.2 => 4.0.1.2
+RESOLVE Azure.Storage.Common -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Azure.Storage.Common -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE Azure.Storage.Common -> System.Diagnostics.DiagnosticSource 6.0.0.0 => 6.0.0.1
+RESOLVE Azure.Storage.Common -> System.IO.Hashing 6.0.0.0 => 6.0.0.0
+RESOLVE Azure.Storage.Common -> System.ClientModel 1.0.0.0 => 1.0.0.0
+RESOLVE ContosoUniversity -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> System.Web.Optimization 1.1.0.0 => 1.1.0.0
+RESOLVE ContosoUniversity -> System.Web.Mvc 5.2.9.0 => 5.2.9.0
+RESOLVE ContosoUniversity -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> Microsoft.EntityFrameworkCore 3.1.32.0 => 3.1.32.0
+RESOLVE ContosoUniversity -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> Azure.Messaging.ServiceBus 7.17.2.0 => 7.17.2.0
+RESOLVE ContosoUniversity -> Newtonsoft.Json 13.0.0.0 => 13.0.0.0
+RESOLVE ContosoUniversity -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE ContosoUniversity -> System 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> Azure.Core 1.40.0.0 => 1.40.0.0
+RESOLVE ContosoUniversity -> Azure.Storage.Blobs 12.20.0.0 => 12.20.0.0
+RESOLVE ContosoUniversity -> Azure.Storage.Common 12.19.0.0 => 12.19.0.0
+RESOLVE ContosoUniversity -> System.ComponentModel.DataAnnotations 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> Microsoft.EntityFrameworkCore.SqlServer 3.1.32.0 => 3.1.32.0
+RESOLVE ContosoUniversity -> System.Web.Extensions 4.0.0.0 => 4.0.0.0
+RESOLVE ContosoUniversity -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE ContosoUniversity -> Azure.Identity 1.12.0.0 => 1.12.0.0
+RESOLVE ContosoUniversity -> Microsoft.EntityFrameworkCore.Relational 3.1.32.0 => 3.1.32.0
+RESOLVE ContosoUniversity -> Microsoft.CSharp 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> System.Runtime.Serialization 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Azure.Amqp -> System.Transactions 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Bcl.AsyncInterfaces -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Bcl.AsyncInterfaces -> System.Threading.Tasks.Extensions 4.2.0.0 => 4.2.0.1
+RESOLVE Microsoft.CodeDom.Providers.DotNetCompilerPlatform -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.CodeDom.Providers.DotNetCompilerPlatform -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.CodeDom.Providers.DotNetCompilerPlatform -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.CodeDom.Providers.DotNetCompilerPlatform -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.CodeDom.Providers.DotNetCompilerPlatform -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Data 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Transactions 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Net.Http 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> Microsoft.Identity.Client 4.21.1.0 => 4.61.3.0
+RESOLVE Microsoft.Data.SqlClient -> System.Windows.Forms 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.Runtime.Caching 4.0.0.0 => 4.0.0.0
+UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0.0 FileNotFoundException
+UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols 6.8.0.0 FileNotFoundException
+UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Tokens 6.8.0.0 FileNotFoundException
+UNRESOLVED Microsoft.Data.SqlClient -> System.IdentityModel.Tokens.Jwt 6.8.0.0 FileNotFoundException
+UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.JsonWebTokens 6.8.0.0 FileNotFoundException
+RESOLVE Microsoft.Data.SqlClient -> System.Runtime.Serialization 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Data.SqlClient -> System.EnterpriseServices 4.0.0.0 => 4.0.0.0
+UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Logging 6.8.0.0 FileNotFoundException
+RESOLVE Microsoft.EntityFrameworkCore.Abstractions -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.Logging.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.Caching.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.EntityFrameworkCore.Abstractions 3.1.32.0 => 3.1.32.0
+UNRESOLVED Microsoft.EntityFrameworkCore -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException
+RESOLVE Microsoft.EntityFrameworkCore -> System.ComponentModel.Annotations 4.2.0.0 => 4.2.1.0
+RESOLVE Microsoft.EntityFrameworkCore -> System.Collections.Immutable 1.2.5.0 => 1.2.5.0
+RESOLVE Microsoft.EntityFrameworkCore -> System.Diagnostics.DiagnosticSource 4.0.5.0 => 6.0.0.1
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.DependencyInjection 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.Logging 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.Caching.Memory 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore -> Microsoft.Extensions.Options 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.EntityFrameworkCore 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.EntityFrameworkCore.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+UNRESOLVED Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> System.ComponentModel.Annotations 4.2.0.0 => 4.2.1.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.Extensions.Configuration.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.Extensions.Caching.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> Microsoft.Extensions.Logging.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.Relational -> System.Diagnostics.DiagnosticSource 4.0.5.0 => 6.0.0.1
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.EntityFrameworkCore 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.EntityFrameworkCore.Relational 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Data.SqlClient 1.13.20136.2 => 2.0.20168.4
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Extensions.Logging.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.EntityFrameworkCore.Abstractions 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Extensions.DependencyInjection 3.1.32.0 => 3.1.32.0
+RESOLVE Microsoft.EntityFrameworkCore.SqlServer -> System.Diagnostics.DiagnosticSource 4.0.5.0 => 6.0.0.1
+UNRESOLVED Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException
+RESOLVE Microsoft.Extensions.Caching.Abstractions -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Caching.Abstractions -> Microsoft.Extensions.Primitives 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> Microsoft.Extensions.Caching.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> Microsoft.Extensions.Options 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> Microsoft.Extensions.Logging.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Caching.Memory -> Microsoft.Extensions.Primitives 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Configuration.Abstractions -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Configuration.Abstractions -> Microsoft.Extensions.Primitives 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Configuration.Binder -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Configuration.Binder -> Microsoft.Extensions.Configuration.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Configuration -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Configuration -> Microsoft.Extensions.Configuration.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Configuration -> Microsoft.Extensions.Primitives 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.DependencyInjection.Abstractions -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.DependencyInjection -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.DependencyInjection -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.DependencyInjection -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE Microsoft.Extensions.DependencyInjection -> System.Threading.Tasks.Extensions 4.2.0.1 => 4.2.0.1
+RESOLVE Microsoft.Extensions.Logging.Abstractions -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Logging -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Logging -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Logging -> Microsoft.Extensions.Options 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Logging -> Microsoft.Extensions.Logging.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Logging -> Microsoft.Extensions.DependencyInjection 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Options -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Options -> Microsoft.Extensions.DependencyInjection.Abstractions 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Options -> Microsoft.Extensions.Primitives 3.1.0.0 => 3.1.32.0
+RESOLVE Microsoft.Extensions.Primitives -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Extensions.Primitives -> System.Memory 4.0.1.0 => 4.0.1.1
+RESOLVE Microsoft.Extensions.Primitives -> System.Runtime.CompilerServices.Unsafe 4.0.6.0 => 6.0.0.0
+RESOLVE Microsoft.Identity.Client -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Numerics 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Xml.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Runtime.Serialization 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Data 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Net.Http 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Windows.Forms 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> Microsoft.IdentityModel.Abstractions 6.35.0.0 => 6.35.0.0
+RESOLVE Microsoft.Identity.Client -> System.Drawing 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Identity.Client -> System.Diagnostics.DiagnosticSource 6.0.0.1 => 6.0.0.1
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> Microsoft.Identity.Client 4.61.3.0 => 4.61.3.0
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> System.IO.FileSystem.AccessControl 5.0.0.0 => 5.0.0.0
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> System.Security.Cryptography.ProtectedData 4.0.3.0 => 4.0.5.0
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> System.Security.Principal.Windows 5.0.0.0 => 5.0.0.0
+RESOLVE Microsoft.Identity.Client.Extensions.Msal -> System.Security.AccessControl 5.0.0.0 => 5.0.0.0
+RESOLVE Microsoft.IdentityModel.Abstractions -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Web.Infrastructure -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Web.Infrastructure -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Web.Infrastructure -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Web.Infrastructure -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE Microsoft.Web.Infrastructure -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Data 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Data.Common 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Diagnostics.StackTrace 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Diagnostics.Tracing 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Drawing 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Globalization.Extensions 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.IO.Compression 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.IO.Compression.FileSystem 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.ComponentModel.Composition 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Net.Http 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Net.Sockets 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Numerics 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.ValueTuple 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Runtime.InteropServices.RuntimeInformation 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Runtime.Serialization 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Runtime.Serialization.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Runtime.Serialization.Primitives 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Security.Cryptography.Algorithms 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Security.SecureString 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Threading.Overlapped 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Transactions 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Xml.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE netstandard -> System.Xml.XPath.XDocument 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Numerics 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Xml.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Runtime.Serialization 4.0.0.0 => 4.0.0.0
+RESOLVE Newtonsoft.Json -> System.Data 4.0.0.0 => 4.0.0.0
+RESOLVE System.Buffers -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.ClientModel -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE System.ClientModel -> System.Text.Json 4.0.1.2 => 4.0.1.2
+RESOLVE System.ClientModel -> System.Memory.Data 1.0.2.0 => 1.0.2.0
+RESOLVE System.ClientModel -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.ClientModel -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE System.Collections.Immutable -> netstandard 2.0.0.0 => 2.0.0.0
+RESOLVE System.Collections.Immutable -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.ComponentModel.Annotations -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.ComponentModel.Annotations -> System.ComponentModel.DataAnnotations 4.0.0.0 => 4.0.0.0
+RESOLVE System.Diagnostics.DiagnosticSource -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Diagnostics.DiagnosticSource -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.Diagnostics.DiagnosticSource -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Diagnostics.DiagnosticSource -> System.Runtime.CompilerServices.Unsafe 6.0.0.0 => 6.0.0.0
+RESOLVE System.IO.FileSystem.AccessControl -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.IO.Hashing -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.IO.Hashing -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.IO.Hashing -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.IO.Hashing -> System.Buffers 4.0.3.0 => 4.0.3.0
+RESOLVE System.Memory.Data -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Memory.Data -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.Memory.Data -> System.Text.Json 4.0.0.0 => 4.0.1.2
+RESOLVE System.Memory.Data -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Memory -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Memory -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Memory -> System.Numerics.Vectors 4.1.4.0 => 4.1.4.0
+RESOLVE System.Memory -> System.Runtime.CompilerServices.Unsafe 4.0.4.1 => 6.0.0.0
+RESOLVE System.Memory -> System.Buffers 4.0.3.0 => 4.0.3.0
+RESOLVE System.Numerics.Vectors -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Numerics.Vectors -> System.Numerics 4.0.0.0 => 4.0.0.0
+RESOLVE System.Runtime.CompilerServices.Unsafe -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Security.AccessControl -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Security.Cryptography.ProtectedData -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Security.Cryptography.ProtectedData -> System.Security 4.0.0.0 => 4.0.0.0
+RESOLVE System.Security.Principal.Windows -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Encodings.Web -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Encodings.Web -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.Text.Encodings.Web -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Encodings.Web -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE System.Text.Json -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Json -> System.Memory 4.0.1.1 => 4.0.1.1
+RESOLVE System.Text.Json -> System.Text.Encodings.Web 4.0.5.0 => 4.0.5.1
+RESOLVE System.Text.Json -> System.ValueTuple 4.0.2.0 => 4.0.0.0
+RESOLVE System.Text.Json -> System.Numerics.Vectors 4.1.4.0 => 4.1.4.0
+RESOLVE System.Text.Json -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Json -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Text.Json -> System.Threading.Tasks.Extensions 4.2.0.0 => 4.2.0.1
+RESOLVE System.Text.Json -> Microsoft.Bcl.AsyncInterfaces 1.0.0.0 => 1.0.0.0
+RESOLVE System.Text.Json -> System.Buffers 4.0.2.0 => 4.0.3.0
+RESOLVE System.Text.Json -> System.Runtime.CompilerServices.Unsafe 4.0.6.0 => 6.0.0.0
+RESOLVE System.Threading.Tasks.Extensions -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Threading.Tasks.Extensions -> System.Runtime.CompilerServices.Unsafe 4.0.4.1 => 6.0.0.0
+RESOLVE System.Web.Helpers -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> Microsoft.CSharp 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Web.DataVisualization 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Web.WebPages 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.Helpers -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Drawing 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Web.Extensions 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Helpers -> System.Runtime.Caching 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.ComponentModel.DataAnnotations 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Web.WebPages 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.Mvc -> System.Runtime.Caching 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Web.WebPages.Razor 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.Mvc -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Web.Extensions 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Web.Razor 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.Mvc -> System.Data.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Drawing 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> Microsoft.Web.Infrastructure 1.0.0.0 => 2.0.1.0
+RESOLVE System.Web.Mvc -> System.Data.Entity 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Mvc -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Optimization -> WebGrease 1.5.1.25624 => 1.5.2.14234
+RESOLVE System.Web.Optimization -> Microsoft.Web.Infrastructure 1.0.0.0 => 2.0.1.0
+RESOLVE System.Web.Razor -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Razor -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.Razor -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Deployment -> Microsoft.Web.Infrastructure 1.0.0.0 => 2.0.1.0
+RESOLVE System.Web.WebPages -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System.Xml.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System.Web.Razor 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.WebPages -> System.ComponentModel.DataAnnotations 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> System.Data.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages -> Microsoft.Web.Infrastructure 1.0.0.0 => 2.0.1.0
+RESOLVE System.Web.WebPages -> System.Web.WebPages.Deployment 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.WebPages -> Microsoft.CSharp 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System.Web 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System.Web.Razor 3.0.0.0 => 3.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE System.Web.WebPages.Razor -> System.Web.WebPages 3.0.0.0 => 3.0.0.0
+RESOLVE WebGrease -> mscorlib 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System.Xml.Linq 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System.Core 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System.Windows.Forms 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System.Xml 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> Newtonsoft.Json 4.5.0.0 => 13.0.0.0
+RESOLVE WebGrease -> System.Configuration 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> Antlr3.Runtime 3.4.1.9004 => 3.4.1.9004
+RESOLVE WebGrease -> System.Drawing 4.0.0.0 => 4.0.0.0
+RESOLVE WebGrease -> System.ComponentModel.Composition 4.0.0.0 => 4.0.0.0
+SUMMARY loads=58 loadFailures=0 resolved=366 unresolved=9 bindingIssues=0
