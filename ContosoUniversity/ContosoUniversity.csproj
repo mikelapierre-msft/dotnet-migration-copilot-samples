@@ -62,7 +62,6 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
-    <Reference Include="System.Messaging" />
     <Reference Include="netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51">
       <Private>True</Private>
     </Reference>
@@ -211,6 +210,18 @@
       <HintPath>packages\Azure.Identity.1.12.0\lib\netstandard2.0\Azure.Identity.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Azure.Messaging.ServiceBus">
+      <HintPath>packages\Azure.Messaging.ServiceBus.7.17.2\lib\netstandard2.0\Azure.Messaging.ServiceBus.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Azure.Core.Amqp">
+      <HintPath>packages\Azure.Core.Amqp.1.3.0\lib\netstandard2.0\Azure.Core.Amqp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Amqp">
+      <HintPath>packages\Microsoft.Azure.Amqp.2.6.4\lib\net45\Microsoft.Azure.Amqp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Azure.Storage.Blobs">
       <HintPath>packages\Azure.Storage.Blobs.12.20.0\lib\netstandard2.0\Azure.Storage.Blobs.dll</HintPath>
       <Private>True</Private>
@@ -319,6 +330,7 @@
     <Compile Include="PaginatedList.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\NotificationService.cs" />
+    <Compile Include="Services\ServiceBusNotificationTransport.cs" />
     <Compile Include="Services\AzureClientConfiguration.cs" />
     <Compile Include="Services\TeachingMaterialReference.cs" />
     <Compile Include="Services\BlobTeachingMaterialStore.cs" />

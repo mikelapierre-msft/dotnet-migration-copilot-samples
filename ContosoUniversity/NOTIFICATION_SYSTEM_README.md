@@ -1,135 +1,80 @@
-# Real-Time Admin Notification System
+# Notification system
 
-This project now includes a real-time notification system that alerts administrators whenever entity operations (create, update, delete) are performed in the system.
+Notifications use **Azure.Messaging.ServiceBus 7.17.2** on .NET Framework4.8 /
+MVC5, with a pre-existing, non-session notification queue. No queue administration
+or background listener runs in the web process.
 
-## Overview
+## Configuration and identity
 
-The notification system uses **Microsoft Message Queuing (MSMQ)** as the underlying technology to provide reliable, real-time notifications to administrators.
+Set exact `ConfigurationManager.AppSettings` keys per environment:
 
-## Features
+- `ServiceBusFullyQualifiedNamespace`: hostname only, not URI/connection string.
+- `ServiceBusQueueName`: existing stage-specific queue.
+- `DemoStage`: explicitly `live` or `golden`; no stage/resource-name fallback.
+- `AzureCredentialMode`: `ManagedIdentity` for system-assigned identity in Azure;
+  explicitly `AzureCli` locally, with an absolute isolated `AZURE_CONFIG_DIR` and
+  the operator's selected tenant/subscription. The shared
+  `AzureClientConfiguration` seam never changes CLI state or tries other identities.
 
-- **Real-time notifications**: Admins receive immediate notifications when entities are modified
-- **Entity coverage**: Monitors Students, Courses, Instructors, and Departments
-- **Operation tracking**: Tracks CREATE, UPDATE, and DELETE operations
-- **Admin-only**: Only users with administrator role receive notifications
-- **Non-intrusive UI**: Notifications appear in the top-right corner with auto-dismiss
-- **Reliable delivery**: Uses MSMQ for guaranteed message delivery
+The identity and any separately approved local operator need **Azure Service Bus
+Data Sender** and **Data Receiver**, scoped to that queue only. This code does not
+assign roles or create resources. Never supply keys, SAS, client secrets or Service
+Bus connection strings. Missing/invalid settings fail this feature safely.
 
-## How It Works
+## Preserved behavior
 
-### Backend Components
+All Student/Course/Instructor/Department CREATE/UPDATE/DELETE actions notify after
+the existing SQL save. Both helper overloads remain (async): with and without a
+display name. Message text and default `System` user remain unchanged. The payload
+is still `Models/Notification`: Id, EntityType, EntityId, Operation, Message,
+CreatedAt, CreatedBy, IsRead, ReadAt. The former queue label is now the subject.
+Send JSON retains Newtonsoft ISO local dates; the polling response retains MVC5
+JavaScriptSerializer `/Date(milliseconds)/` dates and PascalCase fields.
 
-1. **NotificationService**: Handles MSMQ operations for sending/receiving messages
-2. **BaseController**: Base class that all controllers inherit from to send notifications
-3. **Notification Model**: Entity to represent notification data
-4. **NotificationsController**: API endpoints for retrieving notifications
+`/Notifications/GetNotifications` preserves `{success,notifications,count}` and
+at most10 notifications per request. Polling remains every5 seconds, up to5 visible
+toasts with the existing60-second dismiss and unchanged dashboard navigation.
+Existing access policy is unchanged; this migration adds no admin-role checks.
+`MarkAsRead` remains a no-op, not a durable acknowledgment/read store.
 
-### Frontend Components
+## Receiving, failure and lifecycle
 
-1. **notifications.css**: Styling for notification UI elements
-2. **notifications.js**: JavaScript polling system that checks for new notifications
-3. **Layout integration**: Admin-only inclusion of notification assets
+A request receives one batch in **PeekLock**, no prefetch, at most10 messages,
+one-second empty-queue wait and an8-second linked request/disconnect budget.
+An empty receive is successful with zero notifications. Configuration, auth,
+transport, cancellation and settlement failures are not disguised as empty success;
+the endpoint returns `success:false` with a safe actionable message.
 
-### Technology Stack
+Payload fields/types, required values, lengths, dates and operation are validated.
+Malformed messages are dead-lettered with reason `InvalidNotification` and a fixed
+safe description (never payload/exception contents). All valid notifications are
+serialized into the polling response before any completion. Transient processing
+or serialization failure abandons unsettled messages with an independent2-second
+cleanup budget. Lock loss or uncertain settlement fails the poll; successful
+completions are not retried, other locks are best-effort abandoned or expire.
 
-- **Microsoft Message Queuing (MSMQ)**: Message queue technology
-- **Entity Framework**: Data access for notification persistence
-- **ASP.NET MVC**: Web framework
-- **JavaScript/jQuery**: Frontend polling and UI updates
-- **Bootstrap**: UI styling
+Browsers/processes **compete**, not broadcast. Redelivery and duplicate toasts
+are possible. A prepared response is not a browser receipt; completion followed by
+HTTP disconnect can lose delivery to that browser. There is no exactly-once claim,
+SQL outbox or new schema. Existing queue dead-letter/max-delivery policy remains
+an operator prerequisite; inspect malformed/dead-lettered messages only through
+separately authorized operational procedures.
 
-## Configuration
+Each operation owns a client and lazily reused sender/receiver links, then closes
+receiver/sender/client asynchronously in `finally`. There is no sync-over-async,
+unowned processor or application-shutdown hook. Construction/disposal without
+operations acquires no token. Cleanup failures are diagnosed without reporting a
+confirmed send as failed. Diagnostics contain only fixed operation/error categories.
 
-The notification system is configured in `Web.config`:
+SQL is already committed before notification send. Both service and base helper
+diagnose failure; BaseController shows a Razor-encoded warning via TempData:
+**changes were saved, notification delivery could not be confirmed, do not repeat
+the save**. No SQL rollback or silent swallowing is implied.
 
-```xml
-<appSettings>
-    <add key="NotificationQueuePath" value=".\Private$\ContosoUniversityNotifications"/>
-</appSettings>
-```
+## Validation and operational limits
 
-## Queue Details
-
-- **Queue Path**: `.\Private$\ContosoUniversityNotifications`
-- **Queue Type**: Private queue, auto-created if not exists
-- **Permissions**: Full control for "Everyone" (suitable for development)
-- **Message Format**: JSON serialized notification objects
-
-## Usage
-
-### For Administrators
-
-1. Log in with an administrator account
-2. Navigate to **Notifications** in the main menu to view the dashboard
-3. Perform any CRUD operation on entities (Students, Courses, Instructors, Departments)
-4. Watch for notifications appearing in the top-right corner
-5. Notifications auto-dismiss after 1 minute or can be manually closed
-
-### For Developers
-
-To add notification support to a new controller:
-
-1. Inherit from `BaseController` instead of `Controller`
-2. Remove the private `SchoolContext db` declaration (handled by base class)
-3. Call `SendEntityNotification()` after successful save operations:
-
-```csharp
-// Example: After creating a student
-db.Students.Add(student);
-db.SaveChanges();
-SendEntityNotification("Student", student.ID.ToString(), EntityOperation.CREATE);
-```
-
-## Notification Types
-
-- **CREATE**: Green notification for entity creation
-- **UPDATE**: Blue notification for entity updates  
-- **DELETE**: Orange notification for entity deletion
-
-## System Requirements
-
-- Windows operating system (for MSMQ)
-- MSMQ feature enabled (Windows Features → Message Queuing)
-- .NET Framework 4.8
-- SQL Server (for Entity Framework)
-
-## Testing the System
-
-1. Access the **Notifications** dashboard from the admin menu
-2. Click on any of the "Create new..." buttons provided
-3. Complete a create/edit/delete operation
-4. Observe the notification appearing in the top-right corner
-
-## Troubleshooting
-
-### Common Issues
-
-1. **MSMQ not installed**: Enable "Message Queuing" in Windows Features
-2. **Queue permissions**: Ensure the application pool identity has access to create private queues
-3. **No notifications appearing**: Check browser console for JavaScript errors
-4. **Queue not created**: Verify the application has permissions to create private queues
-
-### Development Notes
-
-- Notifications are sent asynchronously and won't block main operations if MSMQ fails
-- Failed notification sends are logged to debug output but don't affect user operations
-- JavaScript polling occurs every 5 seconds
-- Maximum of 5 notifications are displayed simultaneously
-
-## Architecture Benefits
-
-- **Decoupled**: MSMQ ensures notifications don't affect main application performance
-- **Reliable**: Messages persist even if the web application restarts
-- **Scalable**: Can easily extend to support multiple administrators
-- **Maintainable**: Clear separation between notification logic and business logic
-
-## Future Enhancements
-
-Potential improvements for production use:
-
-1. **SignalR integration**: Real-time push notifications instead of polling
-2. **Email notifications**: Send email alerts for critical operations
-3. **Notification persistence**: Store notifications in database for audit trail
-4. **User preferences**: Allow admins to configure notification types
-5. **Batch operations**: Group related notifications to reduce noise
-6. **Advanced filtering**: Filter notifications by entity type or operation
+See `Validation/Task002/README.md` and the task002 execution summary. Offline checks
+never start this app: unchanged startup can EnsureCreated/seed SQL. Live queue,
+browser delivery, identity access and Azure readiness require separate permission,
+pre-existing resources and a safe SQL-capable environment. LocalDB is unchanged;
+this is not proof of readiness for Entra-only Azure targets.

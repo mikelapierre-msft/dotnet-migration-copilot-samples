@@ -1,4 +1,6 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using ContosoUniversity.Services;
 using ContosoUniversity.Models;
@@ -16,22 +18,24 @@ namespace ContosoUniversity.Controllers
             db = SchoolContextFactory.Create();
         }
 
-        protected void SendEntityNotification(string entityType, string entityId, EntityOperation operation)
+        protected Task SendEntityNotificationAsync(string entityType, string entityId, EntityOperation operation)
         {
-            SendEntityNotification(entityType, entityId, null, operation);
+            return SendEntityNotificationAsync(entityType, entityId, null, operation);
         }
 
-        protected void SendEntityNotification(string entityType, string entityId, string entityDisplayName, EntityOperation operation)
+        protected async Task SendEntityNotificationAsync(string entityType, string entityId, string entityDisplayName, EntityOperation operation)
         {
             try
             {
                 var userName = "System"; // No authentication, use System as default user
-                notificationService.SendNotification(entityType, entityId, entityDisplayName, operation, userName);
+                using (var budget = new CancellationTokenSource(TimeSpan.FromSeconds(8)))
+                    await notificationService.SendNotificationAsync(entityType, entityId, entityDisplayName, operation, userName, budget.Token);
             }
             catch (Exception ex)
             {
-                // Log the error but don't break the main operation
-                System.Diagnostics.Debug.WriteLine($"Failed to send notification: {ex.Message}");
+                // Save already committed. Do not turn this into a CRUD error or imply rollback.
+                NotificationService.Diagnose("post-save-send", ex);
+                TempData["NotificationWarning"] = NotificationService.SendWarning;
             }
         }
 
@@ -40,7 +44,6 @@ namespace ContosoUniversity.Controllers
             if (disposing)
             {
                 db?.Dispose();
-                notificationService?.Dispose();
             }
             base.Dispose(disposing);
         }

@@ -41,7 +41,7 @@ The application uses SQL Server LocalDB with the following connection string in 
    - Visual Studio 2019 or later
    - IIS Express
    - SQL Server LocalDB
-   - Microsoft Message Queue (MSMQ) Server enabled
+   - Pre-existing Azure Service Bus notification queue and explicit identity/settings (see NOTIFICATION_SYSTEM_README.md)
 
 2. **Setup**:
    - Open the project in Visual Studio

@@ -95,7 +95,7 @@ namespace ContosoUniversity.Controllers
                 if (change.Saved)
                 {
                     if (change.Warning != null) TempData["TeachingMaterialWarning"] = change.Warning;
-                    SendEntityNotification("Course", course.CourseID.ToString(), course.Title, EntityOperation.CREATE);
+                    await SendEntityNotificationAsync("Course", course.CourseID.ToString(), course.Title, EntityOperation.CREATE);
                     return RedirectToAction("Index");
                 }
                 AddMaterialErrors(change);
@@ -134,7 +134,7 @@ namespace ContosoUniversity.Controllers
                 if (change.Saved)
                 {
                     if (change.Warning != null) TempData["TeachingMaterialWarning"] = change.Warning;
-                    SendEntityNotification("Course", course.CourseID.ToString(), course.Title, EntityOperation.UPDATE);
+                    await SendEntityNotificationAsync("Course", course.CourseID.ToString(), course.Title, EntityOperation.UPDATE);
                     return RedirectToAction("Index");
                 }
                 AddMaterialErrors(change);
@@ -169,7 +169,7 @@ namespace ContosoUniversity.Controllers
                 return View("Delete", course);
             }
             if (change.Warning != null) TempData["TeachingMaterialWarning"] = change.Warning;
-            SendEntityNotification("Course", id.ToString(), courseTitle, EntityOperation.DELETE);
+            await SendEntityNotificationAsync("Course", id.ToString(), courseTitle, EntityOperation.DELETE);
             return RedirectToAction("Index");
         }
 

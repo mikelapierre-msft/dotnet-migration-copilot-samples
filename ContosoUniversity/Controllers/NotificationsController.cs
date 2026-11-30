@@ -1,5 +1,6 @@
 using System;
-using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using ContosoUniversity.Services;
 using ContosoUniversity.Models;
@@ -10,34 +11,25 @@ namespace ContosoUniversity.Controllers
     {
         // GET: api/notifications - Get pending notifications for admin
         [HttpGet]
-        public JsonResult GetNotifications()
+        public async Task<ActionResult> GetNotifications()
         {
-            var notifications = new List<Notification>();
-            
             try
             {
-                // Read all available notifications from the queue
-                Notification notification;
-                while ((notification = notificationService.ReceiveNotification()) != null)
+                using (var budget = CancellationTokenSource.CreateLinkedTokenSource(Response.ClientDisconnectedToken))
                 {
-                    notifications.Add(notification);
-                    
-                    // Limit to prevent overwhelming the UI
-                    if (notifications.Count >= 10)
-                        break;
+                    budget.CancelAfter(TimeSpan.FromSeconds(8));
+                    var json = await notificationService.ReceivePollingResponseAsync(budget.Token);
+                    return Content(json, "application/json");
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error retrieving notifications: {ex.Message}");
-                return Json(new { success = false, message = "Error retrieving notifications" }, JsonRequestBehavior.AllowGet);
+                NotificationService.Diagnose("poll", ex);
+                var message = ex is OperationCanceledException
+                    ? "Notification request was cancelled or timed out. Poll again; duplicates are possible."
+                    : NotificationService.SafeFailure(ex);
+                return Json(new { success = false, message }, JsonRequestBehavior.AllowGet);
             }
-
-            return Json(new { 
-                success = true, 
-                notifications = notifications,
-                count = notifications.Count 
-            }, JsonRequestBehavior.AllowGet);
         }
 
         // POST: api/notifications/mark-read
@@ -51,7 +43,7 @@ namespace ContosoUniversity.Controllers
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error marking notification as read: {ex.Message}");
+                NotificationService.Diagnose("mark-read", ex);
                 return Json(new { success = false, message = "Error updating notification" });
             }
         }

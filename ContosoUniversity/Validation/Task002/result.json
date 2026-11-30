@@ -1,0 +1,72 @@
+{
+  "taskId": "002-transform-msmq-to-service-bus",
+  "sessionId": "e8e154b6-3f26-4cc5-94cb-c7727b60f40d",
+  "status": "IMPLEMENTED_OFFLINE_VALIDATED",
+  "implementationCompleted": true,
+  "branchProvided": "modernize/dotnet-20261130171430",
+  "baselineCommit": "7ab5ea906b38d7f6fcc7317101396c02e960aae7",
+  "evidenceDirectory": "../../.github/modernize/code-migration/20261130132116",
+  "approvedRequirementsModified": false,
+  "otherTaskResultsPreserved": true,
+  "validation": {
+    "windowsRebuild": { "exitCode": 0, "errors": 0, "warnings": 0, "MSB3277": 0, "MSB3247": 0 },
+    "notificationChecks": { "assertions": 311, "passed": 311, "failed": 0 },
+    "blobRegression": { "assertions": 178, "passed": 178, "failed": 0 },
+    "differential": { "assertions": 280, "passed": 280, "failed": 0 },
+    "isolatedCompatibility": { "assertions": 72, "passed": 72, "failed": 0 },
+    "sharedConsumers": { "assertions": 11, "passed": 11, "failed": 0, "signatures": 596 },
+    "changedClosure": { "pins": 16, "rangeEdges": 37, "privateAssemblies": 15, "assemblyEdgesResolved": 74, "assemblyEdgesUnresolved": 0 },
+    "wholeApplication": { "baselineUnresolved": 9, "finalUnresolved": 9, "introducedUnresolved": 0, "finalEdges": 375, "resolved": 366, "loads": 58, "loadFailures": 0, "bindingIssues": 0 },
+    "hintPaths": { "checked": 56, "missing": 0 },
+    "wholePinGraph": { "baselinePins": 61, "finalPins": 64, "baselineNodes": 66, "finalNodes": 69, "baselineEdges": 100, "finalEdges": 108 },
+    "notificationHarnessCompileWarnings": 2,
+    "blobHarnessCompileWarnings": 1,
+    "isolatedHarnessCompileWarnings": 2,
+    "cveCheck": "UNAVAILABLE: required tool TypeError fetch failed; no clean scan. Inherited SqlClient GHSA-98g6-xh36-x2p7 unchanged.",
+    "standardTestWrapper": "FAILED before test execution: dotnet test solution --framework net48 --verbosity normal --no-build. Focused offline executable assertions reported separately.",
+    "consistency": "Reviewed required tool diff and final source changes; no remaining detected critical/major migration inconsistencies.",
+    "completeness": "Seven actual appmod-search-file searches; no active legacy messaging dependencies/imports/APIs/config/fallbacks. Immutable Task001 historical stubs/evidence preserved.",
+    "liveServiceTests": "UNRUN: separate authorization required",
+    "databaseBackedTests": "UNRUN: prohibited"
+  },
+  "packagesAdded": {
+    "Azure.Messaging.ServiceBus": "7.17.2",
+    "Azure.Core.Amqp": "1.3.0",
+    "Microsoft.Azure.Amqp": "2.6.4"
+  },
+  "existingPackageVersionsChanged": [],
+  "newOrChangedBindingRedirects": [],
+  "preservation": {
+    "allFourCrudSourcesUnchangedExceptAsyncHelperAndSignatures": true,
+    "sqlOperationsPackagesReferencesRedirectsAndConnectionsUnchanged": true,
+    "globalAsaxAndDataUnchanged": true,
+    "notificationModelUnchanged": true,
+    "pollingScriptUnchanged": true,
+    "blobServicesAndSharedCredentialSeamUnchanged": true,
+    "memoryVersion": "4.5.4",
+    "framework": "v4.8",
+    "mvc": "5.2.9",
+    "projectStyle": "classic",
+    "hostingTarget": "Windows App Service"
+  },
+  "baselineExceptions": {
+    "sqlClientAssembly6_8_0_0": ["Microsoft.IdentityModel.Protocols.OpenIdConnect", "Microsoft.IdentityModel.Protocols", "Microsoft.IdentityModel.Tokens", "System.IdentityModel.Tokens.Jwt", "Microsoft.IdentityModel.JsonWebTokens", "Microsoft.IdentityModel.Logging"],
+    "efHashCodeAssembly1_0_0_0": ["Microsoft.EntityFrameworkCore", "Microsoft.EntityFrameworkCore.Relational", "Microsoft.EntityFrameworkCore.SqlServer"],
+    "missingDeclaredPins": ["Microsoft.Data.SqlClient.SNI 2.1.1", "Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0", "Microsoft.IdentityModel.JsonWebTokens 6.8.0", "Microsoft.EntityFrameworkCore.Design 3.1.32", "Microsoft.NETCore.Platforms 1.1.0"],
+    "unexpandedMissingNuspecSubgraphs": 4,
+    "note": "All unchanged; outside changed closure. Full application/SQL/security readiness is not claimed."
+  },
+  "deliveryLimits": [
+    "Competing consumption, not broadcast",
+    "Lock loss and uncertain settlement can redeliver and duplicate toasts",
+    "Completion after response serialization is not proof of browser delivery",
+    "MarkAsRead remains a no-op; no outbox or schema added",
+    "SQL save remains committed when notification send fails"
+  ],
+  "azureOperations": 0,
+  "tokenAcquisitions": 0,
+  "sqlConnectionsOrStartup": 0,
+  "packagesRestoredFromExistingLocalCache": 3,
+  "laterTasksStarted": [],
+  "pushesDeploymentsOrPRs": 0
+}

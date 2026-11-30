@@ -42,7 +42,7 @@ namespace ContosoUniversity.Controllers
         // POST: Departments/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "Name,Budget,StartDate,InstructorID")] Department department)
+        public async System.Threading.Tasks.Task<ActionResult> Create([Bind(Include = "Name,Budget,StartDate,InstructorID")] Department department)
         {
             if (ModelState.IsValid)
             {
@@ -50,7 +50,7 @@ namespace ContosoUniversity.Controllers
                 db.SaveChanges();
                 
                 // Send notification for department creation
-                SendEntityNotification("Department", department.DepartmentID.ToString(), department.Name, EntityOperation.CREATE);
+                await SendEntityNotificationAsync("Department", department.DepartmentID.ToString(), department.Name, EntityOperation.CREATE);
                 
                 return RedirectToAction("Index");
             }
@@ -78,7 +78,7 @@ namespace ContosoUniversity.Controllers
         // POST: Departments/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "DepartmentID,Name,Budget,StartDate,InstructorID,RowVersion")] Department department)
+        public async System.Threading.Tasks.Task<ActionResult> Edit([Bind(Include = "DepartmentID,Name,Budget,StartDate,InstructorID,RowVersion")] Department department)
         {
             try
             {
@@ -88,7 +88,7 @@ namespace ContosoUniversity.Controllers
                     db.SaveChanges();
                     
                     // Send notification for department update
-                    SendEntityNotification("Department", department.DepartmentID.ToString(), department.Name, EntityOperation.UPDATE);
+                    await SendEntityNotificationAsync("Department", department.DepartmentID.ToString(), department.Name, EntityOperation.UPDATE);
                     
                     return RedirectToAction("Index");
                 }
@@ -151,7 +151,7 @@ namespace ContosoUniversity.Controllers
         // POST: Departments/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
+        public async System.Threading.Tasks.Task<ActionResult> DeleteConfirmed(int id)
         {
             Department department = db.Departments.Find(id);
             var departmentName = department.Name;
@@ -159,7 +159,7 @@ namespace ContosoUniversity.Controllers
             db.SaveChanges();
             
             // Send notification for department deletion
-            SendEntityNotification("Department", id.ToString(), departmentName, EntityOperation.DELETE);
+            await SendEntityNotificationAsync("Department", id.ToString(), departmentName, EntityOperation.DELETE);
             
             return RedirectToAction("Index");
         }

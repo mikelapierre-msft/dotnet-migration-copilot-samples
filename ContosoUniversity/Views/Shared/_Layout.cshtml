@@ -27,6 +27,10 @@
         </div>
     </nav>
     <div class="container body-content">
+        @if (TempData["NotificationWarning"] != null)
+        {
+            <div class="alert alert-warning" role="alert">@TempData["NotificationWarning"]</div>
+        }
         @RenderBody()
         <hr />
         <footer>
