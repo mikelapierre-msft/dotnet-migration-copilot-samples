@@ -17,6 +17,9 @@ if ($templateIndex -ge 0) {
     $record.templatePath = $path
     $record.templateExists = Test-Path -LiteralPath $path -PathType Leaf
     $record.templateExtension = [IO.Path]::GetExtension($path)
+    $parameterIndex = [Array]::IndexOf($args, '--parameters')
+    if ($parameterIndex -lt 0 -or -not $args[$parameterIndex + 1].StartsWith('@')) { exit 95 }
+    $record.parameters = (Get-Content -LiteralPath $args[$parameterIndex + 1].Substring(1) -Raw | ConvertFrom-Json).parameters
 }
 [IO.File]::AppendAllText((Join-Path $directory 'calls.jsonl'), (($record | ConvertTo-Json -Compress -Depth 10) + [Environment]::NewLine))
 if ($env:CONTOSO_IAC_MOCK_FAIL -eq $args[0]) { exit 97 }

@@ -1,32 +1,65 @@
 targetScope = 'resourceGroup'
 
 @allowed(['live', 'golden'])
-param stage string
-param location string
-param tenantId string
+param stage string = 'live'
+param location string = resourceGroup().location
+param tenantId string = subscription().tenantId
 
-@description('Operator-owned dedicated Windows app/plan. Not an adoption or slot template.')
-param appName string
-param planName string
+@description('Stable logical identity, hashed in full, never embedded in resource names. Changing identity/location/stage creates different resources; not adoption.')
+@minLength(1)
+@maxLength(1024)
+param logicalIdentifier string = 'contosouniversity'
+
+// Sole naming implementation. No wrapper-side naming algorithm. Case-normalized
+// subscription/RG/location/logical identity + stage, not deployment name/time.
+// uniqueString is a deterministic 13-character (64-bit) suffix, NOT an
+// availability guarantee. Type prefixes and bounded stages keep even KV <=24.
+@minLength(2)
+@maxLength(60)
+param appName string?
+@minLength(1)
+@maxLength(60)
+param planName string?
 @allowed(['B1', 'B2', 'B3', 'S1', 'S2', 'S3', 'P1v3', 'P2v3', 'P3v3'])
-param planSku string
-param storageAccountName string
+param planSku string = 'B1'
+@minLength(3)
+@maxLength(24)
+param storageAccountName string?
 @allowed(['Standard_LRS', 'Standard_ZRS', 'Standard_GRS', 'Standard_RAGRS'])
-param storageSku string
-param containerName string
-param serviceBusNamespaceName string
+param storageSku string = 'Standard_LRS'
+@minLength(3)
+@maxLength(63)
+param containerName string?
+@minLength(6)
+@maxLength(50)
+param serviceBusNamespaceName string?
 @allowed(['Basic', 'Standard'])
-param serviceBusSku string
-param queueName string
-param vaultName string
+param serviceBusSku string = 'Basic'
+@minLength(1)
+@maxLength(260)
+param queueName string?
+@minLength(3)
+@maxLength(24)
+param vaultName string?
 @allowed(['standard', 'premium'])
-param vaultSku string
+param vaultSku string = 'standard'
 
 @description('Opt in ONLY after an operator has separately bootstrapped DemoBanner. No secret value is accepted.')
 param grantBannerAccess bool = false
 
+var suffix = uniqueString(toLower(subscription().subscriptionId), toLower(resourceGroup().name), toLower(location), stage, toLower(logicalIdentifier))
+var names = {
+  app: appName ?? 'app-${stage}-${suffix}'
+  plan: planName ?? 'asp-${stage}-${suffix}'
+  storage: storageAccountName ?? 'st${stage}${suffix}'
+  container: containerName ?? 'teaching-materials-${stage}-${suffix}'
+  bus: serviceBusNamespaceName ?? 'sb-${stage}-${suffix}'
+  queue: queueName ?? 'notifications-${stage}-${suffix}'
+  vault: vaultName ?? 'kv-${stage}-${suffix}'
+}
+
 resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
-  name: planName
+  name: names.plan
   location: location
   tags: { DemoStage: stage }
   kind: 'app'
@@ -41,7 +74,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
 }
 
 resource app 'Microsoft.Web/sites@2023-12-01' = {
-  name: appName
+  name: names.app
   location: location
   tags: { DemoStage: stage }
   kind: 'app'
@@ -64,7 +97,7 @@ resource app 'Microsoft.Web/sites@2023-12-01' = {
 }
 
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-  name: storageAccountName
+  name: names.storage
   location: location
   tags: { DemoStage: stage }
   kind: 'StorageV2'
@@ -85,12 +118,12 @@ resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
 
 resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
   parent: blobs
-  name: containerName
+  name: names.container
   properties: { publicAccess: 'None' }
 }
 
 resource bus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
-  name: serviceBusNamespaceName
+  name: names.bus
   location: location
   tags: { DemoStage: stage }
   sku: {
@@ -105,7 +138,7 @@ resource bus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
 
 resource queue 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = {
   parent: bus
-  name: queueName
+  name: names.queue
   properties: {
     lockDuration: 'PT1M'
     maxDeliveryCount: 10
@@ -114,7 +147,7 @@ resource queue 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = {
 }
 
 resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
-  name: vaultName
+  name: names.vault
   location: location
   tags: { DemoStage: stage }
   properties: {
@@ -134,7 +167,7 @@ resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
 // Separate deployment boundary makes the newly allocated principal ID available
 // for deterministic GUIDs before assignment deployment starts.
 module access './access.bicep' = {
-  name: 'contoso-${stage}-access'
+  name: 'access-${uniqueString(app.id)}'
   params: {
     principalId: app.identity.principalId
     storageAccountName: storage.name
@@ -148,15 +181,16 @@ module access './access.bicep' = {
 
 // Safe configuration only; no app payload, SQL, telemetry or secret output.
 output appId string = app.id
+output resolvedAppName string = app.name
 output appUrl string = 'https://${app.properties.defaultHostName}'
 output containerId string = container.id
 output queueId string = queue.id
 output bannerScope string = '${vault.id}/secrets/DemoBanner'
 output appSettings object = {
   StorageServiceUri: storage.properties.primaryEndpoints.blob
-  StorageContainerName: containerName
+  StorageContainerName: container.name
   ServiceBusFullyQualifiedNamespace: split(split(split(bus.properties.serviceBusEndpoint, '://')[1], '/')[0], ':')[0]
-  ServiceBusQueueName: queueName
+  ServiceBusQueueName: queue.name
   KeyVaultUri: vault.properties.vaultUri
   DemoBannerSecretName: 'DemoBanner'
   DemoStage: stage
