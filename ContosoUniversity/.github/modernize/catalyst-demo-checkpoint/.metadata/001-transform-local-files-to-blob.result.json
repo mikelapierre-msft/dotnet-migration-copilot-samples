@@ -1,0 +1,53 @@
+{
+  "taskId": "001-transform-local-files-to-blob",
+  "status": "NEEDS_INPUT",
+  "sessionId": "2cb5d855-5b2d-4b70-945c-bdcb0c0269ea",
+  "implementationCompleted": false,
+  "retainedApplicationChanges": [],
+  "evidenceDirectory": "../../code-migration/20261130102113",
+  "approvedRequirementsModified": false,
+  "preservation": {
+    "preExistingFilesChecked": 111,
+    "byteIdentical": 111,
+    "changed": 0,
+    "missing": 0,
+    "sqlFilesAndConfigurationUnchanged": true
+  },
+  "validation": {
+    "candidateBuild": { "exitCode": 0, "errors": 0, "warnings": 2, "accepted": false },
+    "restoredOriginalBuild": { "exitCode": 0, "errors": 0, "warnings": 0 },
+    "candidateDependencyCheck": {
+      "exitCode": 1,
+      "visitedNodesBeforeEarlyExit": 13,
+      "confirmedViolations": 1,
+      "reason": "DiagnosticSource 6.0.1 requires Unsafe >= 6.0.0; candidate pinned 4.7.1 to preserve existing 4.0.6.0 assembly redirect."
+    },
+    "tests": {
+      "runnerExitCode": 1,
+      "executed": 0,
+      "passed": 0,
+      "failedTestCases": 0,
+      "runnerError": "MSB4019: dotnet test lacks classic WebApplication.targets",
+      "focusedMockedTests": "Blocked at dependency compatibility gate; not implemented/run"
+    },
+    "cveCheck": "Unavailable: tool TypeError fetch failed; no clean scan claim",
+    "liveServiceTests": "UNRUN: no separate authorization",
+    "databaseBackedTests": "UNRUN: prohibited"
+  },
+  "question": {
+    "id": "task001-shared-sdk-binding-compatibility",
+    "target": "execution coordinator / approval owner",
+    "type": "scope-boundary-decision",
+    "blocking": true,
+    "text": "Does the SQL preservation boundary permit explicitly bounded SDK-required shared dependency and binding-redirect changes, specifically Unsafe 4.0.6.0 to 6.0.0.0 and any validated supporting MSAL/DiagnosticSource redirects, while retaining EF/SqlClient/SNI and all SQL code/configuration? If shared redirects are also frozen, the task remains blocked unless a supported, validated compatible SDK graph is supplied.",
+    "options": [
+      "Keep all shared redirects frozen; retain NEEDS_INPUT until a compatible supported graph is established.",
+      "Separately authorize only identified SDK-required shared dependency/redirect changes after reviewing their SQL-consumer impact; no such authorization is assumed."
+    ],
+    "default": "No exception; stop without implementing tasks 002/003."
+  },
+  "sharedSeamHandoff": "No seam landed. Azure.Identity/Core/MSAL/Unsafe compatibility affects later tasks. Preserve explicit system-assigned ManagedIdentityCredential in Azure and isolated AzureCliCredential locally; no fallback chain or CLI state changes.",
+  "azureOperations": 0,
+  "commits": 0,
+  "laterTasksStarted": []
+}
