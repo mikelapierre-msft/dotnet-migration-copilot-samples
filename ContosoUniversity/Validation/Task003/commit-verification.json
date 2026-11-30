@@ -1,0 +1,83 @@
+{
+  "commit": "88503c5bd83c3ab03b0dade0763849a68cfae263",
+  "parent": "6b00d34b49da8baa4e34852e5aad0dac886ec068",
+  "message": "Code migration completed: persist direct DemoBanner offline validation and truthful helper commit audit\n\nImplementation and final offline checks pass; retain the implicit summary-helper commit without rewriting history and record its missing-trailer limitation. Local only; no push.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: b0636eeb-0703-40ef-94cb-131d91d513b0\n",
+  "fileCount": 5,
+  "taskOnly": true,
+  "requiredTrailers": true,
+  "committedTextMatchesWorkingFiles": true,
+  "previousCommitsPreserved": true,
+  "expectedParent": true,
+  "changes": [
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/progress.md",
+      "before": [
+        "100644",
+        "8c64d4efec0132ed1463161fc3fdad06cccad57f"
+      ],
+      "after": [
+        "100644",
+        "fe03788e067cf6721563893606eaa77230cf7d3c"
+      ],
+      "committedSHA256": "713c86377933ce910e258f03b8aed51167685379bc880e66e0f7bd95b48ea6f6",
+      "workingSHA256": "355b8b42780a3fc26dda5db83a1d726876de5a845df9dfcfc6d5fbcbedf6ac65",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Persist-Result.ps1",
+      "before": [
+        "100644",
+        "853b3b597b6a067c1a91e25363fa9cdca3b7b5b2"
+      ],
+      "after": [
+        "100644",
+        "af15b9958f49178700b4522335f44225cbf09095"
+      ],
+      "committedSHA256": "3d863e0e0f473a18b22505149278a0b104035b1ca1b183a241e9116a8592b89f",
+      "workingSHA256": "2f7ce8eab120bb92235703a08184f86ae5b8c556fb91000d01330858e88de7d4",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/README.md",
+      "before": [
+        "100644",
+        "b5250265a25f2d4e81cf30b8d99b1e672c463987"
+      ],
+      "after": [
+        "100644",
+        "ebf89ab110ef318c023ef2e84826382e0fc6d808"
+      ],
+      "committedSHA256": "304f15f9aaaf419e242d237aa9a40fedeca5f6542af144445599cf11132811d6",
+      "workingSHA256": "5d104367c3e36660b420f19297bbf789109c34b6df4bbc52729fd2af919f96e9",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/commit-receipt.json",
+      "before": null,
+      "after": [
+        "100644",
+        "33e2af5f7198936762d4c8deb4886990c594d432"
+      ],
+      "committedSHA256": "b404f8ea98a1e916484576dc92aecc44403383260703df00ac839e9c414731d5",
+      "workingSHA256": "54c3a351938a446f8f6c7dc400e6790ed37ff56b9da3c1308b085995d3b64f0a",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/result.json",
+      "before": [
+        "100644",
+        "fe904687026d48329846fa663ec6afe2fe9ea980"
+      ],
+      "after": [
+        "100644",
+        "2359c28bf0d984a7783e18c0cca569b60b48ae28"
+      ],
+      "committedSHA256": "1363576a6f1a12cd30c54490867de318850584858686e0eb57f6f6597f188d47",
+      "workingSHA256": "c08701430b3be9f1cd87c4d35775d15def61a4bd0b7d6d6ccd0a7dc4cb58d599",
+      "textMatches": true
+    }
+  ],
+  "noCommandsOrRefWrites": true,
+  "implementationAndValidationFilesMatch": true,
+  "passed": true
+}
