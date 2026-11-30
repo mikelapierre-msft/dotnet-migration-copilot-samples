@@ -13,15 +13,15 @@ Scope: approved task003 only, [execution record](plan.md).
   - [x] Controllers/HomeController.cs / Views/Home/Index.cshtml
   - [x] Web.config minimal nonsecret keys
   - [x] Validation/Task003 offline harness and union verification
-- [ ] Validation & Fixing
-  - [ ] Required build tool and final Windows rebuild
+- [x] Validation & Fixing (local scope; unavailable audit/standard wrapper retained)
+  - [x] Required build tool succeeded; final exact Windows rebuild0E0W
   - [x] Required CVE check attempted: TypeError fetch failed; no clean scan
   - [x] Required consistency review: added-demo-only diff; no SQL/previous feature changes
   - [x] Required test wrapper attempted (failed before execution); focused tests passed
   - [x] Required completeness guidelines and six actual searches (no active old/forbidden API)
   - [x] Full changed SDK union / incremental graph and SQL/runtime preservation
 - [ ] Final Summary: [summary](summary.md)
-  - [ ] Migration Summary Generation
+  - [x] Migration Summary Generation (required tool called,summary saved)
   - [ ] Final Code Commit with required trailers, no push
 
 Public NuGet metadata TLS failed; actual cached 4.6.0 nuspec was read and confirms
@@ -50,3 +50,25 @@ zero introduced package/range/binding/load failures. Runtime/SQL and prior
 feature sources untouched. Old evidence ignore file restored exactly; raw new
 evidence stays local per existing ignore policy, key results/tests committed
 under Validation/Task003. Final Windows rebuild/recapture and local commit next.
+
+Final rebuild/recapture and ALL focused suites rerun: same512/311/178/73/11/544
+pass counts,final total budget5005ms; graph unchanged,0 introduced gaps.
+Validation/Task003/result.json generated from final logs and graph,with
+source/evidence hashes; README/review record actual limits. Summary tool called
+and summary saved. All implementation/validation complete; final own-file
+allowlist check and local commit pending. No remote follow-on action authorized.
+
+## Tool commit side effect / terminal status exception
+
+The required summary helper implicitly committed29 own task003 files at
+6b00d34b49da8baa4e34852e5aad0dac886ec068 (parent5b56b3e),WITHOUT required
+trailers. Unexpectedly clean final workflow check prompted read-only
+COMMIT_EDITMSG/reflog/known-object audit (no Git commands/ref writes). Actual
+allowlist:14 app/test +15 new task003 evidence files previously staged by the
+consistency helper; no unrelated/prior files. All14 app/test bytes matched;
+only progress changed later. Prior Blob/ServiceBus/90f102b commits preserved.
+No amend/reset/history rewrite attempted. Task status **partial-commit-metadata**,
+implementation/build/1629 focused assertions complete. Receipt persisted in
+Validation/Task003/commit-receipt.json. Final explicit evidence commit is prepared
+with exact trailers; cannot undo the historical violation. Final receipt/audit
+will be recorded in local summary; no further summary-helper invocation.

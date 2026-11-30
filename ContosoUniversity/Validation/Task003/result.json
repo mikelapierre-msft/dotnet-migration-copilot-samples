@@ -1,27 +1,28 @@
 {
   "task": "003-transform-key-vault-demobanner",
-  "status": "complete-local-offline",
+  "status": "partial-commit-metadata",
+  "implementationAndOfflineValidation": "complete; only unmet requirement is implicit helper commit trailers when receipt reports absent",
   "sessionId": "c41c2159-bcc1-4adc-a48e-82001e9786b4",
   "branch": "modernize/dotnet-20261130171430",
   "baselineCommit": "5b56b3e9b59323545db81a93b94efb11460c3405",
   "implementation": "Direct Azure.Security.KeyVault.Secrets4.6.0 SecretClient.GetSecretAsync for DemoBanner only; normal Razor encoding; shared explicit MI/isolated CLI; safe unavailable states;3s network/5s total cancellation; no substitution/fallback/write/enumeration.",
   "build": {
     "tool": "required build wrapper succeeded, then exact Windows MSBuild Release Rebuild",
+    "exitCode": 0,
+    "errors": 0,
     "MSB3247": 0,
     "warnings": 0,
-    "MSB3277": 0,
-    "errors": 0,
-    "exitCode": 0
+    "MSB3277": 0
   },
   "checks": {
-    "signatures": 596,
-    "unionAndPreservation": 544,
-    "sharedConsumers": 11,
-    "banner": 512,
-    "failed": 0,
     "blob": 178,
+    "banner": 512,
+    "signatures": 596,
+    "failed": 0,
     "notificationsSendANDReceive": 311,
-    "isolated": 73
+    "sharedConsumers": 11,
+    "isolated": 73,
+    "unionAndPreservation": 544
   },
   "original": {
     "pins": 45,
@@ -42,37 +43,10 @@
     "unresolved": 9
   },
   "fullChangedSDKUnion": {
-    "pins": 28,
     "privateAssemblies": 27,
-    "satisfiedRanges": 62,
-    "roots": [
-      "Azure.Core",
-      "Azure.Core.Amqp",
-      "Azure.Identity",
-      "Azure.Messaging.ServiceBus",
-      "Azure.Security.KeyVault.Secrets",
-      "Azure.Storage.Blobs",
-      "Azure.Storage.Common",
-      "Microsoft.Azure.Amqp",
-      "Microsoft.Identity.Client",
-      "Microsoft.Identity.Client.Extensions.Msal",
-      "Microsoft.IdentityModel.Abstractions",
-      "System.ClientModel",
-      "System.Diagnostics.DiagnosticSource",
-      "System.IO.FileSystem.AccessControl",
-      "System.IO.Hashing",
-      "System.Memory.Data",
-      "System.Runtime.CompilerServices.Unsafe",
-      "System.Security.AccessControl",
-      "System.Security.Cryptography.ProtectedData",
-      "System.Security.Principal.Windows",
-      "System.Text.Encodings.Web",
-      "System.Text.Json",
-      "System.ValueTuple"
-    ],
-    "resolvedAssemblyEdges": 148,
     "unresolvedIntroduced": 0,
-    "rangeViolations": 0,
+    "satisfiedRanges": 62,
+    "pins": 28,
     "assets": [
       {
         "outputHashMatches": true,
@@ -349,30 +323,57 @@
         "frameworkProvided": true,
         "package": "System.ValueTuple"
       }
+    ],
+    "resolvedAssemblyEdges": 148,
+    "rangeViolations": 0,
+    "roots": [
+      "Azure.Core",
+      "Azure.Core.Amqp",
+      "Azure.Identity",
+      "Azure.Messaging.ServiceBus",
+      "Azure.Security.KeyVault.Secrets",
+      "Azure.Storage.Blobs",
+      "Azure.Storage.Common",
+      "Microsoft.Azure.Amqp",
+      "Microsoft.Identity.Client",
+      "Microsoft.Identity.Client.Extensions.Msal",
+      "Microsoft.IdentityModel.Abstractions",
+      "System.ClientModel",
+      "System.Diagnostics.DiagnosticSource",
+      "System.IO.FileSystem.AccessControl",
+      "System.IO.Hashing",
+      "System.Memory.Data",
+      "System.Runtime.CompilerServices.Unsafe",
+      "System.Security.AccessControl",
+      "System.Security.Cryptography.ProtectedData",
+      "System.Security.Principal.Windows",
+      "System.Text.Encodings.Web",
+      "System.Text.Json",
+      "System.ValueTuple"
     ]
   },
   "incrementalKeyVault": {
+    "satisfiedRanges": 33,
     "newPackages": 1,
     "newDirectRanges": 4,
-    "pins": 14,
-    "satisfiedRanges": 33
+    "pins": 14
   },
   "preservation": "All existing pins/references/redirects,SQL connection/configuration,Global.asax.cs,Data/,models,Blob/ServiceBus/shared sources unchanged. net48/MVC5.2.9/classic/Windows retained.",
   "consistency": {
     "major": 0,
-    "toolCalled": true,
     "critical": 0,
+    "toolCalled": true,
     "review": "No unintended application behavior differences; only authorized additive demo"
   },
   "completeness": {
-    "toolCalled": true,
     "activeIssues": 0,
-    "actualSearches": 6,
-    "testProhibitionMatchesRetained": true
+    "testProhibitionMatchesRetained": true,
+    "toolCalled": true,
+    "actualSearches": 6
   },
   "cve": {
-    "inheritedUnchanged": "SqlClient GHSA-98g6-xh36-x2p7",
     "error": "TypeError: fetch failed",
+    "inheritedUnchanged": "SqlClient GHSA-98g6-xh36-x2p7",
     "status": "unavailable",
     "securityCleanClaim": false
   },
@@ -382,6 +383,11 @@
     "actualOfflineTests": "source-compiled harnesses above"
   },
   "limits": {
+    "fullAppClosureClaim": false,
+    "azureGoldenReady": false,
+    "unknownMetadataSubgraphs": 4,
+    "missingDeclaredPins": 5,
+    "liveTestsRun": false,
     "wholeAppInheritedUnresolved": [
       "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0.0 FileNotFoundException",
       "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols 6.8.0.0 FileNotFoundException",
@@ -393,24 +399,19 @@
       "UNRESOLVED Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
       "UNRESOLVED Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException"
     ],
-    "localDBUnchanged": true,
-    "liveTestsRun": false,
-    "unknownMetadataSubgraphs": 4,
-    "fullAppClosureClaim": false,
-    "missingDeclaredPins": 5,
-    "azureGoldenReady": false
+    "localDBUnchanged": true
   },
   "boundaries": {
-    "remoteRefsChanged": false,
-    "resourceOrRBACChanged": false,
-    "secretsReadOrWritten": false,
-    "AzureCalled": false,
     "appStarted": false,
-    "PRCreated": false,
+    "SQLConnected": false,
     "deployed": false,
+    "resourceOrRBACChanged": false,
     "pushed": false,
+    "secretsReadOrWritten": false,
     "realTokenAcquired": false,
-    "SQLConnected": false
+    "remoteRefsChanged": false,
+    "AzureCalled": false,
+    "PRCreated": false
   },
   "sourceHashes": [
     {
@@ -497,6 +498,10 @@
       "file": "closure-candidate.json"
     },
     {
+      "sha256": "54C3A351938A446F8F6C7DC400E6790ED37FF56B9DA3C1308B085995D3B64F0A",
+      "file": "implicit-commit-audit.json"
+    },
+    {
       "sha256": "6B9292D12F1A85F0DD84087DE0F8147DEA26427E3833688A0454A35784E48765",
       "file": "isolated-compile.log"
     },
@@ -524,5 +529,16 @@
   "requiredCommitTrailers": [
     "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
     "Copilot-Session: b0636eeb-0703-40ef-94cb-131d91d513b0"
-  ]
+  ],
+  "implicitCommitAudit": {
+    "parent": "5b56b3e9b59323545db81a93b94efb11460c3405",
+    "taskOnly": true,
+    "implementationAndValidationFilesMatch": true,
+    "requiredTrailers": false,
+    "commit": "6b00d34b49da8baa4e34852e5aad0dac886ec068",
+    "files": 29,
+    "receipt": "Validation/Task003/commit-receipt.json",
+    "limitation": "Missing required trailers. No amend/reset/history rewrite attempted. Final explicit evidence commit will use required exact trailers, but cannot repair this historical violation without forbidden rewrite.",
+    "previousCommitsPreserved": true
+  }
 }

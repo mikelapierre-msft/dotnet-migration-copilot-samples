@@ -117,3 +117,23 @@ acquisition,secret lookup,Azure call,resource/RBAC change,provisioning,deploymen
 push,PR or remote-reference action. No helpers remain running. No live banner,
 Blob round trip,queue round trip or full-app CRUD proof; unchanged LocalDB and
 startup EnsureCreated/seed mean this is **not Azure/golden readiness**.
+
+## Commit-metadata exception (task status: partial)
+
+Implementation and final offline validation above are complete and persistent.
+However, the required summary helper unexpectedly created local commit
+`6b00d34b49da8baa4e34852e5aad0dac886ec068` with message
+`Commit all changes before code migration completed: 2026-11-30 14:01:21`
+and **without the mandatory trailers**. The consistency helper had previously
+staged15 new task003 evidence files; the implicit commit contains those and14
+own app/test files,29 total. Read-only object verification confirmed the exact
+task-only allowlist,all14 app/test contents and prior task/90f102b ancestry;
+only tracked progress subsequently changed. No unrelated/prior edits swept.
+See `commit-receipt.json` for actual paths/hashes/message.
+
+No amend/reset/history rewrite was attempted. The final explicit workflow
+evidence commit uses the exact authorized trailers but cannot retroactively
+repair the helper-created commit. Thus **not every new commit satisfies the
+trailer requirement**; result.json truthfully reports partial-commit-metadata,
+not an implementation/build/test failure. No further summary-helper invocation,
+push or cloud/GitHub phase follows.

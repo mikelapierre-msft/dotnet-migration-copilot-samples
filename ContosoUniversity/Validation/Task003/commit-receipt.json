@@ -1,0 +1,353 @@
+{
+  "commit": "6b00d34b49da8baa4e34852e5aad0dac886ec068",
+  "parent": "5b56b3e9b59323545db81a93b94efb11460c3405",
+  "message": "Commit all changes before code migration completed: 2026-11-30 14:01:21\n",
+  "fileCount": 29,
+  "taskOnly": true,
+  "requiredTrailers": false,
+  "committedTextMatchesWorkingFiles": false,
+  "previousCommitsPreserved": true,
+  "expectedParent": true,
+  "changes": [
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/banner-compile.log",
+      "before": null,
+      "after": [
+        "100644",
+        "33204ab99d10942ab34d77341797421b99524882"
+      ],
+      "committedSHA256": "b46dcdce80c3e8759c5b775849897d4f72372715e09632f7ed07fa5f0c1a6af6",
+      "workingSHA256": "f924d44ed6daa5205919d06edfdb749e41864b8fe5974cf0f6e7378e8f0b74b0",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/baseline-assembly-checks.log",
+      "before": null,
+      "after": [
+        "100644",
+        "6e3cb5b0b05422daea9cdcd8b585846cf5256e6c"
+      ],
+      "committedSHA256": "5eff037de3c507d5c3398675dfa6e8c2c943d8dd7db3861d366d9c34aad34eae",
+      "workingSHA256": "70ded81601924f3bf42b652b26426756985731682d86808637e029054ae24258",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/baseline-hashes.json",
+      "before": null,
+      "after": [
+        "100644",
+        "42c2bb4810f24fa814f670add77eaca4fb49d8ae"
+      ],
+      "committedSHA256": "bc300a6204ebe0045dc6f703d75941828dc06df4d5a0941a9d0abc3831be5f1e",
+      "workingSHA256": "27ffaa60692abc6b634c5d84995cb665b40fa106c8b366853b70e2a8173d150a",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/baseline-output-identities.json",
+      "before": null,
+      "after": [
+        "100644",
+        "825f65e0bac11ef07833493a1d09cc660a1f9e4a"
+      ],
+      "committedSHA256": "8ec13b214d1ed23010d1d5667acf15d6fca670d26b06361cb16af9aa4193e7dc",
+      "workingSHA256": "8d05f9845d389f6543a4212e1ad08a973bb9739945856a32f1df92c42bd988df",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/baseline-source.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "b0dd70a0952bf40b483cc1dac264dec67cc444ac"
+      ],
+      "committedSHA256": "57ce46a3900adf75032a8e7429fcdda512d4385e61384432439426ae1788b989",
+      "workingSHA256": "57ce46a3900adf75032a8e7429fcdda512d4385e61384432439426ae1788b989",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/build.log",
+      "before": null,
+      "after": [
+        "100644",
+        "b288892afeba4081aab1dca7033fe665970928d9"
+      ],
+      "committedSHA256": "5d1f6933358fde56a984839a56fccd3421ab48b2d936179a8aa0007130dc9407",
+      "workingSHA256": "2ac19384f530b81bc5cb39bb22a49fbf64f0101a6631adae6cbea95ba681a695",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/candidate-assembly-checks.log",
+      "before": null,
+      "after": [
+        "100644",
+        "906cb680d2adae1a4d2035d36d4e6320562cb7d7"
+      ],
+      "committedSHA256": "323ba33e25e4009f9904ebec8a488dced7625f714a494eba7a5c17fd44648132",
+      "workingSHA256": "85fb1beccc371569d6e1d7ab73e520b2ca7f30ae134cfd7034cb520508eb7c7f",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/candidate-hashes.json",
+      "before": null,
+      "after": [
+        "100644",
+        "38f960fa370464247575fa19504d6833534b751c"
+      ],
+      "committedSHA256": "0863b58c38796924f651b8f4a146ac09a8821c9f884b2a08944175d1b1d67a5a",
+      "workingSHA256": "bf1fb483eb0ed9780a616d9da4e83fb398586f81bd2ea1839f69228c8f8916a7",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/candidate-output-identities.json",
+      "before": null,
+      "after": [
+        "100644",
+        "9e60151eff8cca23123271751328bc33fae8858c"
+      ],
+      "committedSHA256": "3282633a3bc734408fbf124aebf94f1cdb6b83a426310f2b47ee24b88e03cbd0",
+      "workingSHA256": "6986f048cb30bc270edacf57af400294e91bd352217665c95fd7d8494622f02a",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/closure-baseline.json",
+      "before": null,
+      "after": [
+        "100644",
+        "18e5b1fbd6f30339b35f7a9bb29adeace569acae"
+      ],
+      "committedSHA256": "ac4b0d0b3fff41f00b119106b17f5d4fac93dd40dc57a3dd7a44761e16a034c6",
+      "workingSHA256": "008db06bffef58bde96f7780e8cf09ae2aaa2845c3bd933252304eae39ebca01",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/closure-candidate.json",
+      "before": null,
+      "after": [
+        "100644",
+        "b0d5877dfb9e5cfc5e128bb5be542349e8fd60fb"
+      ],
+      "committedSHA256": "36ee82459846be2f8f1b7add9ad63833a4bca61571c50788b07f03d4c5ba001f",
+      "workingSHA256": "8fb5a5d99c3f124c6e15c43e1312fb5e311dcb16caa8f0ac254fe2d7a2da3879",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/notification-checks.log",
+      "before": null,
+      "after": [
+        "100644",
+        "489bfbb65030cbe45f80c61bb022d5e1d66858d5"
+      ],
+      "committedSHA256": "352c414d8ae9d1e770402188c8107763c2aefe3f078356901edaca788279a712",
+      "workingSHA256": "d50e42bd275902ad4f619fe44dddf218d0a520c6c9c516df5418b79adfcfba8c",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/notification-compile.log",
+      "before": null,
+      "after": [
+        "100644",
+        "fa7768312342097b6528918cea1e5535f61fb72f"
+      ],
+      "committedSHA256": "4c6770ec1598e20ab899c808c2d24d03daef2dfadbfc524a53ead180e1c39a32",
+      "workingSHA256": "ce9047db5891bc3639435455296c58071809adc39233b22f08688c292658aad8",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/plan.md",
+      "before": null,
+      "after": [
+        "100644",
+        "8bfb28008789fb1d65689bfea091451a878da47a"
+      ],
+      "committedSHA256": "ab84d0923e43207cd1c10144c3cbe5de11299135ffbef4d7fa6223c2e6ba691d",
+      "workingSHA256": "99a576482645a6fbe6f30e46b36c121432ba33c89b8a6f27ebdaa6b613fd7304",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/.github/modernize/code-migration/20261130134513/progress.md",
+      "before": null,
+      "after": [
+        "100644",
+        "8c64d4efec0132ed1463161fc3fdad06cccad57f"
+      ],
+      "committedSHA256": "9c0e1318fb3116b1c5d21a5c7a12938434d12bc81d54829a319c129f696c80de",
+      "workingSHA256": "8ea527cc93095060b2116c1400070a306cc32508632e17789ccff4212b4e0b9f",
+      "textMatches": false
+    },
+    {
+      "path": "ContosoUniversity/ContosoUniversity.csproj",
+      "before": [
+        "100644",
+        "e7f0d6e9eaca591e73ff5660285b8d060b3ea6d4"
+      ],
+      "after": [
+        "100644",
+        "193a5583c7913951f51eee3bb34393cae95a066d"
+      ],
+      "committedSHA256": "9d385a51a8c995b24916477e39c237fae60cb9cbea6c7ac916fdc6145eede1e0",
+      "workingSHA256": "34df08d959369c9f99d4dc67a30cd5d3b97d523912632ce027e1037bb5831a6f",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Controllers/HomeController.cs",
+      "before": [
+        "100644",
+        "c6fd682c0d256102f2c1bb86aa5f00e2d8c17952"
+      ],
+      "after": [
+        "100644",
+        "7a8c9ac6a0cd2a9ebaa8c132b8c796de138244f3"
+      ],
+      "committedSHA256": "24b862ced587e44831c289aec2517e7030f2a36324cb6d7a34f6c9a12d34598b",
+      "workingSHA256": "e5ad305cf719d8f8b9b2f33e9b68161721cc1b8a3d60f8427d76712b4da38efe",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Services/DemoBannerService.cs",
+      "before": null,
+      "after": [
+        "100644",
+        "b73418514e04c2a0608d93881ae87625c1b27566"
+      ],
+      "committedSHA256": "81724f3fd904e57068532d99ef6a8e513ad4b34cbf667f961f08893b4224734b",
+      "workingSHA256": "8a7ce499fca512f7c298faf3a3f72aaf61a354df780ba65962193c964cd70685",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Capture.ps1",
+      "before": null,
+      "after": [
+        "100644",
+        "81cd30aac117ca5538a1f7b3a143fb7d6de5af60"
+      ],
+      "committedSHA256": "4154428bdaa533b16af070770c26ab0da1c49d1ba56f1b0ed546a8b70f9742c1",
+      "workingSHA256": "5c7909e48c56bcdcaf4f92bfe189e292594d6c11095cb3b7b9bd1bc55345182f",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/DemoBannerChecks.cs",
+      "before": null,
+      "after": [
+        "100644",
+        "15320dead183f6cf1e119daf95c32e48f1db424f"
+      ],
+      "committedSHA256": "73f8b303092158dc44c52693913162a4f3c70b86e7ec36d449fe100b534cecd3",
+      "workingSHA256": "992f869e246b8a7cab1537905fb6a9f78bdd3dd8993841a9279df0b7926bdf6d",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Persist-Result.ps1",
+      "before": null,
+      "after": [
+        "100644",
+        "853b3b597b6a067c1a91e25363fa9cdca3b7b5b2"
+      ],
+      "committedSHA256": "a58f6edb7c838c85ab57eaeb3be4193fe7558c4c1bc51caf26c2fd6237772b51",
+      "workingSHA256": "7d574ad23612c09820e214e923856a5aaf9dea37f7d246363e7a395c2b74d1a3",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/README.md",
+      "before": null,
+      "after": [
+        "100644",
+        "b5250265a25f2d4e81cf30b8d99b1e672c463987"
+      ],
+      "committedSHA256": "426b1400af1837603341297911dfa73dcbd5a6c712310d5c4d9025613fba8c19",
+      "workingSHA256": "2fc4874cdf2041f65e2624669134f834dc24ade413205fac302609f2e38c72cc",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Run-Checks.ps1",
+      "before": null,
+      "after": [
+        "100644",
+        "60325df79d638a531ebe1c8beacbfffc5231a48c"
+      ],
+      "committedSHA256": "5d3c685c02a36bdfb8d69bbeda044e59b51cc7ae2cbc2383a0b738332ba8eb9b",
+      "workingSHA256": "061ba575766e9b139d5c6b1bbf606cfe6abb0db363d153bf98b6740d8d7ecb61",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Run-Regressions.ps1",
+      "before": null,
+      "after": [
+        "100644",
+        "8417d98d59293c2cc119b39dd9cab8fc3ac07fd4"
+      ],
+      "committedSHA256": "a3189a63a1e3d0991c69a8673495ca1d3a06695588a1e4b486f4cbd3a9240f46",
+      "workingSHA256": "27260834f785309a0df0cea22ff648c2e5e34b27be75a6991f076dd407f557b0",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/Verify-Union.ps1",
+      "before": null,
+      "after": [
+        "100644",
+        "f2c2421e3e1e9eecf6e29fedfe3ede5a84fe5996"
+      ],
+      "committedSHA256": "648ae4a85f5c59451053d8310e37f6b17da03442a6b485bb7819bc5245234ee4",
+      "workingSHA256": "d9c6b072b489c5e894abbc842b88ef4ff26e90ddc1e04664ccd419e6e3654245",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Validation/Task003/result.json",
+      "before": null,
+      "after": [
+        "100644",
+        "fe904687026d48329846fa663ec6afe2fe9ea980"
+      ],
+      "committedSHA256": "68d15b12a65f49327a019e7b02be28ab790436593205d4f86b902c91b1485a0f",
+      "workingSHA256": "1d12733df11b7ea2944b481e199481d9493027163b1bdc663d8c81f10d20c2f5",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Views/Home/Index.cshtml",
+      "before": [
+        "100644",
+        "a79eba1c44f03daa10da91c0b99a9308c9be261b"
+      ],
+      "after": [
+        "100644",
+        "bfacc34bcfdfd80b743d7e254b7121179bcf4d6f"
+      ],
+      "committedSHA256": "9b0aa4ac6fc5a78c826ec29e55449fd8aca878a9a2cde5a0d227d1536070e28d",
+      "workingSHA256": "703c4947aaf6fa47e1a60d1be81bd26bf269c37e543aa86416479495725f7885",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/Web.config",
+      "before": [
+        "100644",
+        "1946733917d8762bab48ec45a973028674075bb7"
+      ],
+      "after": [
+        "100644",
+        "92b7849a3835bfaaa0f3fe01829f62dc52c86b78"
+      ],
+      "committedSHA256": "b8fa3020157e608c840d37746a2deff6523aeb90cb4dd6f46b6c94f8935efd2d",
+      "workingSHA256": "555fdb9164c1362f99d1b106ca1b271310c86cef62912809f4c1abff89bf2719",
+      "textMatches": true
+    },
+    {
+      "path": "ContosoUniversity/packages.config",
+      "before": [
+        "100644",
+        "52f79d1e96ef2ba2d6fd3c5a5ed9acb0b7c563c8"
+      ],
+      "after": [
+        "100644",
+        "5090cabb8d0f99b577a4ad3f870ccf93b8e2d029"
+      ],
+      "committedSHA256": "edd6fba9daf9608f6294a4f8761559278ae119d67a28516cf73d6e5b110c41c4",
+      "workingSHA256": "5f91827b4a9a4e25712e0cbba0c377c9aa51fc037f4a7d95e70fd24a4dee47e2",
+      "textMatches": true
+    }
+  ],
+  "noCommandsOrRefWrites": true,
+  "implementationAndValidationFilesMatch": true,
+  "origin": "Unrequested implicit commit inside required appmod-create-migration-summary helper; confirmed by unexpectedly clean workflow check and read-only local commit metadata/object audit.",
+  "limitation": "Missing required trailers. No amend/reset/history rewrite attempted. Final explicit evidence commit will use required exact trailers, but cannot repair this historical violation without forbidden rewrite.",
+  "taskStatus": "partial-commit-metadata; implementation/build/focused offline checks complete",
+  "toolingSideEffect": "Consistency helper staged15 new task003 evidence files; summary helper committed them with14 own app/test files. No unrelated/prior evidence files included. Progress changed after helper commit; original app/test files matched at audit."
+}

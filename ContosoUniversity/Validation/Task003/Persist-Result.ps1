@@ -27,8 +27,11 @@ $hashes=@(foreach($file in $files) {@{file=$file;sha256=(Get-FileHash "$root\$fi
 $logs=@(Get-ChildItem $evidence -File|Where-Object {$_.Extension -in @('.log','.json','.zip')}|ForEach-Object {
     @{file=$_.Name;sha256=(Get-FileHash $_.FullName).Hash}
 })
+$receipt=if(Test-Path "$PSScriptRoot\commit-receipt.json") {Get-Content "$PSScriptRoot\commit-receipt.json" -Raw|ConvertFrom-Json} else {$null}
 $result=[ordered]@{
-    task='003-transform-key-vault-demobanner';status='complete-local-offline'
+    task='003-transform-key-vault-demobanner'
+    status=if($receipt -and !$receipt.requiredTrailers){'partial-commit-metadata'}else{'complete-local-offline'}
+    implementationAndOfflineValidation='complete; only unmet requirement is implicit helper commit trailers when receipt reports absent'
     sessionId='c41c2159-bcc1-4adc-a48e-82001e9786b4'
     branch='modernize/dotnet-20261130171430';baselineCommit='5b56b3e9b59323545db81a93b94efb11460c3405'
     implementation='Direct Azure.Security.KeyVault.Secrets4.6.0 SecretClient.GetSecretAsync for DemoBanner only; normal Razor encoding; shared explicit MI/isolated CLI; safe unavailable states;3s network/5s total cancellation; no substitution/fallback/write/enumeration.'
@@ -53,6 +56,10 @@ $result=[ordered]@{
     evidenceHashes=$logs
     requiredCommitTrailers=@('Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>',
         'Copilot-Session: b0636eeb-0703-40ef-94cb-131d91d513b0')
+    implicitCommitAudit=if($receipt){@{commit=$receipt.commit;parent=$receipt.parent;files=$receipt.fileCount;
+        taskOnly=$receipt.taskOnly;implementationAndValidationFilesMatch=$receipt.implementationAndValidationFilesMatch;
+        requiredTrailers=$receipt.requiredTrailers;previousCommitsPreserved=$receipt.previousCommitsPreserved;
+        limitation=$receipt.limitation;receipt='Validation/Task003/commit-receipt.json'}}else{$null}
 }
 [IO.File]::WriteAllText("$PSScriptRoot\result.json",($result|ConvertTo-Json -Depth 20))
 Write-Output "Persisted task003 result: banner=$bannerCount notification=$notificationCount Blob=$blobCount isolated=$isolatedCount shared=$sharedCount union=$($union.passed); all focused assertions passed."
