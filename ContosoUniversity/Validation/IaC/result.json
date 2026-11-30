@@ -1,4 +1,131 @@
 {
+  "currentTask": {
+    "task": "Opt-in Azure SQL Managed Instance infrastructure in the existing PowerShell/Bicep entry point; offline authoring/validation ONLY",
+    "date": "2026-11-30",
+    "status": "completed-offline; NOT provisioned, deployed or application-ready",
+    "suppliedBranch": "modernize/dotnet-20261130221232",
+    "baseCommitInspected": "ad4d58715d744014d77974704c085071ef306f31",
+    "versionControl": "Coordinator-provided branch reused. No branch creation/switch, stash, cleanup, reset, amend, push or PR. One local scoped commit after verification; hash returned to caller.",
+    "scope": "SQL MI infrastructure and directly necessary private networking, Entra-only administrator bootstrap and Windows App Service outbound integration. Application/providers/packages/runtime/connections/SQL/schema/data/startup remain untouched.",
+    "changedFiles": [
+      "infra/Invoke-Infrastructure.ps1",
+      "infra/main.bicep",
+      "infra/sql-managed-instance.bicep",
+      "Validation/IaC/Test-Infrastructure.ps1",
+      "Validation/IaC/Mock-Az.ps1",
+      "Validation/IaC/Test-SqlManagedInstance.ps1",
+      "Validation/IaC/result.json"
+    ],
+    "sha256": {
+      "infra/Invoke-Infrastructure.ps1": "b75bc10d122ecbeb464e9509071d1bc65ddce46b58574ad0c23b0b150c6108ef",
+      "infra/main.bicep": "8956075fa641a4f4f7903e10bf7b766182cd00db416231dcc408cef54826862d",
+      "infra/sql-managed-instance.bicep": "ddf2b31ee302a3eed16b1243d15132467a01eee4b8f2077c167f1551f5fd336c",
+      "Validation/IaC/Test-Infrastructure.ps1": "75cf05c43f472ba5c28ae199a3748ccd05f8a86b1539e8a3242b7666a952e584",
+      "Validation/IaC/Mock-Az.ps1": "c69ae8583246671da45b85fdbaaa672f6345de7bb1dab5e9c0cf2540a9f6970c",
+      "Validation/IaC/Test-SqlManagedInstance.ps1": "467420a68c159e04c7afdf6b4dd2e217390afa0383ad509260113f4bfe7c6986"
+    },
+    "unchangedReadFiles": {
+      "infra/access.bicep": "44c03374569b0a0ee7950d6087d0951408582599c785c0d9bbcc8b5feed5df6a",
+      "infra/main.parameters.json": "b9ee6ca6d841020214714ec7225f8304eadaac9052519fe3c490cb2c0f5b7501"
+    },
+    "entryPoint": {
+      "default": "No-argument Validate remains entirely offline; SQL MI defaults false.",
+      "enable": "-EnableSqlManagedInstance or enableSqlManagedInstance=true in an optional sparse ARM JSON parameter file",
+      "nonsecretAdmin": "Explicit SqlMiAdminName and SqlMiAdminObjectId (or sqlMiAdminName/sqlMiAdminObjectId in JSON). Directory GROUP object ID/display-login name by default; sqlMiAdminPrincipalType=User optionally. Nonzero GUID, nonblank bounded/control-free name. Never infer the signed-in identity. Tenant uses existing tenantId, default subscription().tenantId. Operator must choose an authorized principal belonging to that tenant.",
+      "authentication": "Entra-only administrators object at MI CREATE time, system-assigned MI identity, no SQL login/password input or fallback, no directory/Graph grants. Later administrator changes require separately reviewed administrator APIs; not adoption.",
+      "overrides": "Explicit CLI switch/admin overrides merge in memory; source parameter file never edited. Actual future Provision uses a finally-cleaned task-owned nonsecret effective JSON file, not literal admin CLI arguments. OFF ignores and strips dormant sqlMi* inputs before ARM; MI-only requirements apply only ON.",
+      "localExample": ".\\infra\\Invoke-Infrastructure.ps1 -EnableSqlManagedInstance -SqlMiAdminName 'SQL Demo Admins' -SqlMiAdminObjectId '<group-object-guid>'",
+      "localPreview": "Add -Mode Provision -WhatIf to localExample. No subscription/RG/auth/resource names/file/Bicep path needed; no Azure CLI or disk/environment mutation.",
+      "futureOperatorExample": ".\\infra\\Invoke-Infrastructure.ps1 -EnableSqlManagedInstance -SqlMiAdminName 'SQL Demo Admins' -SqlMiAdminObjectId '<group-object-guid>' -Mode Provision -SubscriptionId '<subscription-guid>' -ResourceGroupName '<owned-rg>' -AzureConfigDirectory '<absolute-isolated-cli-directory>' -Confirm",
+      "provisionSafeguards": "Explicit future operator action only; subscription pinned on each CLI call, existing owned RG by default, pre-authenticated isolated CLI directory or AZURE_CONFIG_DIR, no login/account switching/registration/install. CreateResourceGroup still requires explicit location in ParameterFile. Compiled JSON Incremental deployment plus the same eight-setting merge, not app deployment.",
+      "help": "Updated existing comment-based help with opt-in examples, validated overrides, cost/time warnings, official references, ownership/lifecycle and separate SQL application prerequisites. No new Markdown/report."
+    },
+    "template": {
+      "resources": "Conditional sql-managed-instance.bicep module contains Microsoft.Sql/managedInstances@2023-08-01, VNet/NSG/custom rules/route table using Microsoft.Network@2024-05-01. Conditional Microsoft.Web/sites/networkConfig@2023-12-01 virtualNetwork child enables Windows regional integration; no baseline site property null/false reset.",
+      "defaults": {
+        "sku": "GP_Gen5",
+        "tier": "classic GeneralPurpose (isGeneralPurposeV2=false)",
+        "vCores": 4,
+        "storageGB": 128,
+        "license": "LicenseIncluded",
+        "backupRedundancy": "Local",
+        "zoneRedundant": false,
+        "publicDataEndpointEnabled": false,
+        "proxyOverride": "Proxy",
+        "minimumTLS": "1.2",
+        "appPlan": "B1 unchanged; no automatic upgrade"
+      },
+      "capacityOverrides": "Bounded classic GP_Gen5/GP_G8IM; 4/8/16 vCores; storage 32-16384 GB in 32 GB increments, capped at 2048/8192/16384 respectively. License BasePrice is ONLY an explicit operator assertion of Hybrid Benefit entitlement. Unsupported explicit App Service SKUs are rejected; all existing allowed Basic/Standard/PremiumV3 SKUs support regional integration.",
+      "network": "Inherited location/stage/context. Default RFC1918 10.42.0.0/16; exclusive Microsoft.Sql/managedInstances MI subnet 10.42.0.0/26 with dedicated NSG/RT; distinct Microsoft.Web/serverFarms application subnet 10.42.1.0/26. Wrapper checks canonical IPv4, RFC1918 containment, alignment, MI /16-/27 and app /16-/28 sizing, nonoverlap and conservative Windows worker destination exclusions. VNet override /8-/24. /26 defaults leave maintenance/scale headroom.",
+      "serviceAidedConfiguration": "SQL delegation enables mandatory service-managed internal/probe NSG rules and subnet routes. No service-reserved rule names, no inline NSG securityRules or RT routes collection PUT. Explicit app-to-MI TCP1433 allow, AzureCloud/Entra HTTPS egress, TCP/UDP AzurePlatformDNS53 and deny-other inbound/outbound4096. No public SQL/Internet inbound allow, redirect range, forced tunnel, peering or VPN.",
+      "dns": "Default Azure DNS resolves the MI VNet-local hostname to its private address; no guessed FQDN, private endpoint or database.windows.net private-zone override. Regional app integration routes private traffic only; no route-all or app public-access change.",
+      "disabled": "No SQL/network/integration resource deployment, no network property reset, empty target output. Explicit if gates also protect resource references/admin requirements inside conditional resources. Turning OFF after a prior provision is NOT deletion/revocation in Incremental mode.",
+      "outputs": "New sqlManagedInstance object only: id, fqdn, port, vnetId, miSubnetId, appSubnetId, nsgId, routeTableId. Existing outputs and eight app settings preserved. No connection string/template substitution, SQL/database/user creation or claim that Azure RBAC grants SQL access.",
+      "costAndTime": "Meaningful dedicated compute, reserved storage, backups/network costs; initial virtual-cluster creation/changes can take HOURS. No invented prices or availability guarantee. Region/quota/policy/permissions/provider registration/pricing remain future operator checks."
+    },
+    "baselineProof": {
+      "method": "Captured exact generated names before editing ad4d587 with official offline Bicep snapshot, then pinned them and all four fixed-principal role GUIDs in persistent tests. Verified OFF, ON, changed administrator/SKU/vCores/storage/license/CIDRs keep baseline names; original context/stage/identity variation coverage retained.",
+      "syntheticContext": "subscription 11111111-1111-1111-1111-111111111111; tenant 22222222-2222-2222-2222-222222222222; RG rg-offline-live; eastus; live; contosouniversity",
+      "canonicalSeedUnchanged": "uniqueString(toLower(subscription().subscriptionId), toLower(resourceGroup().name), toLower(location), stage, toLower(logicalIdentifier))",
+      "suffix": "pmcxxopldb6yg",
+      "names": [
+        "app-live-pmcxxopldb6yg",
+        "asp-live-pmcxxopldb6yg",
+        "stlivepmcxxopldb6yg",
+        "teaching-materials-live-pmcxxopldb6yg",
+        "sb-live-pmcxxopldb6yg",
+        "notifications-live-pmcxxopldb6yg",
+        "kv-live-pmcxxopldb6yg"
+      ],
+      "newNames": [
+        "sqlmi-live-pmcxxopldb6yg",
+        "vnet-live-pmcxxopldb6yg",
+        "snet-mi-live-pmcxxopldb6yg",
+        "snet-app-live-pmcxxopldb6yg",
+        "nsg-mi-live-pmcxxopldb6yg",
+        "rt-mi-live-pmcxxopldb6yg"
+      ],
+      "hypotheticalPrincipal": "44444444-4444-4444-4444-444444444444; not a live app principal",
+      "unchangedRoleGuids": [
+        "41ea31e7-5665-5747-9fc1-ceb702423f46",
+        "41a8f8ec-2481-5030-bbe1-151376611684",
+        "806df472-9946-5252-8271-9683eb1d5035",
+        "8c24ee21-18f5-59dd-8d01-25ea3541c6c0"
+      ],
+      "preserved": "Windows MVC5/.NET Framework4.8 CLR4 app/plan, system identity, eight source-matched settings including AzureCredentialMode=ManagedIdentity, private Blob/container, queue send+receive roles, direct DemoBanner SDK access, external bootstrap and conditional secret-only grant. access.bicep and main.parameters.json byte-identical to baseline."
+    },
+    "validation": {
+      "command": ".\\Validation\\IaC\\Test-Infrastructure.ps1 -BicepPath <existing-standalone-bicep.exe>",
+      "baselineBeforeEdits": "394 assertions passed on BOTH hosts, exit 0",
+      "powerShell7": { "version": "7.6.10", "passed": 541, "failed": 0, "parserFiles": 4, "parserErrors": 0, "exitCode": 0 },
+      "windowsPowerShell51": { "version": "5.1.26100.9711", "passed": 541, "failed": 0, "parserFiles": 4, "parserErrors": 0, "exitCode": 0 },
+      "bicep": "Existing 0.48.1 (cec7951cf6), reused; no installation. Build AND lint main.bicep, access.bicep and sql-managed-instance.bicep using built-in official types and --no-restore. All SIX checks exit 0, zero errors/warnings; independently captured stderr empty and lint stdout empty. Builds checked within both host suites too.",
+      "coverage": "Retained baseline tests with only authorized structural expectations updated. Added explicit default/off/on/file/switch/false-override paths; missing/invalid administrator/auth/password rejection; typed config/storage/vCore/SKU/license/CIDR boundaries; Windows worker conflicts; stable old/new names/roles; dedicated delegations/NSG/RT/service requirements/DNS/1433/public endpoint; nonsecret outputs; conditional/lazy gates; ignored dormant MI inputs; effective parameter cleanup; mocked success/failure provision, environment restore and unchanged eight-setting merge.",
+      "actualAzureCliExecutions": 0,
+      "boundary": "Validate and WhatIf, including MI-enabled minimal forms, recorded ZERO native az boundary calls. All future Provision paths use ONLY temporary az.cmd -> Mock-Az.ps1, fail closed on unknown commands; no real CLI/account/credential/cloud endpoint is used.",
+      "resolvedLocalIssues": "Corrected in-memory CLI parameter entries to PSCustomObject before validation, asserted an empty snapshot object rather than a JSON string, and matched compiler-lifted conditional module parameter representation. Added explicit lazy if guards for OFF runtime references. Final exact persisted suite passes on both hosts.",
+      "cleanup": "All exact task-owned exploratory .bicepparam/snapshots/debug script and harness fixture directories/compiled templates/effective parameter JSON removed in finally. No background services or processes left by task."
+    },
+    "officialReferencesVerified": [
+      "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/2023-08-01/managedinstances",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-azure-ad-only-authentication-create-server?view=azuresql",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview?view=azuresql",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/subnet-service-aided-configuration-enable?view=azuresql",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/vnet-subnet-determine-size?view=azuresql",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/resource-limits?view=azuresql",
+      "https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration",
+      "https://learn.microsoft.com/en-us/azure/app-service/configure-vnet-integration-enable"
+    ],
+    "remainingSeparatePrerequisites": {
+      "databaseSchemaData": "Separately authorize/create/migrate the intended application database, schema and preserved data; no app DB is provisioned here.",
+      "databaseUsersPermissions": "Separately authorize Entra/directory-read requirements if needed, create SQL/database principals for the app's system identity and grant least-privilege SQL permissions. No db_owner; temporary approved schema rights only when needed. Azure RBAC here is not SQL access.",
+      "providerCompatibleConnection": "Separately review/migrate the .NET Framework4.8-compatible EF/SqlClient provider and BOTH connection creation paths before selecting a managed-identity connection/token configuration. Current LocalDB/DefaultConnection and dependencies unchanged; cannot claim app uses MI.",
+      "startup": "Separately control/authorize the existing unconditional initializer, EnsureCreated and seeding before any app deployment/start. None executed or changed.",
+      "operations": "Future operator must independently verify real tenant/admin, ownership, permissions/policy/network intent exceptions, current Windows worker ranges/connected network conflicts, registered providers, region/SKU/quota/cost and isolated authentication. No live evidence of provisioning, DNS, authentication or connectivity."
+    },
+    "prohibitedOperationsPerformed": "NONE: no Azure auth/query/resource/network/sql/provision/deploy/role/secret operation, SQL connection, application startup/full suite, global config change, push or PR. Only public documentation fetched; no project source/secrets transmitted."
+  },
+  "historicalBaselineEvidence": {
   "task": "Bounded edit of existing IaC: centralized deterministic naming, optional arguments and offline validation only",
   "date": "2026-11-30",
   "suppliedBranch": "modernize/dotnet-20261130200005",
@@ -105,4 +232,5 @@
     "Bootstrap DemoBanner independently with authorized operator identity; explicitly rerun grantBannerAccess=true for secret-scoped access only. No secret values accepted, read, written or output. RBAC propagation still needs separate verification.",
     "No application code, packages, NuGet, SQL, schema/provider/connection strings or hosting model changes. No real Azure/query/provision/deploy/secret/SQL calls, login/global context changes, app deployment, push or PR."
   ]
+  }
 }

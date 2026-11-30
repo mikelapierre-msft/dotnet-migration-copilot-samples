@@ -47,6 +47,30 @@ param vaultSku string = 'standard'
 @description('Opt in ONLY after an operator has separately bootstrapped DemoBanner. No secret value is accepted.')
 param grantBannerAccess bool = false
 
+@description('Opt-in infrastructure ONLY. Does not migrate SQL, configure a connection or grant database access. Use Invoke-Infrastructure.ps1 for cross-parameter checks.')
+param enableSqlManagedInstance bool = false
+@minLength(1)
+@maxLength(128)
+param sqlMiAdminName string?
+@minLength(36)
+@maxLength(36)
+param sqlMiAdminObjectId string?
+@allowed(['Group', 'User'])
+param sqlMiAdminPrincipalType string = 'Group'
+@allowed(['GP_Gen5', 'GP_G8IM'])
+param sqlMiSku string = 'GP_Gen5'
+@allowed([4, 8, 16])
+param sqlMiVCores int = 4
+@minValue(32)
+@maxValue(16384)
+param sqlMiStorageSizeInGB int = 128
+@description('BasePrice is an explicit operator assertion of Azure Hybrid Benefit entitlement; no entitlement is inferred.')
+@allowed(['LicenseIncluded', 'BasePrice'])
+param sqlMiLicenseType string = 'LicenseIncluded'
+param sqlMiVnetPrefix string = '10.42.0.0/16'
+param sqlMiSubnetPrefix string = '10.42.0.0/26'
+param sqlMiAppSubnetPrefix string = '10.42.1.0/26'
+
 var suffix = uniqueString(toLower(subscription().subscriptionId), toLower(resourceGroup().name), toLower(location), stage, toLower(logicalIdentifier))
 var names = {
   app: appName ?? 'app-${stage}-${suffix}'
@@ -56,6 +80,39 @@ var names = {
   bus: serviceBusNamespaceName ?? 'sb-${stage}-${suffix}'
   queue: queueName ?? 'notifications-${stage}-${suffix}'
   vault: vaultName ?? 'kv-${stage}-${suffix}'
+  sqlMi: 'sqlmi-${stage}-${suffix}'
+  vnet: 'vnet-${stage}-${suffix}'
+  miSubnet: 'snet-mi-${stage}-${suffix}'
+  appSubnet: 'snet-app-${stage}-${suffix}'
+  miNsg: 'nsg-mi-${stage}-${suffix}'
+  miRoutes: 'rt-mi-${stage}-${suffix}'
+}
+
+module sqlManagedInstance './sql-managed-instance.bicep' = if (enableSqlManagedInstance) {
+  name: 'sqlmi-${stage}-${suffix}'
+  params: {
+    location: location
+    stage: stage
+    tenantId: tenantId
+    names: {
+      instance: names.sqlMi
+      vnet: names.vnet
+      miSubnet: names.miSubnet
+      appSubnet: names.appSubnet
+      nsg: names.miNsg
+      routes: names.miRoutes
+    }
+    adminName: enableSqlManagedInstance ? (sqlMiAdminName ?? fail('SQL MI requires an explicit Entra administrator name.')) : ''
+    adminObjectId: enableSqlManagedInstance ? (sqlMiAdminObjectId ?? fail('SQL MI requires an explicit Entra administrator object ID.')) : ''
+    adminPrincipalType: sqlMiAdminPrincipalType
+    skuName: sqlMiSku
+    vCores: sqlMiVCores
+    storageSizeInGB: sqlMiStorageSizeInGB
+    licenseType: sqlMiLicenseType
+    vnetPrefix: sqlMiVnetPrefix
+    miSubnetPrefix: sqlMiSubnetPrefix
+    appSubnetPrefix: sqlMiAppSubnetPrefix
+  }
 }
 
 resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
@@ -93,6 +150,18 @@ resource app 'Microsoft.Web/sites@2023-12-01' = {
       // Deliberately NO appSettings/connectionStrings collection PUT.
       // The entry point merges only the eight owned keys after ARM succeeds.
     }
+  }
+}
+
+// Conditional child PUT, not a null/false property on the baseline site.
+// OFF never clears/reconfigures an existing integration. Incremental mode also
+// does not delete previously opted-in MI/network resources when switched off.
+resource appIntegration 'Microsoft.Web/sites/networkConfig@2023-12-01' = if (enableSqlManagedInstance) {
+  parent: app
+  name: 'virtualNetwork'
+  properties: {
+    subnetResourceId: enableSqlManagedInstance ? sqlManagedInstance!.outputs.appSubnetId : ''
+    swiftSupported: true
   }
 }
 
@@ -179,7 +248,8 @@ module access './access.bicep' = {
   }
 }
 
-// Safe configuration only; no app payload, SQL, telemetry or secret output.
+// Safe configuration only; no app payload, connection, telemetry or secret output.
+output sqlManagedInstance object = enableSqlManagedInstance ? sqlManagedInstance!.outputs.connectionTarget : {}
 output appId string = app.id
 output resolvedAppName string = app.name
 output appUrl string = 'https://${app.properties.defaultHostName}'

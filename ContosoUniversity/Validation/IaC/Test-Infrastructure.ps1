@@ -51,6 +51,7 @@ function Snapshot([hashtable]$Values = @{}, [string]$Subscription = '11111111-11
     $lines = @("using '$relative'")
     foreach ($key in $Values.Keys | Sort-Object) {
         $literal = if ($Values[$key] -is [bool]) { $Values[$key].ToString().ToLowerInvariant() }
+            elseif ($Values[$key] -is [int] -or $Values[$key] -is [long]) { $Values[$key].ToString() }
             else { "'" + $Values[$key].Replace('\','\\').Replace("'","\'") + "'" }
         $lines += "param $key = $literal"
     }
@@ -100,7 +101,7 @@ $environmentNames = @('PATH','AZURE_CONFIG_DIR','AZURE_CORE_COLLECT_TELEMETRY','
     'AZURE_EXTENSION_USE_DYNAMIC_INSTALL','CONTOSO_IAC_MOCK_DIRECTORY','CONTOSO_IAC_MOCK_FAIL')
 foreach ($key in $environmentNames) { $saved[$key] = [Environment]::GetEnvironmentVariable($key, 'Process') }
 try {
-    foreach ($path in @($entry, $PSCommandPath, (Join-Path $PSScriptRoot 'Mock-Az.ps1'))) {
+    foreach ($path in @($entry, $PSCommandPath, (Join-Path $PSScriptRoot 'Mock-Az.ps1'), (Join-Path $PSScriptRoot 'Test-SqlManagedInstance.ps1'))) {
         $tokens = $null; $errors = $null
         $null = [Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors)
         Assert ($errors.Count -eq 0) "PowerShell parser: $path"
@@ -112,21 +113,21 @@ try {
         -not $_.Value.PSObject.Properties['defaultValue'] -and
         -not ($_.Value.PSObject.Properties['nullable'] -and $_.Value.nullable)
     }).Count -eq 0) 'Direct template has no mandatory parameters'
-    foreach ($name in @('main','access')) {
+    foreach ($name in @('main','access','sql-managed-instance')) {
         $null = & $bicep build (Join-Path $infra "$name.bicep") --stdout --no-restore
         Assert ($LASTEXITCODE -eq 0) "Bicep build $name"
         & $bicep lint (Join-Path $infra "$name.bicep") --no-restore
         Assert ($LASTEXITCODE -eq 0) "Bicep lint $name"
     }
     $resources = @($arm.resources.PSObject.Properties | ForEach-Object { $_.Value })
-    Assert ($resources.Count -eq 9) 'Only eight infrastructure resources and one RBAC nested deployment'
+    Assert ($resources.Count -eq 11) 'Eight baseline infrastructure resources, RBAC module, plus two conditional MI/integration resources'
     $site = @($resources | Where-Object type -eq 'Microsoft.Web/sites')[0]
     $plan = @($resources | Where-Object type -eq 'Microsoft.Web/serverfarms')[0]
     $storage = @($resources | Where-Object type -eq 'Microsoft.Storage/storageAccounts')[0]
     $container = @($resources | Where-Object type -eq 'Microsoft.Storage/storageAccounts/blobServices/containers')[0]
     $bus = @($resources | Where-Object type -eq 'Microsoft.ServiceBus/namespaces')[0]
     $vault = @($resources | Where-Object type -eq 'Microsoft.KeyVault/vaults')[0]
-    $deployment = @($resources | Where-Object type -eq 'Microsoft.Resources/deployments')[0]
+    $deployment = $arm.resources.access
     Assert (-not $plan.properties.reserved) 'Windows plan'
     Assert ($site.identity.type -eq 'SystemAssigned') 'Only system MI'
     Assert ($site.properties.siteConfig.netFrameworkVersion -eq 'v4.0') 'Classic CLR4'
@@ -160,7 +161,7 @@ try {
     Assert ($roles[1].scope -eq $queueScope -and $roles[2].scope -eq $queueScope) 'Both queue scopes'
     Assert ($roles[3].scope -eq "[resourceId('Microsoft.KeyVault/vaults/secrets', parameters('vaultName'), 'DemoBanner')]") 'DemoBanner secret scope ONLY'
     Assert ($roles[3].condition -eq "[parameters('grantBannerAccess')]") 'Explicit banner bootstrap gate'
-    Assert ($armJson -notmatch 'Microsoft\.Sql/|Microsoft\.Insights/|Microsoft\.Container|listKeys|listSecrets|connectionStrings') 'No expansion, SQL, secrets or keys'
+    Assert ($armJson -notmatch 'Microsoft\.Sql/servers|Microsoft\.Sql/managedInstances/databases|Microsoft\.Insights/|Microsoft\.Container|listKeys|listSecrets|connectionStrings') 'No logical SQL server/database, unrelated expansion, secrets or keys'
     $owned = @('StorageServiceUri','StorageContainerName','ServiceBusFullyQualifiedNamespace','ServiceBusQueueName',
         'KeyVaultUri','DemoBannerSecretName','DemoStage','AzureCredentialMode')
     Assert (@(Compare-Object ($owned | Sort-Object) (@($arm.outputs.appSettings.value.PSObject.Properties.Name) | Sort-Object)).Count -eq 0) 'Exact eight keys'
@@ -435,6 +436,7 @@ try {
         Assert ($role.name -in $accessSnapshot.predictedResources.name) 'Unchanged scopes preserve role GUID'
     }
     Assert (@(Get-ChildItem -LiteralPath $temporary -Filter 'contoso-infra-*.json').Count -eq 0) 'No local template under fixture directory'
+    . (Join-Path $PSScriptRoot 'Test-SqlManagedInstance.ps1')
     Write-Output "PASS: $script:passed assertions; parser + Bicep build/lint + exact-script offline native mocks. Actual Azure CLI executions: 0."
 } finally {
     foreach ($key in $environmentNames) {
