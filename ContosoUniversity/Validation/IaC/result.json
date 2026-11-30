@@ -1,0 +1,119 @@
+{
+  "task": "Bounded IaC authoring and local validation only",
+  "date": "2026-11-30",
+  "suppliedBranch": "modernize/dotnet-20261130193355",
+  "summary": "Authored operator-parameterized, stage-dedicated Windows App Service infrastructure. No Azure operations performed. Usage and prerequisites are in infra/Invoke-Infrastructure.ps1 comment-based help.",
+  "artifacts": {
+    "infra/Invoke-Infrastructure.ps1": "2391aadbf6578692e0235a7aa1327121fc79a5e98993a7a109f3abe9c493ed73",
+    "infra/main.bicep": "0ff837dd7f9c512d1777b4c6ebcbdfdeb2a367ca6341296ebcbfbc430063f883",
+    "infra/access.bicep": "44c03374569b0a0ee7950d6087d0951408582599c785c0d9bbcc8b5feed5df6a",
+    "infra/main.parameters.json": "5983429b33ff01d9666ba2b9c4ebe58d97a65fa72d79f20e1edb8f155d194c15",
+    "Validation/IaC/Test-Infrastructure.ps1": "7d81f86c387f283c0b43931527a90d9d85db26a6f57c9fbbeade24f201a67bc0",
+    "Validation/IaC/Mock-Az.ps1": "18ece6899bbe9d08dfad242700c597bfa9baf4ac6a020886bd5d141e91bc37a6"
+  },
+  "configuration": {
+    "target": "Explicit -TargetKind DedicatedWindowsApp; no arbitrary existing target adoption or slots. Same owned names may be reapplied incrementally.",
+    "resources": [
+      "Windows App Service plan and classic CLR4 web app, system-assigned identity, HTTPS/TLS1.2",
+      "StorageV2 account, HTTPS/TLS1.2, shared-key access and anonymous Blob access disabled",
+      "Stage-specific private teaching-material container",
+      "Service Bus namespace, local auth disabled, TLS1.2, stage-specific queue",
+      "RBAC Key Vault with soft delete and purge protection",
+      "Deterministic per-principal role assignments at exact child scopes via local module"
+    ],
+    "rbac": {
+      "container": "Storage Blob Data Contributor / ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+      "queueSend": "Azure Service Bus Data Sender / 69a216fc-b8fb-44d8-bc22-1f3c2cd27a39",
+      "queueReceive": "Azure Service Bus Data Receiver / 4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0",
+      "DemoBannerSecretOnly": "Key Vault Secrets User / 4633458b-17de-408a-b874-0445c86b69e6, conditional on explicit grantBannerAccess=true after separate bootstrap"
+    },
+    "mergedKeysOnly": [
+      "StorageServiceUri",
+      "StorageContainerName",
+      "ServiceBusFullyQualifiedNamespace",
+      "ServiceBusQueueName",
+      "KeyVaultUri",
+      "DemoBannerSecretName",
+      "DemoStage",
+      "AzureCredentialMode"
+    ],
+    "values": "DemoStage live|golden; AzureCredentialMode=ManagedIdentity; DemoBannerSecretName=DemoBanner; Service Bus hostname extracted from resource serviceBusEndpoint, no scheme/port/path.",
+    "preservation": "No ARM appSettings or connectionStrings collection replacement. Future CLI appsettings set merges eight owned keys. SQL and APPLICATIONINSIGHTS_CONNECTION_STRING are untouched.",
+    "safety": "Default Validate and Provision -WhatIf execute local standalone Bicep only. Future explicit Provision uses --subscription on every CLI command, process-local isolated AZURE_CONFIG_DIR, no login/account/config/provider/extension commands, incremental ARM only, fail-fast exit handling and finally restoration/cleanup. CLI receives locally compiled JSON, avoiding implicit az bicep installation."
+  },
+  "validation": {
+    "command": ".\\Validation\\IaC\\Test-Infrastructure.ps1 -BicepPath <standalone-bicep.exe>",
+    "bicep": {
+      "version": "0.34.44 (1f661a23c4)",
+      "source": "https://github.com/Azure/bicep/releases/tag/v0.34.44",
+      "downloadSha256": "1506f5ae785c2628a90bb04893d2b5bd7c97284805b79f2389498e4ae35e40c8",
+      "toolingReason": "Preinstalled 0.28.1 lacked Service Bus 2024-01-01 type schemas; downloaded only official standalone Bicep into a named temporary tool directory. No app packages/feed changes.",
+      "mainBuild": { "exitCode": 0, "warnings": 0, "errors": 0 },
+      "mainLint": { "exitCode": 0, "warnings": 0, "errors": 0 },
+      "accessLint": { "exitCode": 0, "warnings": 0, "errors": 0 }
+    },
+    "powerShell7": {
+      "version": "7.6.10",
+      "parserFiles": 3,
+      "parserErrors": 0,
+      "assertionsPassed": 120,
+      "assertionsFailed": 0,
+      "exitCode": 0
+    },
+    "windowsPowerShell": {
+      "version": "5.1.26100.9711",
+      "parserFiles": 3,
+      "parserErrors": 0,
+      "assertionsPassed": 120,
+      "assertionsFailed": 0,
+      "exitCode": 0
+    },
+    "coverage": "Exact persisted script, no rewritten/in-memory script version. Local ARM structure/scopes/role IDs/config-source checks; default Validate; Provision WhatIf including CreateResourceGroup; live and golden; invalid mode/design/arguments/placeholders/missing/unknown parameters; spaces in Windows paths; successful offline native paths; explicit RG branch; exit97 at RG/deployment/settings steps; fail-fast order; subscription pinning; isolated environment and finally restoration; compiled-JSON cleanup.",
+    "mockBoundary": "Every entry-point test shadows az with a temporary az.cmd invoking ONLY Validation/IaC/Mock-Az.ps1. Mock rejects unexpected commands and cannot call Azure. No actual az executable was run.",
+    "actualAzureCliExecutions": 0,
+    "temporaryFixtureDirectoriesRemaining": 0,
+    "temporaryCompiledTemplatesRemaining": 0,
+    "temporaryDownloadedToolDirectoryRemoved": true,
+    "nativeProcesses": "All task-owned calls completed synchronously; no services/watchers or background helpers started.",
+    "resolvedLocalIssues": [
+      "Moved identity-dependent role GUIDs into a module so principalId is available at assignment deployment start.",
+      "Replaced unsupported environment suffix lookup with hostname extraction from Service Bus serviceBusEndpoint.",
+      "Removed redundant dependency declarations for a warning-free lint.",
+      "Selected first native executable deterministically when PATH has multiple matches.",
+      "Restored originally absent environment variables by removing them, preserving null versus empty under PowerShell 7.",
+      "Corrected harness scope assertions to match compiled relative extension-resource scopes."
+    ]
+  },
+  "authoritativeReferences": [
+    "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/storage",
+    "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/integration",
+    "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/security",
+    "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/2023-12-01/sites",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/2023-05-01/storageaccounts",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/2024-01-01/namespaces",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/2024-01-01/namespaces/queues",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/2023-07-01/vaults",
+    "https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnet-framework",
+    "https://raw.githubusercontent.com/Azure/azure-cli/azure-cli-2.85.0/src/azure-cli/azure/cli/command_modules/appservice/custom.py"
+  ],
+  "referenceVerification": "Fetched public Microsoft documentation, confirmed all four role GUIDs including Receiver, confirmed secret-scope example and CLR v4.0 semantics. Built-in Bicep 0.34.44 schemas validated every declared resource API/property. Versioned Azure CLI update_app_settings implementation explicitly reads existing settings and updates only specified keys; no connection-string operation. No cloud API/schema probe.",
+  "preservationProof": {
+    "method": "SHA256 of UTF8 newline-joined sorted relative-path:SHA256 records, repository-root relative. Excluded .git/bin/obj/packages directories and only new ContosoUniversity/infra and ContosoUniversity/Validation/IaC deliverable directories.",
+    "existingFileCountBefore": 325,
+    "existingFileCountAfter": 325,
+    "aggregateBefore": "d94ceb7e9b71248a86c85196ed46fba1c3d4ff83081c433bf04e9f5d6f01029d",
+    "aggregateAfter": "d94ceb7e9b71248a86c85196ed46fba1c3d4ff83081c433bf04e9f5d6f01029d",
+    "result": "All 325 pre-existing nonbuild repository files byte-identical; application, SQL, runtime, hosting config, package pins and history not rewritten. No app build/restore/startup run.",
+    "versionControlScopeCheck": "Final checkForUncommittedChanges returned exactly seven new task-owned files: the six hashed artifacts plus this result.json; no unrelated, ignored or outside-workspace changes reported. No branch creation/switch or history rewrite."
+  },
+  "limitationsAndPrerequisites": [
+    "Local validation is not ARM service validation, region/SKU availability, policy, resource ownership, RBAC propagation or live data-access proof. Real target IDs/auth are not needed for authoring and were not requested/probed.",
+    "Dedicated newly allocated app/plan only; arbitrary existing app/slot adoption, swaps and production design changes are unsupported and fail closed at TargetKind.",
+    "SQL external/unchanged: LocalDB DefaultConnection remains unsuitable as an Azure readiness claim. Separately approve existing-provider-compatible SQL connectivity/configuration and review both connection paths before any app deployment.",
+    "Global.asax.cs invokes initializer unconditionally; EnsureCreated/seeding may run. Separate database/startup readiness and authorization are mandatory; nothing was invoked or repaired.",
+    "DemoBanner bootstrap is a separate operator prerequisite. First create RBAC vault with grantBannerAccess=false; separately create DemoBanner with independently authorized operator identity; explicitly rerun true for secret-only access. No secret value accepted/output/read and no app secret-write role.",
+    "Incremental deployments never remove old resources/roles when names, principals or grantBannerAccess change. Teardown/revocation needs separate authorization. Owned-app settings changes may recycle an already deployed app.",
+    "No monitoring/network/container/SQL expansion, no Azure resource/auth/context/existence probes, login, provisioning, application deployment, cloud data/secret/SQL calls, remote push or PR. Public documentation/tool downloads only."
+  ]
+}

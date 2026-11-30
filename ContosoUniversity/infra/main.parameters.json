@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "stage": { "value": "live" },
+    "location": { "value": "REPLACE_WITH_REGION" },
+    "tenantId": { "value": "REPLACE_WITH_TENANT_GUID" },
+    "appName": { "value": "REPLACE_WITH_UNIQUE-live-APP" },
+    "planName": { "value": "REPLACE_WITH-live-PLAN" },
+    "planSku": { "value": "REPLACE_WITH_ALLOWED_SKU" },
+    "storageAccountName": { "value": "REPLACE_WITH_UNIQUE_NAME_ENDING_live" },
+    "storageSku": { "value": "REPLACE_WITH_ALLOWED_SKU" },
+    "containerName": { "value": "teaching-materials-live" },
+    "serviceBusNamespaceName": { "value": "REPLACE_WITH_UNIQUE-live-BUS" },
+    "serviceBusSku": { "value": "REPLACE_WITH_Basic_OR_Standard" },
+    "queueName": { "value": "notifications-live" },
+    "vaultName": { "value": "REPLACE_WITH_UNIQUE-live-KV" },
+    "vaultSku": { "value": "REPLACE_WITH_standard_OR_premium" },
+    "grantBannerAccess": { "value": false }
+  }
+}
