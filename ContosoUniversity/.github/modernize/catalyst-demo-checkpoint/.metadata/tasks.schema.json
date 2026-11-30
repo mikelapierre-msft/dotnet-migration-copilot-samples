@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalyst checkpoint transform-task compatibility schema",
+  "$comment": "Required planning metadata. Transform-only projection of create-modernization-plan/tasks-schema.json. Its taskBase and transformTask allOf branches each use additionalProperties:false, making normal transform tasks impossible to validate. Flatten the same supported field union here; preserve root/metadata/successCriteria/skill shapes and reject all extra fields. This is not a literal upstream-schema validation pass or a modification to the installed plugin. Scope is additionally restricted to exactly three transform tasks. No kbId is inferred from skill names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "description", "tasks", "metadata"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string", "minLength": 1 },
+    "tasks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/transformTask" }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["planName", "projectName", "language", "createdAt", "version"],
+      "properties": {
+        "planName": { "type": "string" },
+        "projectName": { "type": "string" },
+        "language": { "const": "dotnet" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "version": { "const": "1.0" }
+      }
+    }
+  },
+  "$defs": {
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "location"],
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "enum": ["project", "remote", "builtin"] }
+      }
+    },
+    "successCriteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passBuild", "generateNewUnitTests", "passUnitTests"],
+      "properties": {
+        "passBuild": { "type": "string" },
+        "generateNewUnitTests": { "type": "string" },
+        "passUnitTests": { "type": "string" }
+      }
+    },
+    "successCriteriaStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passBuild": { "type": "string" },
+        "generateNewUnitTests": { "type": "string" },
+        "passUnitTests": { "type": "string" }
+      }
+    },
+    "transformTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "description", "requirements", "successCriteria"],
+      "properties": {
+        "type": { "const": "transform" },
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "requirements": { "type": "string" },
+        "reason": { "type": "string" },
+        "environmentConfiguration": { "type": "string" },
+        "status": {
+          "enum": ["pending", "started", "success", "failed", "skipped"]
+        },
+        "taskSummary": { "type": "string" },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skill" }
+        },
+        "successCriteria": { "$ref": "#/$defs/successCriteria" },
+        "successCriteriaStatus": { "$ref": "#/$defs/successCriteriaStatus" }
+      }
+    }
+  }
+}

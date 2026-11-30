@@ -1,0 +1,74 @@
+{
+  "$schema": "./tasks.schema.json",
+  "description": "PLAN ONLY, awaiting review. Exactly three Catalyst checkpoint transforms. No execution is authorized by this artifact. Preserve .NET Framework 4.8, classic MVC 5, Windows App Service, all SQL code/schema/provider/configuration and existing data models. Resource/RBAC configuration is documentation only. No provisioning, deployment, commit, push, PR or executor invocation. See ../plan.md for source evidence, shared constraints, validation gates and the installed-schema compatibility limitation.",
+  "tasks": [
+    {
+      "id": "001-transform-local-files-to-blob",
+      "type": "transform",
+      "description": "Migrate local teaching-material file storage to private Azure Blob Storage",
+      "reason": "The requested checkpoint replaces course upload, replacement, read and deletion paths currently using the local Uploads/TeachingMaterials directory; it does not migrate unrelated local I/O or static assets.",
+      "requirements": "PLAN ONLY: do not execute now; no provisioning, resource/RBAC updates, deployment, commit, push, PR creation or executor invocation. After separate code-execution approval, follow workspace-relative .github/modernize/playbook/catalyst-demo.md and .github/modernize/catalyst-demo-checkpoint/plan.md. Preserve .NET Framework 4.8, MVC 5, the classic project, Windows App Service, existing course behavior, data model and all SQL code/schema/provider/configuration. Source anchors: Controllers/CoursesController.cs Create/Edit/DeleteConfirmed; Models/Course.cs TeachingMaterialImagePath (255 characters); Views/Courses/Create.cshtml, Edit.cshtml, Details.cshtml and Index.cshtml; Web.config; packages.config; ContosoUniversity.csproj. Replace only teaching-material MapPath/Directory/SaveAs/File operations with streamed private Blob operations using Azure.Storage.Blobs. Retain optional uploads, course UI, inline preview/read behavior, allowed .jpg/.jpeg/.png/.gif/.bmp extensions and the current 5 MiB maximum, enforcing the byte limit during streaming as well as validating declared length. Generate unique path-safe names; reject traversal, arbitrary URLs and unsafe persisted references. Keep the logical ~/Uploads/TeachingMaterials/<safe-file-name> metadata form and map its known prefix to a deterministic blob key without schema changes or bulk SQL updates. Serve images/downloads through an MVC course-ID endpoint using the server-loaded reference and existing access policy; update affected view URLs, never expose anonymous Blob URLs, SAS or credentials. Read authoritative old metadata on edit/delete rather than trusting the hidden posted path. Do not destroy the old object before replacement upload and normal course save succeed; compensate a failed save by removing only the new object, preserve the old reference and report cleanup failures without claiming distributed atomicity. A delete must not silently lose track of failed cleanup. Document separately approved legacy-file inventory/copy and rollback using the same key mapping, without running copy or deleting local assets now. Only .gitkeep was found on disk; report the project's missing sample JPG rather than fabricating it. Read exact ConfigurationManager.AppSettings keys StorageServiceUri, StorageContainerName and DemoStage (live or golden); use a pre-existing stage-specific private container and never create it or alter access at runtime. Establish a small reusable explicit credential/configuration seam: system-assigned ManagedIdentityCredential in Azure, explicitly selected AzureCliCredential locally respecting isolated AZURE_CONFIG_DIR, tenant and subscription without changing CLI state or using a permissive fallback chain. No storage keys, SAS, connection strings, client secrets or SQL credential fallback. Document container-scoped Storage Blob Data Contributor; configure nothing in Azure. Add/pin only compatible .NET Framework 4.8/.NET Standard 2.0 SDKs and directly required transitives through packages.config/classic references; do not retarget, convert project style, upgrade EF Core/SqlClient/SNI or modify SQL-related binding redirects/configuration. Stop if compatibility cannot meet those constraints. After separate test authorization, add focused mocked checks for accepted/rejected/oversize streamed images, unique names, traversal, private controller reads, missing objects, legacy mapping, authoritative old references, replacement/save failure compensation, deletion cleanup and identity/config errors. Build with Windows MSBuild Web tools and the .NET Framework 4.8 targeting pack, not dotnet publish; retain actual test/build output and a packages.config-capable check of supporting dependencies. Do not run startup-backed database tests or touch Global.asax.cs/Data/DefaultConnection; startup can EnsureCreated/seed. Real Blob writes require separate live-test permission and existing targets. Stop at plan review in this run.",
+      "dependencies": [],
+      "skills": [
+        {
+          "name": "migration-azure-storage-blob",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "002-transform-msmq-to-service-bus",
+      "type": "transform",
+      "description": "Migrate MSMQ notification sending and receiving to Azure Service Bus",
+      "reason": "The requested checkpoint must replace both sides of the existing notification queue without losing the payload, CRUD notification coverage or polling UI; current service and base-controller catches hide send failures.",
+      "requirements": "PLAN ONLY: do not execute now; no provisioning, resource/RBAC updates, deployment, commit, push, PR creation or executor invocation. After separate code-execution approval, follow workspace-relative .github/modernize/playbook/catalyst-demo.md and .github/modernize/catalyst-demo-checkpoint/plan.md. Preserve .NET Framework 4.8, MVC 5, classic project structure, Windows App Service and all SQL code/schema/provider/configuration; do not add a notification table, outbox or persistence migration. Source anchors: Services/NotificationService.cs (MSMQ construction/create/permissions/send/receive/dispose), Controllers/BaseController.cs (shared helper and swallowed failures), Controllers/NotificationsController.cs, Models/Notification.cs, notification call sites in StudentsController.cs/CoursesController.cs/InstructorsController.cs/DepartmentsController.cs, Scripts/notifications.js, Views/Notifications/Index.cshtml, Web.config, packages.config and ContosoUniversity.csproj. Replace System.Messaging with Azure.Messaging.ServiceBus for BOTH send and receive, retaining both helper overloads and notification coverage for Student, Course, Instructor and Department CREATE/UPDATE/DELETE. Preserve JSON fields Id, EntityType, EntityId, Operation, Message, CreatedAt, CreatedBy, IsRead and ReadAt, casing, message text, date representation and user/default-System semantics; carry the former MSMQ label as Service Bus subject when appropriate. Keep /Notifications/GetNotifications, its success/notifications/count contract, maximum ten notifications per request, five-second polling and existing toast/dashboard behavior. Replace MSMQ-specific dashboard text only; no UI redesign or durable MarkAsRead semantics. Use bounded request-driven PeekLock receive with short cancellation-aware waits comparable to the existing one-second wait, no unowned background processor and no ReceiveAndDelete. Empty timeout means an empty successful poll; transport/config/auth failures mean actionable failure, not empty success. Complete only after payload validation and successful preparation/serialization into the polling response; abandon transient processing failures and dead-letter malformed payloads with a safe reason. Handle lock loss, redelivery, settlement failure, cancellation and safe sender/receiver/client reuse/shutdown. Document competing consumption rather than broadcast, possible duplicates and the lack of guaranteed browser delivery after disconnect; no exactly-once claim. SQL saves already commit before sending: surface a visible non-sensitive send-failure warning and diagnostics from BOTH service and BaseController without implying rollback or prompting duplicate saves. Make necessary async propagation through helpers/controllers consistent without ASP.NET synchronization deadlocks or SQL-operation changes. Read exact ConfigurationManager.AppSettings keys ServiceBusFullyQualifiedNamespace (hostname, not URI/connection string), ServiceBusQueueName and DemoStage; use only the pre-existing queue. Remove MSMQ runtime queue creation/Everyone permissions and, when unused, only the obsolete System.Messaging reference/NotificationQueuePath setting; no queue administration/provisioning clients. Reuse explicit system-assigned ManagedIdentityCredential in Azure and explicitly selected AzureCliCredential locally respecting isolated AZURE_CONFIG_DIR and operator tenant/subscription, with no credential/identity fallback. Document queue-scoped Azure Service Bus Data Sender and Data Receiver; execute no assignments. Add/pin only compatible SDK-required dependencies, preserve EF Core/SqlClient/SNI and SQL-related binding redirects/configuration, and stop on incompatibility. After separate test authorization, add focused mocks for all payload/operation variants, both overloads, send failures after committed CRUD, empty poll, maximum batch, JSON/date compatibility, completion ordering, transient abandon, malformed-message dead-lettering, lock/settlement failures and lifecycle. Build with Windows MSBuild Web tools; retain real test/build and packages.config-capable supporting-dependency-check output. Do not run startup-backed database tests or touch Global.asax.cs/Data/DefaultConnection. A real queue round trip requires separate live-test permission and an existing authorized queue. Stop at plan review in this run.",
+      "dependencies": [
+        "001-transform-local-files-to-blob"
+      ],
+      "skills": [
+        {
+          "name": "migration-azure-servicebus",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "003-transform-key-vault-demobanner",
+      "type": "transform",
+      "description": "Add the managed-identity Key Vault DemoBanner demonstration",
+      "reason": "The playbook explicitly requests a new non-sensitive DemoBanner demonstration. It is not remediation of a pre-existing SQL password or a general configuration/secrets migration.",
+      "requirements": "PLAN ONLY: do not execute now; no provisioning, resource/RBAC updates, deployment, commit, push, PR creation or executor invocation. After separate code-execution approval, follow workspace-relative .github/modernize/playbook/catalyst-demo.md and .github/modernize/catalyst-demo-checkpoint/plan.md. Add only a Key Vault demonstration for the deliberately non-sensitive DemoBanner value. Preserve .NET Framework 4.8, MVC 5, classic project format, Windows App Service and all existing SQL code/schema/data/provider/configuration. No SQL secret migration, connection-string replacement, invented password finding, general configuration builder, authentication migration, unrelated secret enumeration or secret-writing capability. Source anchors: Controllers/HomeController.cs Index, Views/Home/Index.cshtml, the shared credential/configuration seam from preceding tasks, Web.config, packages.config and ContosoUniversity.csproj. Use Azure.Security.KeyVault.Secrets to retrieve only DemoBanner from an existing vault; read exact ConfigurationManager.AppSettings keys KeyVaultUri, DemoBannerSecretName (exactly DemoBanner) and DemoStage (live or golden), without inventing endpoint/name values. Show the fetched value clearly labeled on the existing home page with normal Razor HTML encoding, never Html.Raw; retain existing navigation/page behavior. Bound retrieval timeout/cancellation and show a non-sensitive unavailable state for absent config, forbidden/not-found data, timeout or transport failure; never claim successful retrieval from a fake/local fallback. Do not expose tokens, exception internals, other secret names/values or credentials in HTML/logs; only this intentionally non-sensitive banner may be rendered. Reuse explicit system-assigned ManagedIdentityCredential in Azure and explicitly selected AzureCliCredential locally respecting isolated AZURE_CONFIG_DIR and operator tenant/subscription; no discovery/fallback to passwords, keys, client secrets or changed CLI state. Document Key Vault Secrets User scoped to DemoBanner in an existing RBAC-enabled vault for the app identity and separately approved local operator; if operator policy disallows secret-scoped assignments, obtain approval before broader scope rather than changing vault permissions. Never create a vault, set/update a secret or configure RBAC. Add/pin only compatible .NET Framework 4.8/.NET Standard 2.0 SDKs and directly required dependencies through existing package/project formats; preserve EF Core/SqlClient/SNI and SQL-related binding redirects/configuration, stopping on incompatibility. After separate test authorization, add focused mocked checks for retrieving exactly DemoBanner, stage/settings, Razor encoding, missing config, forbidden/not-found responses, timeout/transport failure and no credential/other-secret leakage. Build with Windows MSBuild Web tools; retain real test/build output and a packages.config-capable check of supporting packages. Do not start the application against its real database: unchanged startup calls EnsureCreated and may seed. A real retrieval and visible-page proof require separate live-test authorization, existing vault/secret/permissions and a safe environment compatible with unchanged SQL; mocked success is not live proof. Do not claim Azure/golden readiness while LocalDB remains. Stop at plan review in this run.",
+      "dependencies": [
+        "002-transform-msmq-to-service-bus"
+      ],
+      "skills": [
+        {
+          "name": "migration-azure-keyvault-secret",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "planName": "catalyst-demo-checkpoint",
+    "projectName": "ContosoUniversity",
+    "language": "dotnet",
+    "createdAt": "2026-11-26T16:49:10.054-05:00",
+    "version": "1.0"
+  }
+}
