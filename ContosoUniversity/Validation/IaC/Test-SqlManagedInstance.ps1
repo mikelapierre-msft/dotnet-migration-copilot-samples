@@ -2,6 +2,42 @@
 # Dot-sourced by Test-Infrastructure.ps1 inside its fail-closed az mock boundary.
 # Reuses the exact-script/native mock/snapshot helpers, never calls real Azure.
 
+function Assert-PlatformDnsContract($Snapshot, $SqlArm) {
+    # Check compiled ARM AND evaluated loop instances, not Bicep source tokens.
+    # AzurePlatformDNS is a platform opt-out (Deny-only), not an ordinary allow tag:
+    # https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview#azure-platform-considerations
+    # The documented, all-regions platform DNS address (not a custom resolver):
+    # https://learn.microsoft.com/azure/virtual-network/what-is-ip-address-168-63-129-16
+    $definition = $SqlArm.resources.dns
+    Assert ($definition.type -eq 'Microsoft.Network/networkSecurityGroups/securityRules' -and
+        $definition.apiVersion -eq '2024-05-01' -and $definition.copy.name -eq 'dns' -and
+        -not $definition.PSObject.Properties['condition'] -and $definition.dependsOn -contains 'nsg') 'DNS compiles as ordinary NSG child rules, not admin/default/service-managed rules'
+    Assert ($definition.properties.destinationAddressPrefix -eq '168.63.129.16' -and
+        $definition.properties.access -ceq 'Allow' -and $definition.properties.direction -ceq 'Outbound' -and
+        $definition.properties.sourceAddressPrefix -eq "[parameters('miSubnetPrefix')]" -and
+        $definition.properties.destinationPortRange -eq '53') 'Serialized DNS allow uses the platform IP, never the Deny-only service tag'
+    $network = Resource $Snapshot 'Microsoft.Network/virtualNetworks'
+    $rules = @($Snapshot.predictedResources | Where-Object type -eq 'Microsoft.Network/networkSecurityGroups/securityRules')
+    $dnsRules = @($rules | Where-Object { $_.name -like '*/allow-platform-dns-*' })
+    Assert ($dnsRules.Count -eq 2) 'Exactly the two stable DNS loop resource names'
+    foreach ($protocol in @('Tcp','Udp')) {
+        $matches = @($dnsRules | Where-Object { $_.name -eq ((Resource $Snapshot 'Microsoft.Network/networkSecurityGroups').name + '/allow-platform-dns-' + $protocol.ToLowerInvariant()) })
+        Assert ($matches.Count -eq 1 -and $matches[0].apiVersion -eq '2024-05-01' -and
+            $matches[0].properties.access -ceq 'Allow' -and $matches[0].properties.direction -ceq 'Outbound' -and
+            $matches[0].properties.protocol -ceq $protocol -and $matches[0].properties.sourcePortRange -eq '*' -and
+            $matches[0].properties.sourceAddressPrefix -eq $network.properties.subnets[0].properties.addressPrefix -and
+            $matches[0].properties.destinationAddressPrefix -eq '168.63.129.16' -and
+            $matches[0].properties.destinationPortRange -eq '53' -and
+            $matches[0].properties.priority -eq $(if ($protocol -eq 'Tcp') { 1020 } else { 1021 })) "Evaluated $protocol DNS tuple preserves Allow, subnet scope, port and priority"
+    }
+    Assert (@($rules | Where-Object {
+        $_.properties.destinationAddressPrefix -eq 'AzurePlatformDNS' -or
+        ($_.properties.PSObject.Properties['destinationAddressPrefixes'] -and $_.properties.destinationAddressPrefixes -contains 'AzurePlatformDNS')
+    }).Count -eq 0) 'No platform DNS tag rule: Allow is invalid; replacing it with Deny would disable required DNS'
+    Assert (-not $network.properties.PSObject.Properties['dhcpOptions'] -and
+        $SqlArm.resources.vnet.dependsOn -contains 'dns') 'Platform IP requires default Azure DNS; DNS rules precede MI subnet delegation, including CIDR overrides'
+}
+
 Assert (-not $arm.parameters.enableSqlManagedInstance.defaultValue) 'SQL MI disabled by default'
 Assert ($arm.resources.sqlManagedInstance.condition -eq "[parameters('enableSqlManagedInstance')]") 'MI module has explicit opt-in condition'
 Assert ($arm.resources.appIntegration.condition -eq "[parameters('enableSqlManagedInstance')]") 'App networkConfig child has explicit opt-in condition'
@@ -95,10 +131,7 @@ foreach ($tag in @('AzureCloud','AzureActiveDirectory')) {
     Assert (@($rules | Where-Object { $_.properties.destinationAddressPrefix -eq $tag -and $_.properties.direction -eq 'Outbound' -and
         $_.properties.access -eq 'Allow' -and $_.properties.destinationPortRange -eq '443' -and $_.properties.protocol -eq 'Tcp' }).Count -eq 1) "Explicit $tag HTTPS egress independent of optional service rules"
 }
-foreach ($protocol in @('Tcp','Udp')) {
-    Assert (@($rules | Where-Object { $_.properties.destinationAddressPrefix -eq 'AzurePlatformDNS' -and
-        $_.properties.destinationPortRange -eq '53' -and $_.properties.protocol -eq $protocol }).Count -eq 1) "Azure DNS $protocol allowed"
-}
+Assert-PlatformDnsContract $on $arm.resources.sqlManagedInstance.properties.template
 Assert (@($rules | Where-Object { $_.name -match 'UseOnly_mi-|optional-' }).Count -eq 0) 'Never owns service-reserved NSG rules'
 Assert ($armJson -notmatch 'Directory.Read|Directory Readers|Microsoft.Graph|roleManagement|administratorLoginPassword') 'No directory grants or password path'
 $sqlArm = $arm.resources.sqlManagedInstance.properties.template
@@ -114,6 +147,7 @@ $variant.sqlMiVnetPrefix='192.168.0.0/16'
 $variant.sqlMiSubnetPrefix='192.168.10.0/27'
 $variant.sqlMiAppSubnetPrefix='192.168.11.0/28'
 $changed = Snapshot $variant
+Assert-PlatformDnsContract $changed $arm.resources.sqlManagedInstance.properties.template
 foreach ($type in $frozen.Keys) { Assert ((Resource $changed $type).name -ceq $frozen[$type]) "Admin/capacity/network/license changes do not enter baseline hash: $type" }
 Assert ((Resource $changed 'Microsoft.Sql/managedInstances').name -eq $instance.name -and
     (Resource $changed 'Microsoft.Network/virtualNetworks').name -eq $network.name) 'MI/network names also stable across config changes'

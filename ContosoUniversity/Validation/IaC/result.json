@@ -1,4 +1,68 @@
 {
+  "securityRuleInvalidAccessTypeFix": {
+    "date": "2026-12-01",
+    "status": "completed and verified offline; no Azure deployment or live provisioning claim",
+    "suppliedBranch": "modernize/dotnet-20261201020511",
+    "suppliedFailure": {
+      "deployment": "contoso-infra",
+      "nestedDeployment": "sqlmi-live-c4rhbhclrcezu",
+      "correlationId": "3d2fadc4-2898-4fb6-bf26-7ff1ad6d3953",
+      "codes": ["DeploymentFailed", "ResourceDeploymentFailure", "SecurityRuleInvalidAccessType"],
+      "leafError": "Two errors: Allow provided, allowed values Deny. These are provider validation errors, not the PowerShell wrapper throw."
+    },
+    "diagnosis": {
+      "rootCause": "The dns copy loop emits two ordinary NSG child rules with access=Allow, direction=Outbound, destinationAddressPrefix=AzurePlatformDNS, destinationPortRange=53. AzurePlatformDNS is the special platform DNS opt-out tag (Deny-only), not an ordinary allow service tag. The general NSG Allow/Deny enum and successful Bicep build do not validate this combination.",
+      "resourceType": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "apiVersion": "2024-05-01",
+      "ruleNames": ["allow-platform-dns-tcp", "allow-platform-dns-udp"],
+      "parentNsgNameDerivedFromSuppliedNestedNameAndCurrentNaming": "nsg-mi-live-c4rhbhclrcezu",
+      "serializedDetails": "dns copy count length(['Tcp','Udp']); priorities 1020/1021; source MI subnet parameter, source port '*'; no per-rule condition; enclosed by main's enableSqlManagedInstance module gate. All Allow values are exact literals, not whitespace/concatenation/type errors. These are not defaultSecurityRules, Virtual Network Manager admin rules, or SQL service-managed rules.",
+      "wrapper": "Invoke-Infrastructure.ps1:185 correctly reports the native nonzero exit; left byte-identical to preserve behavior.",
+      "evidence": "Built actual current main.bicep into temporary local ARM and inspected nested symbolic resources, then used official offline snapshots to evaluate both rule instances. Initial infrastructure/test hashes match the saved evidence for the prior SQL MI addition (supplied commit 2bdb353cf35677624bab29d43bb2848e6cc423ff). No saved live operation log with target resource names was found.",
+      "confidenceBoundary": "Local invalid property combination and both generated rule names established. Live failed-operation targetResource names were not independently queried; parent NSG name is derived from the supplied nested deployment suffix and unchanged main naming, not a claimed Azure observation.",
+      "networkIntent": "SQL service-aided delegation owns mandatory health-probe/internal rules and routes. This is a platform DNS tag/access constraint, not evidence that mandatory SQL rules should be denied or deleted. NSG/route-table collection omission, dedicated delegations, dependencies and service-owned rule prefixes remain unchanged."
+    },
+    "fix": {
+      "files": ["infra/sql-managed-instance.bicep", "Validation/IaC/Test-SqlManagedInstance.ps1", "Validation/IaC/result.json"],
+      "semanticChange": "Only dns.properties.destinationAddressPrefix changes from AzurePlatformDNS to the documented all-regions Azure platform DNS IP 168.63.129.16, plus an explanatory comment. Retains both child names, Allow, Outbound, protocols, port 53, priorities, source subnet and dependencies. No resource removed.",
+      "whyDnsStillWorks": "Default Azure DNS communication bypasses NSGs unless explicitly targeted with the special AzurePlatformDNS tag. Keep default VNet DNS and no such tag rule; the existing wildcard outbound deny does not opt out of platform DNS. The retained IP allows are valid ordinary NSG tuples, not an instruction to block DNS.",
+      "regression": "A shared assertion group checks the real compiled rule category/API/access/direction/destination/source/dependency and both evaluated TCP/UDP tuples/names/priorities. It rejects the special tag whether Allow (invalid) or Deny (would block DNS), and requires default Azure DNS. Run against default and overridden CIDRs; existing TDS/HTTPS/default-deny, separate delegation, service-aided management, naming, role GUID and offline-boundary checks remain.",
+      "preserved": "main/access/parameters/wrapper/main harness/mock are byte-identical. Baseline and MI/private name seeds and role GUIDs unchanged. Public SQL remains disabled, Proxy1433 private app connectivity, distinct delegated MI/app integration subnets, GP_Gen5/4vCores/128GB/LicenseIncluded and nonsecret Entra group bootstrap unchanged. No application/provider/package/config/schema/data/LocalDB/EnsureCreated/seeding changes."
+    },
+    "validation": {
+      "bicep": "Existing standalone 0.48.1 (cec7951cf6), no install/restore. Independent build+lint of main, access and sql-managed-instance: all six exit 0, no errors or warnings.",
+      "baseline": "Unmodified full harness: 541 assertions passed, 0 failed on each of PowerShell 7.6.10 and Windows PowerShell 5.1.26100.9711, exit 0. This missed the real provider combination constraint.",
+      "focusedRed": "New persisted assertion helper executed against unpatched actual compiled template/offline snapshots on both hosts: 8 expected assertion failures and 10 passes per host (four failures per default/override configuration). Probe collected failures to show both protocols, rather than claiming cloud reproduction.",
+      "focusedGreen": "Same persisted checks, patched template, same two offline configurations: 18 passed, 0 failed on each host, exit 0.",
+      "fullGreen": {
+        "powerShell7": {"version": "7.6.10", "passed": 553, "failed": 0, "exitCode": 0},
+        "windowsPowerShell51": {"version": "5.1.26100.9711", "passed": 553, "failed": 0, "exitCode": 0},
+        "scope": "Full existing harness, including no-argument Validate, offline Provision -WhatIf, default/off/on/override snapshots, stable baseline names/role GUIDs, mocked native failures and cleanup. Not cloud provisioning proof."
+      },
+      "parser": "All four IaC PowerShell scripts independently parsed on both hosts: 4 files, 0 errors each.",
+      "command": ".\\Validation\\IaC\\Test-Infrastructure.ps1 -BicepPath <existing-standalone-bicep-0.48.1.exe>",
+      "actualAzureCliExecutions": 0,
+      "azureReads": "None. AZURE_CONFIG_DIR was unset; no explicitly authorized isolated auth context was identified in the playbook/relevant config. Did not guess a context from tool-cache directories or inspect credentials/default accounts.",
+      "boundary": "Only local compiler/parser/offline snapshots and existing fail-closed az.cmd -> Mock-Az.ps1 harness. No Azure mutation, redeployment/provision, resource deletion, credential retrieval, SQL connection, app startup/migration, push or PR. Public Microsoft Learn documentation only; no project source shared.",
+      "cleanup": "Diagnostic ARM and focused snapshot/parameter fixtures removed in finally; full harness owns and cleans its separate temporary fixtures. No task services started."
+    },
+    "verifiedPublicReferences": [
+      "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2024-05-01/networksecuritygroups/securityrules",
+      "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#azure-platform-considerations",
+      "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16",
+      "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/subnet-service-aided-configuration-enable?view=azuresql"
+    ],
+    "futureOperatorRetryNotExecuted": {
+      "commandShape": ".\\infra\\Invoke-Infrastructure.ps1 -Mode Provision -SubscriptionId 'cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2' -ResourceGroupName 'rg-catalyst-demo-mod' -AzureConfigDirectory '<same previously authorized isolated CLI directory>' -ParameterFile '<same original parameter file, omit if originally omitted>' -EnableSqlManagedInstance -SqlMiAdminName '<same approved Entra group>' -SqlMiAdminObjectId '<same group object GUID>' -Confirm",
+      "prerequisites": "Separate operator authorization only. Prior deployment must be terminal, no conflicting operation; inspect partial owned NSG/VNet/MI state and retain service-aided mandatory rules/routes, delegation and default Azure DNS. Verify isolated public-cloud auth for the exact tenant/subscription, ownership, permissions/policy, providers, quota/cost. Use the SAME effective parameters, location, stage, logical identity and overrides so names remain stable. Script keeps deployment name contoso-infra and nested sqlmi-live-c4rhbhclrcezu; no cleanup/delete/new names.",
+      "warning": "Not a live provisioning guarantee. Provision also merges the existing eight app settings and can recycle the owned app; schedule/authorize separately. Do not start/deploy the app or run SQL/schema work: unchanged LocalDB/provider/EnsureCreated/seeding readiness remains a separate task."
+    },
+    "sha256": {
+      "infra/sql-managed-instance.bicep": "5cf4f800bfbb69ced9eab49bfd11f8f78d42faeb32f95c025b314b5b8ed76eeb",
+      "Validation/IaC/Test-SqlManagedInstance.ps1": "3b8b3783532c69f1e8a7eef76cc75ed1259ef9f899ab021ac63f63a6a3c103bf"
+    },
+    "localCommit": "See containing scoped local commit and terminal report for hash; no amend/history repair/reset, push or PR. Required Co-authored-by and Copilot-Session trailers supplied in commit message."
+  },
   "currentTask": {
     "task": "Opt-in Azure SQL Managed Instance infrastructure in the existing PowerShell/Bicep entry point; offline authoring/validation ONLY",
     "date": "2026-11-30",

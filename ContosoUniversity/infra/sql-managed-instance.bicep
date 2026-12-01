@@ -107,6 +107,10 @@ resource entraHttps 'Microsoft.Network/networkSecurityGroups/securityRules@2024-
     destinationPortRange: '443'
   }
 }
+// AzurePlatformDNS is a Deny-only platform opt-out tag, NOT an Allow target.
+// Keep DNS available: use the documented all-regions platform IP for these allows.
+// With default Azure DNS, DNS bypasses NSGs unless that special tag is targeted.
+// https://learn.microsoft.com/azure/virtual-network/what-is-ip-address-168-63-129-16
 resource dns 'Microsoft.Network/networkSecurityGroups/securityRules@2024-05-01' = [for (protocol, i) in ['Tcp', 'Udp']: {
   parent: nsg
   name: 'allow-platform-dns-${toLower(protocol)}'
@@ -117,7 +121,7 @@ resource dns 'Microsoft.Network/networkSecurityGroups/securityRules@2024-05-01' 
     protocol: protocol
     sourceAddressPrefix: miSubnetPrefix
     sourcePortRange: '*'
-    destinationAddressPrefix: 'AzurePlatformDNS'
+    destinationAddressPrefix: '168.63.129.16'
     destinationPortRange: '53'
   }
 }]
