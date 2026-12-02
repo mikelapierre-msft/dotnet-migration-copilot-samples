@@ -1,0 +1,72 @@
+{
+  "startedUtc": "2026-12-02T16:04:01.706270+00:00",
+  "targetUrl": "https://app-live-c4rhbhclrcezu.azurewebsites.net",
+  "resourceId": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Web/sites/app-live-c4rhbhclrcezu",
+  "settingsChanged": [],
+  "principalChanges": [],
+  "startAttempted": false,
+  "sqlReadiness": "App identity SQL login failed 18456/state1/class14 before upload",
+  "artifact": {
+    "zipPath": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity\\.github\\modernize\\restored-sqlmi-app-deployment\\006-deployment-windows-appservice-zip\\zip-priority-20261202\\ContosoUniversity-safe-content.zip",
+    "sha256": "04C78A1F9D4AA67AB94448C772F7F58C1EA32B313D556E238A1890D301390BC2",
+    "bytes": 7853876,
+    "fileCount": 123
+  },
+  "safeInitializationSettingsVerified": true,
+  "currentConfigurationProbe": {
+    "timestampUtc": "2026-12-02T16:04:09.2845041Z",
+    "phase": "stopped-site-configuration",
+    "connectionStringEnvironmentEntryPresent": true,
+    "intendedServer": true,
+    "intendedCatalog": true,
+    "encrypted": true,
+    "validatedCertificate": true,
+    "boundedTimeout": true,
+    "noPooling": true,
+    "noCompetingCredentials": true,
+    "initializationFalse": true,
+    "explicitSystemIdentity": true,
+    "intendedStage": true,
+    "standaloneConfigurationManagerEntryPresent": false,
+    "mainAspNetHostStarted": false,
+    "hostedConfigurationManagerVerification": "Not claimed; no gate artifact deployed or ASP.NET host started",
+    "success": true
+  },
+  "uploadHttpStatus": 202,
+  "uploadAction": "BearerAuthenticatedZipDeploy",
+  "deployment": {
+    "id": "f73159221708458fa32a59a8943fd558",
+    "status": 4,
+    "complete": true,
+    "active": true,
+    "deployer": "bounded-content-zip",
+    "message": "content-sha256:04C78A1F9D4AA67AB94448C772F7F58C1EA32B313D556E238A1890D301390BC2",
+    "received_time": "2026-12-02T16:04:14.4174428Z",
+    "start_time": "2026-12-02T16:04:14.6049431Z",
+    "end_time": "2026-12-02T16:04:20.501747Z"
+  },
+  "deployedByteVerification": {
+    "expectedFiles": 123,
+    "matchedFiles": 123,
+    "mismatchedPaths": [],
+    "initializationFalse": true,
+    "hashCodeAssemblyVersion": "1.0.0.0"
+  },
+  "finalAppState": "Stopped",
+  "http": [
+    {
+      "path": "/",
+      "status": 403,
+      "appStoppedPage": true,
+      "elapsedSeconds": 0.409
+    },
+    {
+      "path": "/Students",
+      "status": 403,
+      "appStoppedPage": true,
+      "elapsedSeconds": 0.296
+    }
+  ],
+  "terminalOutcome": "UPLOAD_SUCCEEDED_VERIFIED_APP_STOPPED_SQL_LOGIN_NOT_READY",
+  "finishedUtc": "2026-12-02T16:04:31.505979+00:00"
+}

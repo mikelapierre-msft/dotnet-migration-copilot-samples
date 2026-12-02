@@ -1,0 +1,39 @@
+{
+  "deploymentId": "f73159221708458fa32a59a8943fd558",
+  "target": "app-live-c4rhbhclrcezu",
+  "deploymentStatus": "Succeeded",
+  "deployedFilesMatched": 123,
+  "deployedFilesExpected": 123,
+  "startupChecks": { "passed": 25, "failed": 0 },
+  "offlineProviderConfigurationChecks": { "passed": 102, "failed": 0 },
+  "applicationState": "Stopped",
+  "httpChecks": [
+    { "path": "/", "status": 403, "stoppedSitePage": true },
+    { "path": "/Students", "status": 403, "stoppedSitePage": true }
+  ],
+  "appIdentityProbe": {
+    "observedUtc": "2026-12-02T16:05:54.8330645Z",
+    "privateDnsPassed": true,
+    "tcp1433Passed": true,
+    "identityObjectTenantAudienceMatched": true,
+    "provider": "System.Data.SqlClient diagnostic, not the production provider",
+    "authenticated": false,
+    "sqlError": { "number": 18456, "state": 1, "class": 14 },
+    "sqlStatementsExecuted": 0
+  },
+  "existingAdministratorProbe": {
+    "observedUtc": "2026-12-02T16:05:53.5815759Z",
+    "provider": "Pinned Microsoft.Data.SqlClient from ordinary bin",
+    "privateDnsTcpPassed": true,
+    "authenticated": false,
+    "sqlError": { "number": 64, "state": 0, "class": 20 },
+    "nativeErrorCode": 64,
+    "sqlStatementsExecuted": 0
+  },
+  "remainingPrerequisite": "Working encrypted SQL administrator access to inspect the restored database's app-identity principal and effective permissions, then a successful app-identity login before starting the application.",
+  "principalChanges": [],
+  "schemaDataWrites": false,
+  "infrastructureProvisioned": false,
+  "gitPush": false,
+  "applicationHealthy": false
+}

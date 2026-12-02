@@ -1,5 +1,6 @@
 """Bounded Task004 diagnostics; tokens/connection strings remain in memory only."""
 import base64
+import datetime
 import gzip
 import json
 import pathlib
@@ -194,8 +195,12 @@ def main():
         print(json.dumps(remote((HERE / "probe-config.ps1").read_text(), token)))
         stopped(token)
     elif mode == "state":
+        deployments = request(SCM + "/api/deployments", token, timeout=30)
         site = request(ARM + SITE + API, token)
-        print(json.dumps({"actualState": site["properties"]["state"],
+        print(json.dumps({"timestampUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                          "actualState": site["properties"]["state"],
+                          "scmDeploymentStates": [{"id": d.get("id"), "status": d.get("status"),
+                                                   "complete": d.get("complete")} for d in deployments],
                           "identityMatches": site["identity"]["principalId"] == "e7d75519-d154-4da3-b379-f7e5ea24758b"}))
     elif mode == "stop":
         deployments = az("deployment", "group", "list", "-g", RG)
