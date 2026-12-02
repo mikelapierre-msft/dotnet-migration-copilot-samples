@@ -1,0 +1,10 @@
+{
+  "omittedExistingRazorViews": [
+    "Views\\Notifications\\Index.cshtml"
+  ],
+  "omittedLayoutAssets": [
+    "Content\\notifications.css",
+    "Scripts\\notifications.js"
+  ],
+  "stagedDestinationCount": 121
+}

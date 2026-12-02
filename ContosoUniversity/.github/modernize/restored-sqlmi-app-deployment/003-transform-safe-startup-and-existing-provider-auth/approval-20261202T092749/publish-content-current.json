@@ -1,0 +1,19 @@
+{
+  "checkedAtUtc": "2026-12-02T14:47:07.6679992Z",
+  "wppExitCode": 0,
+  "finalCollectedItems": 179,
+  "nonexcludedDestinations": 124,
+  "missingDestinations": 0,
+  "stagedFileCount": 124,
+  "missingDeclaredContent": 0,
+  "byteIdenticalRazorViews": 27,
+  "byteIdenticalDirectLayoutAssets": 2,
+  "hashCodeDestinations": 1,
+  "hashCodeManifest": "1.0.0.0",
+  "hashCodeSha256": "76B1260CE747A317E9B514433B89A81B038411FCABDDC6F9C7DBABB0742D8B81",
+  "cacheBinAndStagedHashCodeIdentical": true,
+  "initializationEnabled": "false",
+  "restoredAssetsMatchPinnedCache": true,
+  "deploymentPerformed": false,
+  "ownedStageRemoved": true
+}

@@ -1,0 +1,12 @@
+{
+    "checkedAtUtc":  "2026-12-02T14:47:52.8903716Z",
+    "criticalUnchangedHashes":  56,
+    "recoveredFrozenFixtureHashes":  7,
+    "frozenBundle":  "C:\\Users\\milapier\\AppData\\Local\\Temp\\cu-001-baseline-20261201T210936825\\bundle\\test-cases",
+    "packagesProviderPinsOtherReferencesTargetBindingsAndLocalDefaultUnchanged":  true,
+    "onlyReferenceRepair":  "Microsoft.Bcl.HashCode 1.1.1/lib/net461; manifest 1.0.0.0; Private=True; bin matches cache",
+    "originalFeatureSourcesUnchanged":  true,
+    "actualReleaseTransformInitializationOff":  true,
+    "inheritedHashCodeRuntimeLoadBlockerResolved":  true,
+    "approvedContractAmendment":  "2026-12-02T09:27:49-05:00: TC-CU-014 exactly one distinguishing config read; zero database actions; all early denials remain zero reads. Test outcome is recorded separately."
+}

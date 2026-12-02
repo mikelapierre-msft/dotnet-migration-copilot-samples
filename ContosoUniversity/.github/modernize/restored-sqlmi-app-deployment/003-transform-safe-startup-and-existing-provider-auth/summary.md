@@ -1,4 +1,118 @@
-# Task003 — implemented locally; verification BLOCKED
+# Task003 — HashCode repaired locally; exact frozen gate still BLOCKED
+
+## Current authorized local repair — 2026-12-02
+
+Session `b0636eeb-0703-40ef-94cb-131d91d513b0`; supplied branch
+`modernize/dotnet-20261202140701`. No branch change/stash/reset/worktree,
+staging or commit. Version-control tools reported no initial working changes;
+existing startup/auth implementation was preserved. No new plan or baseline.
+The prior receipt below is **historical**, not the current validation result.
+
+### Root causes and persistent repair
+
+1. **Actual EF packaging defect, repaired.** All three EF 3.1.32 assemblies
+   request `Microsoft.Bcl.HashCode, Version=1.0.0.0`; core's cached nuspec
+   requires package **1.1.1**. That already-pinned cached package contains
+   manifest **1.0.0.0**. Original project omitted the reference and normal bin
+   lacked the DLL. Added only the net461 HintPath and `Private=True` reference
+   at `ContosoUniversity.csproj:141-144`. No package/version/redirect edits,
+   injection or restore. Provider/EF/SqlClient/SNI/shared Azure pins unchanged.
+   The actual failing call is `Data/DbInitializer.cs:13-14`.
+
+2. **Frozen assertion contradiction, NOT repaired by bypassing configuration.**
+   `001-setupBaseline/StartupSafetyStubs.cs:131,137` give TC-CU-014 and the
+   permitted local startup identical host/gate/mode inputs. Only the target
+   at lines 92-94 differs. The settings indexer counts **every connection-string
+   lookup** (line 23), not a connection open; denied assertions require zero
+   reads (line 113). `Data/DatabaseStartupPolicy.cs:43-46` must read that string
+   to distinguish shared from LocalDB. Actual TC-CU-014: one read, zero options,
+   contexts, EnsureCreated, seed adds or saves. The exact frozen matrix also
+   records null host/mode and true gate for this row; no fixture discrepancy
+   authorizes changing those inputs. A host/config relocation, hardcoded answer,
+   or denying intended local initialization would only manufacture green.
+   The original assertion and all seven fixture hashes remain intact.
+
+   `Validation/SqlStartup/Run-Checks.ps1` no longer recompiles a relaxed green
+   matrix and now exits **1** after recording provider results if the exact
+   assertion fails. Historical `startup-green.log` is NOT a current passing gate.
+
+3. **Real helper/config context verified.** A Framework executable reads its
+   own `SqlAuthChecks.exe.config`, not PowerShell's config or Web.config
+   automatically. Runner lines 18-22 supply the real Web.config appSettings,
+   connectionStrings and runtime sections before process start; the helper no
+   longer rewrites its config after starting. `SqlAuthChecks.cs:208-225`
+   verifies that actual read path and normal-bin HashCode resolution/bytes;
+   lines 194-201 execute the real EF provider, model and GetDbConnection with a
+   throwing offline connection. No production config setting was changed.
+
+### Current commands/results
+
+Run from the workspace. Both `powershell.exe` **5.1.26100.9711** and
+`pwsh.exe` **7.6.10**:
+
+```powershell
+& <host> -NoProfile -File .\Validation\SqlStartup\Run-Checks.ps1
+& <host> -NoProfile -File .\Validation\SqlStartup\Verify-Preservation.ps1
+```
+
+- Exact reproduction before repair: **24/25 frozen**, **97/98 provider**.
+- Current each host: **24/25 exact frozen**, **102/102 provider/config**;
+  focused command exit **1**, not a pass. Provider includes the original
+  direct-entry path plus three config/assembly checks and real EF model check.
+- Both compilations: **0 errors / 0 warnings**.
+- Preservation each host: **56 unchanged critical hashes; 7/7 exact fixtures**,
+  unchanged package pins/other references/runtime bindings/local default/
+  features; actual Release transform initialization **false**, local **true**.
+  The preservation comparator permits exactly the reviewed pinned reference.
+- `appmod-dotnet-build-project` on the Release solution: succeeded.
+- Current Windows build (full executable prefix below): **0 warnings / 0 errors**,
+  exit **0**, raw `msbuild.log` replaced by this run:
+
+```powershell
+$msbuild='C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe'
+$out='.github\modernize\restored-sqlmi-app-deployment\003-transform-safe-startup-and-existing-provider-auth'
+& $msbuild .\ContosoUniversity.sln /t:Rebuild /p:Configuration=Release /p:DeployOnBuild=false /nologo /v:minimal "/flp:logfile=$out\msbuild.log;verbosity=normal"
+& $msbuild .\ContosoUniversity.csproj '/t:Build;PipelineCollectFilesPhase' /p:Configuration=Release /p:DeployOnBuild=false /nologo /v:quiet /getItem:FilesForPackagingFromProject
+```
+
+- Actual WPP manifest has exactly one nonexcluded
+  `bin\Microsoft.Bcl.HashCode.dll` destination sourced from the pinned package.
+  Normal bin and WPP source SHA256:
+  `76B1260CE747A317E9B514433B89A81B038411FCABDDC6F9C7DBABB0742D8B81`.
+  Actual runtime resolves it from ordinary bin-derived helper content.
+- Full **offline file-copy staging is not a pass**. Command:
+  `& $msbuild .\ContosoUniversity.csproj '/t:Build;_CopyWebApplication' /p:Configuration=Release /p:DeployOnBuild=false /p:WebProjectOutputDirInsideProject=false /p:UseWPP_CopyWebApplication=true /p:PipelineDependsOnBuild=false "/p:WebProjectOutputDir=$stage\" /nologo /v:minimal`.
+  WPP applies the actual Release transform, then fails at
+  `Microsoft.Web.Publishing.targets(2589,5)`:
+  `Copying file Content\bootstrap.css ... failed. Could not find file 'Content\bootstrap.css'.`
+  No unrelated content fix. Earlier probes skipped the in-project copy target
+  or hit incompatible WPP invocation properties; the command above is the
+  corrected invocation and actual remaining error. Every owned stage removed.
+- Existing PowerShell parser, both hosts: `Parser::ParseFile` on all
+  `Get-ChildItem .\Validation\SqlStartup -Filter *.ps1 -File`:
+  **3 files / 0 errors each host**. PSScriptAnalyzer is not installed;
+  no analyzer success claimed, no install performed. Unchanged feature suites
+  were not rerun or counted as current results in this scoped repair.
+
+**Feed:** inspected inherited `catalyst-demo\NuGet.Config`: `<clear/>`, only
+`azure-default=https://packagefeedproxy.microsoft.io/nuget/v3/index.json`.
+No network feed used, install or restore needed; existing cache sufficed.
+No credentials read/logged or global config edits.
+
+**Terminal: NEEDS_INPUT (parent contract decision, not a cloud prerequisite).**
+HashCode fix is persistent. Task003 **LOCAL compatibility gate is NOT cleared**:
+exact frozen TC-CU-014 still contradicts preserving local initialization while
+requiring zero target reads. Need an explicit decision about that incompatible
+assertion/contract; this request forbids relaxing it, so it remains failed.
+Full artifact collection also exposes the unrelated inherited missing CSS.
+No app startup, SQL connection/data/schema writes, Azure/cloud command or
+setting/state change, ZIP creation/deploy, push or PR. Cloud app unchanged;
+deployment and SQL permissions were not verified. All helpers completed and
+owned temporary directories were removed. Other task statuses untouched.
+
+---
+
+## Historical Task003 implementation receipt (before this local repair)
 
 Session `5dc906ee-a28d-4f0c-91ad-6406e86495fa`.
 Supplied branch `modernize/dotnet-20261202034520`, not switched/created.

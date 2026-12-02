@@ -1,0 +1,26 @@
+[
+  {
+    "path": "Content\\bootstrap.css",
+    "source": "packages\\bootstrap.5.3.3\\content\\Content\\bootstrap.css",
+    "sha256": "18A105D7CB38E01E5ED0CA255C092992A2E211B39594A7FA57262BFC6FC4EA9C",
+    "bytes": 281046
+  },
+  {
+    "path": "Content\\bootstrap.min.css",
+    "source": "packages\\bootstrap.5.3.3\\content\\Content\\bootstrap.min.css",
+    "sha256": "3C8F27E6009CCFD710A905E6DCF12D0EE3C6F2AC7DA05B0572D3E0D12E736FC8",
+    "bytes": 232803
+  },
+  {
+    "path": "Content\\bootstrap.css.map",
+    "source": "packages\\bootstrap.5.3.3\\content\\Content\\bootstrap.css.map",
+    "sha256": "2B3355477A7B51919B6BDE1D9C2B6573A8D78CAE6EAD23E267F78D9CA4E60E4C",
+    "bytes": 679755
+  },
+  {
+    "path": "Content\\bootstrap.min.css.map",
+    "source": "packages\\bootstrap.5.3.3\\content\\Content\\bootstrap.min.css.map",
+    "sha256": "F12338536350A422C64D02D6E43FF1DEA493C3156AD823FE19761CDD5D56C05B",
+    "bytes": 589892
+  }
+]

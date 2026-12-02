@@ -1,0 +1,16 @@
+{
+  "checkedAtUtc": "2026-12-02T14:43:27.2882690Z",
+  "wppExitCode": 0,
+  "finalCollectedItems": 176,
+  "nonexcludedDestinations": 121,
+  "missingDestinations": 0,
+  "stagedFileCount": 121,
+  "hashCodeDestinations": 1,
+  "hashCodeManifest": "1.0.0.0",
+  "hashCodeSha256": "76B1260CE747A317E9B514433B89A81B038411FCABDDC6F9C7DBABB0742D8B81",
+  "cacheBinAndStagedHashCodeIdentical": true,
+  "initializationEnabled": "false",
+  "restoredAssetsMatchPinnedCache": true,
+  "deploymentPerformed": false,
+  "ownedStageRemoved": true
+}

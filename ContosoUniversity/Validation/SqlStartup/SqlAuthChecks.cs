@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.Configuration;
 using System.Data.Common;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -98,10 +99,10 @@ internal static class SqlAuthChecks
         foreach (var gate in new[] { "false", null, "bad", "" })
         {
             Set(gate, null);
-            Check(!DatabaseStartupPolicy.InitializationRequested, "local denies/" + (gate ?? "missing"));
+            Check(!DatabaseStartupPolicy.InitializationRequested && !DatabaseStartupPolicy.CanInitialize(), "local denies/" + (gate ?? "missing"));
         }
         Set("true", null);
-        Check(DatabaseStartupPolicy.InitializationRequested, "local explicit opt in");
+        Check(DatabaseStartupPolicy.InitializationRequested && DatabaseStartupPolicy.CanInitialize(), "local explicit opt in via actual Framework config");
         Check(DatabaseStartupPolicy.IsLocalDatabase(Local), "intended LocalDB");
         foreach (var value in new[] { null, "", "invalid", Cloud, Local.Replace("MSSQLLocalDB", "other"),
             Local.Replace(DatabaseStartupPolicy.LocalCatalog, "master"), Local + ";AttachDbFilename=C:\\shared.mdf",
@@ -194,20 +195,34 @@ internal static class SqlAuthChecks
         {
             DbInitializer.Initialize(context);
             Check(wrongTarget.Opens == 0, "direct initializer rejects actual nonlocal context despite local config");
+            Check(context.Database.ProviderName == "Microsoft.EntityFrameworkCore.SqlServer" &&
+                context.Model.FindEntityType(typeof(ContosoUniversity.Models.Course)) != null &&
+                ReferenceEquals(context.Database.GetDbConnection(), wrongTarget) && wrongTarget.Opens == 0,
+                "actual offline EF SQL provider/model/GetDbConnection, no SQL open");
         }
     }
     static int Main(string[] args)
     {
         try
         {
-            // Actual config collection, but only a synthetic LocalDB string; no SQL.
-            var xml = new XmlDocument();
-            xml.LoadXml("<configuration><connectionStrings><add name='DefaultConnection' connectionString='" + Local + "' /></connectionStrings></configuration>");
+            // Read the real application's sections through the Framework helper's
+            // startup configuration, before any reflection-based policy mutations.
             var configPath = AppDomain.CurrentDomain.SetupInformation.ConfigurationFile;
-            var config = new XmlDocument(); config.Load(configPath);
-            config.DocumentElement.AppendChild(config.ImportNode(xml.DocumentElement.FirstChild, true));
-            config.Save(configPath);
-            ConfigurationManager.RefreshSection("connectionStrings");
+            var web = new XmlDocument(); web.Load(Path.Combine(args[0], "Web.config"));
+            Check(Environment.Version.Major == 4 &&
+                string.Equals(configPath, Assembly.GetExecutingAssembly().Location + ".config", StringComparison.OrdinalIgnoreCase),
+                "real Windows .NET Framework helper resolves its exe.config (not PowerShell host config)");
+            Check(ConfigurationManager.AppSettings["DatabaseInitializationEnabled"] ==
+                    web.SelectSingleNode("/configuration/appSettings/add[@key='DatabaseInitializationEnabled']").Attributes["value"].Value &&
+                ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString ==
+                    web.SelectSingleNode("/configuration/connectionStrings/add[@name='DefaultConnection']").Attributes["connectionString"].Value &&
+                DatabaseStartupPolicy.CanInitialize(),
+                "actual Web.config sections read by helper; local opt-in unchanged");
+            var hashCode = Assembly.Load("Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51");
+            Check(hashCode.GetName().Version == new Version(1, 0, 0, 0) &&
+                Path.GetDirectoryName(hashCode.Location) == Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) &&
+                File.ReadAllBytes(hashCode.Location).SequenceEqual(File.ReadAllBytes(Path.Combine(args[0], "bin", "Microsoft.Bcl.HashCode.dll"))),
+                "HashCode 1.0.0.0 resolves from normal bin content, no package/probing injection");
             Check(typeof(SqlConnection).Assembly.GetName().Name == "Microsoft.Data.SqlClient" &&
                 typeof(SqlConnection).Assembly.GetName().Version.Major == 2, "installed SqlClient 2.x assembly");
             Policy(); ParserAndToken(); FactoryAndOwnership();

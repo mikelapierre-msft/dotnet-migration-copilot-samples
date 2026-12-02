@@ -1,10 +1,12 @@
 {
-  "checkedAtUtc": "2026-12-02T13:49:19.0046351Z",
+  "checkedAtUtc": "2026-12-02T14:19:11.3431497Z",
   "criticalUnchangedHashes": 56,
   "recoveredFrozenFixtureHashes": 7,
   "frozenBundle": "C:\\Users\\milapier\\AppData\\Local\\Temp\\cu-001-baseline-20261201T210936825\\bundle\\test-cases",
-  "packageReferencesTargetBindingsAndLocalDefaultUnchanged": true,
+  "packagesProviderPinsOtherReferencesTargetBindingsAndLocalDefaultUnchanged": true,
+  "onlyReferenceRepair": "Microsoft.Bcl.HashCode 1.1.1/lib/net461; manifest 1.0.0.0; Private=True; bin matches cache",
   "originalFeatureSourcesUnchanged": true,
   "actualReleaseTransformInitializationOff": true,
-  "inheritedRuntimeLoadBlocker": "Microsoft.Bcl.HashCode, Version=1.0.0.0; pinned package 1.1.1 exists but is not referenced/copied by original csproj; no dependency repair performed"
+  "inheritedHashCodeRuntimeLoadBlockerResolved": true,
+  "remainingLocalGate": "TC-CU-014 unrelaxed zero-read assertion; see startup-frozen-exact.log"
 }
