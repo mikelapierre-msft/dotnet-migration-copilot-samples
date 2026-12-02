@@ -1,0 +1,45 @@
+{
+  "sessionId": "5ae0f488-ca23-40f5-9bfa-f7dd4f8ba730",
+  "source": "appmod-version-control checkForUncommittedChanges",
+  "suppliedBranchNotFreshlyVerified": "modernize/dotnet-20261202140701",
+  "actualBranch": null,
+  "actualHead": null,
+  "commitOperationsRequestedByAssistant": 0,
+  "branchOrStagingOrResetOperationsRequestedByAssistant": 0,
+  "observationsInOrder": [
+    {
+      "phase": "before candidate amendment",
+      "hasChanges": true,
+      "nonToolingFiles": [
+        "ContosoUniversity.csproj (unstaged M)",
+        "Validation/SqlStartup/Run-Checks.ps1 (unstaged M)",
+        "Validation/SqlStartup/SqlAuthChecks.cs (unstaged M)",
+        "Validation/SqlStartup/Verify-Preservation.ps1 (unstaged M)"
+      ],
+      "ignoredToolingFiles": 4
+    },
+    {
+      "phase": "after local checks, before final evidence writes",
+      "hasChanges": true,
+      "nonToolingFiles": [
+        "Content/bootstrap.css (staged A)",
+        "Content/bootstrap.css.map (staged A)",
+        "Content/bootstrap.min.css (staged A)",
+        "Content/bootstrap.min.css.map (staged A)",
+        "ContosoUniversity.csproj (staged M, unstaged M)",
+        "Validation/SqlStartup/Run-Checks.ps1 (staged M)",
+        "Validation/SqlStartup/SqlAuthChecks.cs (staged M)",
+        "Validation/SqlStartup/Verify-Preservation.ps1 (staged M)"
+      ],
+      "ignoredToolingFiles": 19
+    },
+    {
+      "phase": "terminal inventory after final evidence/status writes",
+      "hasChanges": false,
+      "nonToolingFiles": [],
+      "ignoredToolingFiles": 4,
+      "message": "No uncommitted changes (4 tooling file(s) in .github\\skills or .github\\modernize ignored)"
+    }
+  ],
+  "limitation": "Tool omitted branch/HEAD and filtered tooling paths. Changed observations cannot be attributed from responses; no complete clean-tree or particular current commit claim."
+}

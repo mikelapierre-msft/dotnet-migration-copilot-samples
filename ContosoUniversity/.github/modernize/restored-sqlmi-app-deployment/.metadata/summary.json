@@ -45,18 +45,38 @@
     {
       "id": "003-transform-safe-startup-and-existing-provider-auth",
       "type": "transform",
-      "status": "failed",
-      "taskSummary": "2026-12-02 local repair: HashCode FIXED via already-pinned1.1.1 net461 CopyLocal reference (assembly1.0.0.0), no restore/upgrades/bindings change. Both PowerShell5.1/7 provider/config102/102 with actual EF model/GetDbConnection and real helper config reads; exact frozen24/25 remains failed, no relaxed green execution. TC-CU-014 zero-read assertion conflicts with identical local-permitted host/settings and target-only difference. Current Windows Release Rebuild0 warnings/errors, parser3 files/0 errors each host, preservation56 hashes/7 exact fixtures. WPP manifest includes HashCode; full offline content copy fails inherited missing Content/bootstrap.css. LOCAL gate NOT cleared. No SQL/cloud/start/ZIP deploy/push/PR/commit; other tasks unchanged.",
+      "status": "success",
+      "taskSummary": "2026-12-02 approved local Task003 amendment/build/test/content gates PASS. Approval2026-12-02T09:27:49-05:00; expectedReads defaults0, TC-CU-014 alone passes1, zero DB actions. PS7/5.1 each amended frozen25/25 + provider/config102/102, exit0;21 early denials read0; preservation56 hashes/7 exact fixtures; compilers0 diagnostics; parser3 files/0 errors. Pinned HashCode1.1.1/manifest1.0.0.0 CopyLocal retained. Windows Release0 warnings/errors; minimal pinned-cache CSS/content include repair yields WPP124/124, zero missing;27 Razor views and2 layout assets identical; staged initializationfalse and exact HashCode bytes. Historical failed receipts unchanged. CVE unavailable, consistency empty diff, standard wrapper failed. Latest version tool reports no non-tooling changes with4 tooling files ignored, versus earlier staged/mixed repairs; no commit/staging/reset/branch call issued, transition/HEAD/branch not established. No clean-tree, live service or release readiness claim. No cloud/SQL/app startup/deploy/push/PR; other stages unchanged. Canonical appended summary and approval-20261202T092749 evidence.",
       "summaryFile": "003-transform-safe-startup-and-existing-provider-auth/summary.md",
       "risks": [
         "HashCode runtime blocker repaired and real offline EF model/provider verified; no claim that unrelated inherited dependency/CVE gaps are fixed.",
-        "Unrelaxed frozen TC-CU-014 remains failed because rejecting a non-Azure shared target requires one config read; zero database actions verified.",
-        "Full offline web-content copy fails inherited missing Content/bootstrap.css; unrelated content not fixed. Historical CVE lookup unavailable, no current scan or live SQL identity/permissions claim."
+        "Current CVE fetch failed and consistency tool provided no diff; actual branch/HEAD not exposed. Version-state observations changed from staged/mixed to no non-tooling differences with4 tooling files ignored, without own version-control writes; transition cannot be attributed and entire-tree cleanliness is not established.",
+        "Full offline WPP content check passes after minimal repair; inherited Bootstrap script3.4.1 versus package/CSS5.3.3 visual compatibility remains untested. No live SQL identity/permissions, app/browser or deployment claim."
       ],
       "followUps": [
-        "Task003 is not successful. Preserve exact original snapshot, recovered temp bundle and raw logs; no rebaseline.",
-        "Parent contract decision required for incompatible TC-CU-014 zero-target-read assertion; do not hardcode, relocate reads or silently relax it. HashCode repair is persistent; no further runtime-reference input needed.",
+        "Approved local gate is cleared, not release readiness. Preserve original snapshot, recovered bundle, historical failures and new current host/WPP receipts; no rebaseline.",
+        "TC-CU-014 approval2026-12-02T09:27:49-05:00 is recorded in canonical summary and approval-20261202T092749/approval.md. No further correction/approval loop; retain default zero-read denials and actual fail-closed safety.",
         "Do not execute tasks004-007, change cloud state or infer missing app SQL permissions from the deallocated administrator runner."
+      ]
+    },
+    {
+      "id": "004-transform-existing-identity-and-safe-app-configuration",
+      "type": "transform",
+      "status": "failed",
+      "taskSummary": "BLOCKED after safe partial settings. Same-site system identity oid/tenant/audience and private DNS/TCP pass; app SQL login18456. Existing current-CLI admin token has configured group and workstation private DNS/TCP pass, but admin SQL open64/state0/class20 with Framework and unchanged pinned provider. No SQL statements or grants; SID/effective rights/fingerprints not obtained. Main app Running -> Stopped before changing only DatabaseInitializationEnabled and actual DefaultConnection connection entry. Unrelated settings/connection entries/slot flags and eight feature bindings preserved; redacted SCM projection passes. Hosted ConfigurationManager verification remains unclaimed; no deployment/start/VM/network/package/data mutation. Task003 passing receipts/status preserved. Terminal15:26:49Z Stopped, SCM deployments empty. Actual branch/HEAD omitted by allowed status tool; unrelated version-state changes preserved; no blanket commit.",
+      "summaryFile": "004-transform-existing-identity-and-safe-app-configuration/summary.md",
+      "evidenceFile": "004-transform-existing-identity-and-safe-app-configuration/results.json",
+      "risks": [
+        "Login18456 does not prove which contained user/SID/permission is missing. Admin TCP/token-group success does not prove a usable SQL administrator session; SQL open64 blocks metadata/bootstrap.",
+        "No app provider/SNI observed in remote bin; same-site identity diagnostic uses Framework AccessToken, not a live application-provider pass. SCM environment projection does not prove hosted ConfigurationManager injection.",
+        "No task-origin database statement ran, but no pre/post metadata/row-count equality or all-writer preservation assertion is possible.",
+        "CVE fetch and standard test wrapper failed; no clean scan/test-pass or readiness claim. Own helpers parse successfully; required Release build reported success.",
+        "Actual branch/HEAD unavailable from allowed status result; consistency diff exposes unrelated external deployment-plan edits and prior Task003 metadata. No own staging/commit because blanket API cannot isolate files."
+      ],
+      "followUps": [
+        "Use an existing authorized private admin session with working encrypted TDS, or run the included read-only admin probe from such a workstation and return only redacted metadata JSON; no VM activation/new privileges/credentials required.",
+        "Inspect exact SID/collisions/schemas/FK cascade metadata, reuse existing rights, grant only genuinely missing per-object matrix rights, then repeat app-identity read-only probes.",
+        "Keep main app stopped through later tested gate-artifact verification. No Task005-007 execution or ZIP deployment in this Task004 invocation."
       ]
     }
   ]

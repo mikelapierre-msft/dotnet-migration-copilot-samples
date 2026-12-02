@@ -223,3 +223,177 @@ No completion commit: task verification is blocked. Final tool status detects
 only task003 production/test changes outside tooling, but also ignores 21
 pre-existing tooling files; a blanket commit must not include prior tasks.
 No push, PR, amend, reset, rollback or branch operation.
+
+---
+
+## Current Task003 local follow-up — approved amendment, 2026-12-02
+
+**This appended result supersedes the earlier local-blocked status above; those
+receipts remain historical and unchanged.** Explicit user approval provenance:
+**`2026-12-02T09:27:49-05:00`**, supplied in the current request; it supersedes the
+previous missing-form cancellation. Execution session:
+`5ae0f488-ca23-40f5-9bfa-f7dd4f8ba730`. No new approval/profile/commit/worktree loop.
+
+### Sole contract amendment and retained safety
+
+`Validation/SqlStartup/Run-Checks.ps1` still reads the original baseline
+`StartupSafetyStubs.cs` without editing it. In the disposable candidate only,
+the blocked helper now has `expectedReads=0`, checks equality against that value,
+and passes `expectedReads:1` only for the target-dependent TC-CU-014 invocation.
+Each amendment seam must occur exactly once or the runner fails.
+Every other assertion and fixture remains unchanged. This is **not** a claim
+that the original unamended zero-read assertion passed.
+
+The actual current logs show **22 denied cases**: **21 early denials read zero**;
+TC-CU-014 reads **exactly one** configuration value and has **zero options,
+contexts, initializer calls, EnsureCreated, seed additions or SaveChanges**.
+All denied cases retain those zero database counters. The three intended local
+cases still initialize only in-memory stubs. The combined command runs provider
+checks and exits nonzero if either suite fails; no tolerated frozen failure or
+second relaxed green executable remains. Production startup/auth code is unchanged.
+
+The prior pinned HashCode fix is retained exactly: package **1.1.1**, net461,
+assembly **1.0.0.0**, `Private=True`. The existing real Framework helper-config
+and provider/model/GetDbConnection checks in `SqlAuthChecks.cs` are retained,
+not rewritten. No package/provider/SNI/binding/framework/configuration upgrade,
+new dependency, restore or install was requested.
+
+### Actual current results (do not sum repeated diagnostic reruns)
+
+Fresh evidence directory: [`approval-20261202T092749`](approval-20261202T092749).
+Definitive host results are `current-ps7` and `current-ps51`;
+`current-results.json` aggregates their actual logs and validates every denied
+row's read/action counters independently.
+
+| Check | PS7 7.6.10 | Windows PS5.1 5.1.26100.9711 |
+|---|---:|---:|
+| Frozen matrix with ONLY approved TC-CU-014 amendment | 25/25 | 25/25 |
+| Existing actual provider/config/EF/token/ownership checks | 102/102 | 102/102 |
+| Combined command exit | 0 | 0 |
+| Startup/provider compile diagnostics | 0 errors / 0 warnings | 0 errors / 0 warnings |
+| Preservation | 56 unchanged hashes; 7/7 exact fixtures | 56 unchanged hashes; 7/7 exact fixtures |
+| Existing SqlStartup PowerShell parser | 3 files / 0 errors | 3 files / 0 errors |
+
+Both compilers' diagnostic logs are empty. PSScriptAnalyzer is unavailable on
+both hosts; no install or analyzer success is claimed. Feature suites were not
+rerun or counted as current tests: their prior receipts and critical feature
+source hashes remain preserved. `Verify-Preservation.ps1` now accepts
+`-OutputPath`, keeping new preservation receipts separate from historical ones.
+
+Commands from the workspace (run separately for `pwsh.exe` and `powershell.exe`):
+
+```powershell
+& <host> -NoProfile -File .\Validation\SqlStartup\Run-Checks.ps1 -OutputPath "$out\current-<host>"
+& <host> -NoProfile -File .\Validation\SqlStartup\Verify-Preservation.ps1 -OutputPath "$out\current-<host>"
+# Parser::ParseFile applied to all three Validation/SqlStartup/*.ps1 on each host.
+$msbuild='C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe'
+& $msbuild .\ContosoUniversity.sln /t:Rebuild /p:Configuration=Release /p:DeployOnBuild=false /nologo /v:minimal "/flp:logfile=$out\release-rebuild-current.log;verbosity=normal"
+& $msbuild .\ContosoUniversity.csproj '/t:Build;_CopyWebApplication' /p:Configuration=Release /p:DeployOnBuild=false /p:WebProjectOutputDirInsideProject=false /p:UseWPP_CopyWebApplication=true /p:PipelineDependsOnBuild=false "/p:WebProjectOutputDir=$stage\" /nologo /v:quiet /getItem:FilesForPackagingFromProject "/flp:logfile=$out\wpp-current.log;verbosity=normal"
+```
+
+Here `$out` is the full new evidence-directory path; `$stage` was a unique owned
+TEMP directory. `appmod-dotnet-build-project` Release solution build succeeded
+first; the actual cached Windows MSBuild current rebuild and WPP copy each report
+**0 warnings / 0 errors**, exit **0**. No dotnet publish or deployment profile.
+
+### Minimal inherited publish-content repairs and actual findings
+
+- Fresh `wpp-before-content.log` preserves a reproduced exit1 at missing
+  `Content/bootstrap.css`. The old failed WPP/startup/provider receipts were
+  not replaced.
+- Restored only `Content/bootstrap.css`, `bootstrap.min.css`, and their two maps,
+  byte-for-byte from cached **bootstrap.5.3.3/content/Content**, the existing
+  packages.config pin. Provenance/lengths/SHA256 are in `restored-assets.json`.
+  No empty replacement, error suppression, download, script/UI redesign or
+  Bootstrap package/version change.
+- Removed four nonexistent stale Content includes: `favicon.ico`,
+  `ROLE_SETUP_GUIDE.md`, the absent sample uploaded photo
+  `Uploads/TeachingMaterials/course_1045_2b7f6522-b007-4c5d-9304-57b3ef4a182c.jpg`,
+  and absent `Web.Debug.config`. No existing file was deleted.
+- The repaired 121-file stage then exposed three **existing** notification UI
+  files omitted from the original project: `Content/notifications.css`,
+  `Scripts/notifications.js`, `Views/Notifications/Index.cshtml`. Added only
+  their Content includes; actual staged bytes match the unchanged originals.
+- A diagnostic collection-vs-copy comparison initially counted
+  `Web.Release.config` before WPP's normal transform-file removal; that was a
+  verification-scope mismatch, not a missing published runtime file. The final
+  actual copy manifest is the authority, not the earlier collection-only set.
+- Current `publish-content-current.json` (observed **2026-12-02T14:47:07Z**):
+  **179 collected items; 124 nonexcluded destinations / 124 staged files;
+  zero missing destinations or declared Content entries**. All **27** existing
+  Razor views and both direct layout notification assets are byte-identical.
+  Staged Web.config has initialization **false**; source local opt-in remains
+  **true**.
+- Exactly **one** nonexcluded `bin/Microsoft.Bcl.HashCode.dll` destination.
+  Pinned cache, normal bin and stage all have manifest **1.0.0.0** and SHA256
+  `76B1260CE747A317E9B514433B89A81B038411FCABDDC6F9C7DBABB0742D8B81`.
+  Existing helper tests prove ordinary-bin resolution and real offline EF use.
+  Every owned stage/helper directory was removed.
+
+Inherited `Scripts/bootstrap.js` identifies itself as 3.4.1 whereas packages.config
+pins Bootstrap 5.3.3. It was not upgraded or redesigned; no browser/live UI test
+or visual compatibility claim is made by this local content-copy check.
+
+### Bounded verification limitations
+
+- Dependency-management KB fetched and applied for legacy explicit references;
+  no new trust score was returned by this fetch. No feed/restore was needed.
+- CVE tool for retained HashCode/SqlClient failed **`TypeError: fetch failed`**.
+  No clean scan or inherited vulnerability remediation is claimed.
+- Consistency tool against session-provided revision
+  `86ccc1713b5de056f244e4f09c7825a9570892a5` returned **empty GIT DIFF**.
+  This is not independent HEAD/diff validation. Manual review of the changes
+  made here plus preservation found no new critical/major startup/auth issue;
+  inherited UI-version compatibility is unverified.
+- Required standard test-tool invocation failed in its
+  `dotnet test ... --no-build` wrapper before supplying test results. No direct
+  dotnet test command, retries, restore or test success was inferred from it.
+  The existing standalone Framework checks above are the actual focused tests.
+- Completeness tool was invoked and five actual search-file searches executed
+  for dependencies/framework pins, installed imports, guarded initialization,
+  config gates and credential/auth mechanisms. Matches: csproj/packages.config;
+  Global.asax; Data/{SchoolSqlConnection,SchoolContextFactory,SchoolContext,
+  DbInitializer,DatabaseStartupPolicy}; Services/AzureClientConfiguration;
+  Web.config/Release; SqlStartup runner/preservation/provider tests. Installed
+  imports, guarded local initializer calls, pinned dependencies and negative
+  test strings are retained by the approved scope; no additional in-scope
+  migration or unguarded production path was found.
+
+### Modified paths, version state and terminal scope
+
+This follow-up changed `ContosoUniversity.csproj` (content metadata only, retaining
+the prior HashCode reference), `Validation/SqlStartup/{Run-Checks,Verify-Preservation}.ps1`,
+the four restored Content/bootstrap CSS/map files, this appended Task003 summary,
+Task003-only current entries in `.metadata/{tasks,summary}.json`, new scoped raw
+evidence under `approval-20261202T092749`, and required session tracking under
+`.github/modernize/code-migration/20261202093338`. The pre-existing modified
+`SqlAuthChecks.cs` was read/retained, not edited here. Other task stages unchanged.
+
+Supplied branch label: `modernize/dotnet-20261202140701`. No create/switch/reset/
+stash/worktree/push/PR/commit operation was requested or performed. The allowed
+uncommitted-state tool does **not** report actual branch/HEAD, and the consistency
+tool supplied no diff: those facts are **not freshly verified** by this receipt.
+An earlier observed version state was **uncommitted**, including the retained
+pre-existing repairs. That inventory reported the four new CSS/map
+files and three SqlStartup files staged, and csproj both staged and modified;
+tooling paths were filtered from its main list. No staging operation was requested
+here and no index reset/unstage was attempted. A blanket commit would include
+pre-existing repairs; the available commit tool has no own-hunk/path selector.
+No commit operation was requested by this assistant, so no own commit SHA or
+trailers are claimed.
+
+**Later terminal version-state observation:** the same tool subsequently reported
+**no non-tooling uncommitted changes**, with **4 tooling files ignored**. It
+returned neither branch/HEAD nor a diff. This differs from the staged/mixed
+inventory above; no commit/staging/reset/branch call was issued between those
+observations. The transition cannot be attributed or reconciled from the tool
+responses, and neither an entirely clean repository nor a particular current
+commit is claimed. See `approval-20261202T092749/version-state-observations.json`.
+
+**Terminal: approved local amendment and focused build/test/content gates PASS.**
+Generic CVE lookup, independent HEAD/diff visibility and analyzer remain
+unavailable as described; the standard test wrapper failed. This is not a new
+approval blocker for TC-CU-014 and not release/deployment readiness. No live Azure,
+SQL connection, schema/data action, app startup/request, cloud state/config change,
+ZIP creation/deploy, push or PR. Later tasks remain unexecuted; no cloud state,
+SQL permissions, private admin runner or deployment result was re-observed.

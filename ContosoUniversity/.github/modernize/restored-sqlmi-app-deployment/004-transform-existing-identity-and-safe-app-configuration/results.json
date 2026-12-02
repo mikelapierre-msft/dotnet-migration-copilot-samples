@@ -1,0 +1,155 @@
+{
+  "sessionId": "72dc1688-48ab-4360-b3b3-084c299ece1b",
+  "taskId": "004-transform-existing-identity-and-safe-app-configuration",
+  "status": "blocked-after-safe-partial-configuration",
+  "evidenceSource": "Nonsecret tool-result transcription; timestamps are actual observations, not synthetic test passes",
+  "subscriptionId": "cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2",
+  "resourceGroup": "rg-catalyst-demo-mod",
+  "app": "app-live-c4rhbhclrcezu",
+  "database": "ContosoUniversity",
+  "managedInstance": "sqlmi-live-c4rhbhclrcezu",
+  "profile": "Currently connected Azure CLI profile unchanged; explicit subscription on every CLI invocation",
+  "initialControlPlane": {
+    "state": "Running",
+    "identityObjectId": "e7d75519-d154-4da3-b379-f7e5ea24758b",
+    "identityTenant": "3151c0d6-687a-4590-a989-ca0889354841",
+    "identityType": "SystemAssigned",
+    "armDeploymentStates": {"Succeeded": 8},
+    "activeArmDeployments": 0,
+    "scmDeployments": []
+  },
+  "appIdentityProbe": {
+    "timestampUtc": "2026-12-02T15:07:26.8079746Z",
+    "site": "app-live-c4rhbhclrcezu",
+    "privateIp": "10.42.1.62",
+    "dns": ["10.42.0.9"],
+    "tcp1433": true,
+    "tokenSource": "Same-site system identity endpoint; no client selection",
+    "tokenObjectIdMatches": true,
+    "tokenTenantMatches": true,
+    "tokenAudienceMatches": true,
+    "tokenMoreThanTwoMinutesValidity": true,
+    "provider": "System.Data.SqlClient Framework diagnostic; no deployed Microsoft.Data.SqlClient or SNI files observed",
+    "authentication": "rejected",
+    "sqlErrors": [{"number":18456,"state":1,"class":14}],
+    "sqlStatementsExecuted": 0,
+    "principalSidVerified": false,
+    "effectiveObjectPermissions": "Not observable because login rejected",
+    "countsOrSchemaFingerprints": "Not obtained",
+    "productionProviderLiveVerification": "Not claimed"
+  },
+  "adminContext": {
+    "source": "Existing workstation/current CLI SQL token; token passed only through anonymous child stdin",
+    "privateDnsTcp": true,
+    "existingCliSqlTokenAvailable": true,
+    "tokenTenantMatches": true,
+    "configuredAdminGroupPresentInToken": true,
+    "groupOveragePresent": false,
+    "sqlAdministratorPrivilegesVerifiedBySql": false,
+    "frameworkDiagnosticResult": {
+      "timestampUtc":"2026-12-02T15:13:23.5176260Z",
+      "phase":"admin-open",
+      "sqlErrors":[{"number":64,"state":0,"class":20}],
+      "nativeErrorCode":64
+    },
+    "pinnedProviderResult": {
+      "timestampUtc":"2026-12-02T15:17:21.1908465Z",
+      "phase":"admin-open",
+      "provider":"Microsoft.Data.SqlClient pinned ordinary bin",
+      "providerVersion":"2.0.20168.4",
+      "providerSha256":"48AC9540F83C1E98BDB14B96A079A485F29E4E3BD45A909818FAD4B1C16D5595",
+      "sqlErrors":[{"number":64,"state":0,"class":20}],
+      "nativeErrorCode":64
+    },
+    "sqlStatementsExecuted":0,
+    "principalOrPermissionChanges":0,
+    "vmStartedOrQueried":false,
+    "limitation":"Token group membership and TCP success do not establish a working authorized SQL administrator session"
+  },
+  "transportPropertiesRecheckedAfterFailure": {
+    "state":"Ready",
+    "proxyOverride":"Proxy",
+    "minimalTlsVersion":"1.2",
+    "publicDataEndpointEnabled":false
+  },
+  "configuration": {
+    "mainAppStateBeforeMutations":"Stopped",
+    "priorMainAppState":"Running",
+    "changedKeyNames":["DatabaseInitializationEnabled","DefaultConnection"],
+    "previousChangedEntriesAbsent":true,
+    "defaultConnectionIsActualSqlAzureConnectionStringEntry":true,
+    "defaultConnectionAppSettingShadowPresent":false,
+    "ownedFeatureSettingsUnchangedAndMatched":true,
+    "unrelatedSettingsAndConnectionsExactlyPreserved":true,
+    "slotFlagsExactlyPreserved":true,
+    "rollback":"Prior changed-entry absence recorded; transient snapshots discarded; no safe old artifact established",
+    "scmProjection": {
+      "timestampUtc":"2026-12-02T15:23:07.0105520Z",
+      "connectionStringEnvironmentEntryPresent":true,
+      "intendedServer":true,
+      "intendedCatalog":true,
+      "encrypted":true,
+      "validatedCertificate":true,
+      "boundedTimeout":true,
+      "noPooling":true,
+      "noCompetingCredentials":true,
+      "initializationFalse":true,
+      "explicitSystemIdentity":true,
+      "intendedStage":true,
+      "standaloneConfigurationManagerEntryPresent":false,
+      "mainAspNetHostStarted":false,
+      "hostedConfigurationManagerVerification":"Not claimed; requires safe gate-bearing hosted context, no deployment/start in Task004"
+    }
+  },
+  "dataPreservation": {
+    "appStartedOrRequested":false,
+    "sqlStatementsExecuted":0,
+    "principalPermissionMutations":0,
+    "applicationDataCrud":0,
+    "schemaRestoreSeedInitializerMigrations":0,
+    "prePostDatabaseFingerprintsAvailable":false,
+    "limitation":"No task-origin database statement ran, but no all-writer integrity/row-count equality claim is possible without authorized SQL reads"
+  },
+  "verification": {
+    "reusedTask003":"Canonical approved amendment: frozen25/25 and provider/config102/102 on PS7/5.1; Release/WPP/preservation receipts not replayed",
+    "standardBuild":"Release solution: succeeded 1/1, reported 0.49s",
+    "standardCve":"TypeError: fetch failed; no clean scan claim",
+    "standardTests":"dotnet test --no-build wrapper failed before test results; no test-pass claim",
+    "consistency":"Tool returned a real diff including unrelated prior Task003 and new external deployment-plan files; reviewed own helper/config behavior only, unrelated files left untouched",
+    "completeness":"Guideline tool called; five source/config/dependency/authentication search-file searches executed; no additional Task004 source migration required; live gates still blocked",
+    "ownPowerShellParsers":{"files":4,"errors":0},
+    "ownOrchestratorAst":"PASS"
+  },
+  "terminalObservation": {
+    "timestampUtc":"2026-12-02T15:26:49.0871488Z",
+    "actualMainAppState":"Stopped",
+    "identityMatches":true,
+    "scmDeployments":[],
+    "sameSitePrivateDnsTcp1433":true,
+    "providerAndSniFilesObserved":0
+  },
+  "versionState": {
+    "suppliedLastReportedBranch":"modernize/dotnet-20261202140701",
+    "actualBranch":null,
+    "actualHead":null,
+    "actualBranchLimitation":"Allowed checkForUncommittedChanges result exposes neither branch nor HEAD; no branch operation/query requested",
+    "unrelatedUntrackedFileObserved":".azure/plan.copilotmd",
+    "toolingFilesIgnoredByStatusTool":13,
+    "diffLimitation":"Consistency tool later exposes unrelated deployment-plan artifacts and prior Task003 metadata as well as own helpers; no ownership of those external edits inferred",
+    "ownStagingCommitBranchSwitchResetWorktreePushPrOperations":0,
+    "commit":"Not attempted: task blocked and commitChanges has no path/hunk selector; blanket staging prohibited"
+  },
+  "needsInput": {
+    "exactBlocker":"App managed identity SQL login rejected 18456; existing current-CLI admin context cannot complete SQL open (64/state0/class20) despite private DNS/TCP success. Principal SID/missing permissions cannot yet be determined safely.",
+    "offeredOption":"Use an already-authorized private administrator workstation/session with working encrypted TDS to this exact MI/catalog, and run the included read-only admin probe there using its existing CLI profile; return redacted metadata JSON, not credentials. No VM activation or new privilege is requested.",
+    "followUp":"Only after successful metadata inspection may genuinely missing contained-user/object permissions be bootstrapped; then repeat same-site identity reads. Keep main app stopped."
+  },
+  "boundaries": {
+    "deploymentOrZipUpload":false,
+    "newResourceInfraNetworkOrGraphChanges":false,
+    "packageProviderRuntimeOrSourceConfigChanges":false,
+    "unrelatedSecretOrPublishingPasswordAccess":false,
+    "tokenOrResolvedConnectionStringOutputOrPersistence":false,
+    "ownedLongLivedHelpersStarted":false
+  }
+}
