@@ -1,0 +1,114 @@
+{
+  "task": "001-setupBaseline",
+  "sourceCommit": "15470df612a4aa2f8f49d325ea9ba0882653b887",
+  "snapshot": {
+    "task": "001-setupBaseline",
+    "capturedAt": "2026-12-02T02:10:14.4220773Z",
+    "workspace": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity",
+    "snapshot": "C:\\Users\\milapier\\AppData\\Local\\Temp\\cu-001-baseline-20261201T210936825\\frozen-source",
+    "fileCount": 1795,
+    "totalBytes": 355440668.0,
+    "manifestSha256": "020ddc72fd5a740ab864d550cb51673c2b85dbd23dc2b5b9e251824c485b6f90",
+    "commit": "15470df612a4aa2f8f49d325ea9ba0882653b887",
+    "branch": "modernize/dotnet-20261202020729",
+    "verification": "Each original SHA256 matched both post-copy original and frozen copy; frozen files read-only."
+  },
+  "specification": {
+    "total": 42,
+    "executed": 30,
+    "passed": 8,
+    "failed": 22,
+    "expectedRed": 22,
+    "blockedNotRun": 12
+  },
+  "assertions": {
+    "total": 1110,
+    "passed": 1088,
+    "failed": 22,
+    "expectedRed": 22,
+    "offlineExisting": 1085,
+    "startupDirect": 25,
+    "startupPassed": 3
+  },
+  "suites": [
+    {
+      "case": "TC-CU-026",
+      "name": "BlobChecks",
+      "assertions": 178,
+      "passed": 178,
+      "failed": 0,
+      "log": "offline/BlobChecks-regression.log"
+    },
+    {
+      "case": "TC-CU-027",
+      "name": "NotificationChecks",
+      "assertions": 311,
+      "passed": 311,
+      "failed": 0,
+      "log": "offline/notification-checks.log"
+    },
+    {
+      "case": "TC-CU-028",
+      "name": "DemoBannerChecks",
+      "assertions": 512,
+      "passed": 512,
+      "failed": 0,
+      "log": "offline/banner-checks.log"
+    },
+    {
+      "case": "TC-CU-029",
+      "name": "SharedConsumers",
+      "assertions": 11,
+      "passed": 11,
+      "failed": 0,
+      "log": "offline/SharedConsumers-regression.log"
+    },
+    {
+      "case": "TC-CU-030",
+      "name": "OfflineChecks",
+      "assertions": 73,
+      "passed": 73,
+      "failed": 0,
+      "log": "offline/OfflineChecks-regression.log"
+    }
+  ],
+  "inheritedAssemblyEdges": {
+    "total": 385,
+    "resolved": 376,
+    "unresolved": 9,
+    "details": [
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Tokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> System.IdentityModel.Tokens.Jwt 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.JsonWebTokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Logging 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException"
+    ]
+  },
+  "historicalOnly": {
+    "unionAssertions": 544,
+    "unionRerun": false,
+    "CveAudit": "unavailable; not rerun",
+    "sqlClientAdvisory": "GHSA-98g6-xh36-x2p7",
+    "missingPins": 5,
+    "unexpandedMetadataSubgraphs": 4
+  },
+  "applicationBuildRestoreLiveStartupSqlAzureOperations": "none",
+  "startupHarness": {
+    "compileErrors": 0,
+    "compileWarnings": 0,
+    "exitCode": 1,
+    "expectedRedExit": true,
+    "firstAttempt": "Identical 25 results; implicit compiler references produced 10 CS0436 stub-selection warnings. Preserved in temporary attempt1 logs; final /noconfig explicit references remove host/config assemblies."
+  },
+  "blockers": [
+    "No blocker to completing baseline capture. Unsafe current initializer is the observed safety blocker to future live startup.",
+    "Live cases are not authorized in task 001; intended target/catalog/private route/identity and same-site runner not verified here.",
+    "Service Bus send/receive must remain blocked before send without exclusive existing-queue isolation.",
+    "Nine inherited SQL/EF resolution edges and SqlClient advisory remain; no provider/package upgrade or clean-scan claim."
+  ],
+  "metadataCountInterpretation": "Summary counts are 42 specification cases (suite aggregates count once), not 1110 underlying assertions. Twelve blocked checks are recorded here/taskSummary because the installed summary schema has no blocked field."
+}

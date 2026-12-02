@@ -1,0 +1,385 @@
+{
+  "files": [
+    {
+      "path": "App_Start/BundleConfig.cs",
+      "bytes": 938,
+      "sha256": "720eb70a178ab1ffc88d7dee558cf58c0211d7aa6a84ae617bfa35126717981f"
+    },
+    {
+      "path": "App_Start/FilterConfig.cs",
+      "bytes": 469,
+      "sha256": "1e66c319b9ed4b3d461d1cde45b7eb6beb0349ab0bcbbe67f30bf05587834ec7"
+    },
+    {
+      "path": "App_Start/RouteConfig.cs",
+      "bytes": 518,
+      "sha256": "e158da3a8973fbb00654403339859f1d5f1a4f78ece16b9126796349f2a65619"
+    },
+    {
+      "path": "bin/de/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 260592,
+      "sha256": "1ffae89bede85c853e3f1d276d90bba7a30742dd2f20e57487a1f053430875e4"
+    },
+    {
+      "path": "bin/es/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 252392,
+      "sha256": "3dfafa93fa0c34205a3f6fbbc16cb7dae6709140fa6942c3351ff195b394710a"
+    },
+    {
+      "path": "bin/fr/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 261088,
+      "sha256": "0ec6cca517cf6c4d1d85be9c269ae97c95317e6e7e03132debf91914651168c9"
+    },
+    {
+      "path": "bin/it/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 253936,
+      "sha256": "b27b14e731f9b5063a08db18ca8205c954530f1524e9afb2ff3175a84306a471"
+    },
+    {
+      "path": "bin/ja/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 282064,
+      "sha256": "1125e91793f499a9b86f5f5a9799324f3f732e6f21c83b109a6f567f3326d1f3"
+    },
+    {
+      "path": "bin/ko/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 260568,
+      "sha256": "418849c3dfedb75dfb0ed39b21f7cb552bfa23e087bda3412a52411c80940972"
+    },
+    {
+      "path": "bin/Microsoft.Data.SqlClient.dll",
+      "bytes": 1990616,
+      "sha256": "48ac9540f83c1e98bdb14b96a079a485f29e4e3bd45a909818fad4b1c16d5595"
+    },
+    {
+      "path": "bin/Microsoft.Data.SqlClient.pdb",
+      "bytes": 3134976,
+      "sha256": "378830bc53f7b5878b2fc8dcf059bc9ab1e353212dff90a5da5b3e0ed0af0114"
+    },
+    {
+      "path": "bin/Microsoft.Data.SqlClient.SNI.x64.dll",
+      "bytes": 510856,
+      "sha256": "ba3f38cbc739596841d66abcdace14bdf2a6969ef164194d1c6000f3949ed8e9"
+    },
+    {
+      "path": "bin/Microsoft.Data.SqlClient.SNI.x86.dll",
+      "bytes": 440704,
+      "sha256": "217a067d46f87c27fe0c75bbbd70f33da573963b9f14f35138b26a73d15c988f"
+    },
+    {
+      "path": "bin/Microsoft.Data.SqlClient.xml",
+      "bytes": 1700334,
+      "sha256": "4796d9dc28a6be27175d879b857e5e6810119792062d824980f08c3159f75971"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.Abstractions.dll",
+      "bytes": 21904,
+      "sha256": "4ebf454a7627f57b7c5db689637695c87e366effd931355ffd17688a5f755f85"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.Abstractions.xml",
+      "bytes": 7195,
+      "sha256": "eccdade5e5f83f93e9b9f86fb95266a67d4f756032a214454b4e384141509feb"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.dll",
+      "bytes": 1562512,
+      "sha256": "c04b0faa2e61ecaf70008b92015bc5e5a044d6b2952ddb6ad168fdae24ee2110"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.Relational.dll",
+      "bytes": 863120,
+      "sha256": "121cd98594c7fb2d0e244202381ae323be9aa4e7df8b9986c63cf89f5a3968e7"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.Relational.xml",
+      "bytes": 1774184,
+      "sha256": "b9b365ec404d688c6b201d30234be36e89103342a4bbf8c15273e550338618b9"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.SqlServer.dll",
+      "bytes": 293264,
+      "sha256": "da96dd84f06a9feac57f02fef0c1ba4ed6a906dbb2a1763d2edd870d3bb2b077"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.SqlServer.xml",
+      "bytes": 461506,
+      "sha256": "97569504931196b96d5a8f4bf540855e5aec8bf2050fdfe25c6ff075bf269494"
+    },
+    {
+      "path": "bin/Microsoft.EntityFrameworkCore.xml",
+      "bytes": 4406039,
+      "sha256": "bee3ef531356519857f7a3ab8d779c6199ddfc94fdb11d1aeee2ca98eb7f4180"
+    },
+    {
+      "path": "bin/pt-BR/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 248304,
+      "sha256": "e8962a70e72c6433c1d793cfb2af95045e6af759daf60196d72b6edc6cc379b4"
+    },
+    {
+      "path": "bin/ru/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 336344,
+      "sha256": "fba6ddb716e64f5d9e385f2aaba5b17d498d3ec5e66cc7cdab58eda7c90b5e24"
+    },
+    {
+      "path": "bin/x64/Microsoft.Data.SqlClient.SNI.dll",
+      "bytes": 510856,
+      "sha256": "ba3f38cbc739596841d66abcdace14bdf2a6969ef164194d1c6000f3949ed8e9"
+    },
+    {
+      "path": "bin/x86/Microsoft.Data.SqlClient.SNI.dll",
+      "bytes": 440704,
+      "sha256": "217a067d46f87c27fe0c75bbbd70f33da573963b9f14f35138b26a73d15c988f"
+    },
+    {
+      "path": "bin/zh-Hans/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 219624,
+      "sha256": "78fc9965e766f5ea475fc123b4520531681a2a8509146f6b6402385ee1216a90"
+    },
+    {
+      "path": "bin/zh-Hant/Microsoft.Data.SqlClient.resources.dll",
+      "bytes": 223208,
+      "sha256": "4f0b7b40fb08a445ea50bc2869aeb65f2ab10166b27dca0d18403d42e06cf745"
+    },
+    {
+      "path": "ContosoUniversity.csproj",
+      "bytes": 25165,
+      "sha256": "34df08d959369c9f99d4dc67a30cd5d3b97d523912632ce027e1037bb5831a6f"
+    },
+    {
+      "path": "ContosoUniversity.sln",
+      "bytes": 1128,
+      "sha256": "5e424b5ac10af3829aee8e21019aa70ff142467ca2a1bb0db52f43c2010e97e1"
+    },
+    {
+      "path": "Data/DbInitializer.cs",
+      "bytes": 12095,
+      "sha256": "cd9e1d9d021063c47a1cb0246e49186e22d92cbcf808e2e7025425387b53dd8c"
+    },
+    {
+      "path": "Data/SchoolContext.cs",
+      "bytes": 3313,
+      "sha256": "fe44b8032852676bb359ffe2e8ebb05fd3d13b5edb1a489063af3c8cb860bd96"
+    },
+    {
+      "path": "Data/SchoolContextFactory.cs",
+      "bytes": 568,
+      "sha256": "9ec91764a5bcd60036c19001a672b893866f14326570811e050faeffc85d917b"
+    },
+    {
+      "path": "Global.asax.cs",
+      "bytes": 1261,
+      "sha256": "9c73c158d3038716cc683f41654586248f6884292158252da7ea82a70fb22e38"
+    },
+    {
+      "path": "packages.config",
+      "bytes": 5893,
+      "sha256": "5f91827b4a9a4e25712e0cbba0c377c9aa51fc037f4a7d95e70fd24a4dee47e2"
+    },
+    {
+      "path": "Validation/IaC/Mock-Az.ps1",
+      "bytes": 1695,
+      "sha256": "c69ae8583246671da45b85fdbaaa672f6345de7bb1dab5e9c0cf2540a9f6970c"
+    },
+    {
+      "path": "Validation/IaC/result.json",
+      "bytes": 34010,
+      "sha256": "e8bafa1a7fd5e651ec1c483f207cb514800de4c084d357c9ae0a9d5cf866c393"
+    },
+    {
+      "path": "Validation/IaC/Test-Infrastructure.ps1",
+      "bytes": 32541,
+      "sha256": "75cf05c43f472ba5c28ae199a3748ccd05f8a86b1539e8a3242b7666a952e584"
+    },
+    {
+      "path": "Validation/IaC/Test-SqlManagedInstance.ps1",
+      "bytes": 24456,
+      "sha256": "3b8b3783532c69f1e8a7eef76cc75ed1259ef9f899ab021ac63f63a6a3c103bf"
+    },
+    {
+      "path": "Validation/Task001/BlobChecks.cs",
+      "bytes": 33356,
+      "sha256": "aeaafaad11e67536caf4f14a43c9f30fcf850525bb60ff11bdacf71243811561"
+    },
+    {
+      "path": "Validation/Task001/ControllerStubs.cs",
+      "bytes": 2589,
+      "sha256": "ab2ceae77940d7671f627087f6572e36a821b72106114612cb39565d98df54c1"
+    },
+    {
+      "path": "Validation/Task001/README.md",
+      "bytes": 2800,
+      "sha256": "dc1f511a0a8748083e1e29f0414b6033a80c9a981fbafb65d2f89bf667d3327c"
+    },
+    {
+      "path": "Validation/Task001/result.json",
+      "bytes": 4181,
+      "sha256": "cf079d619df91ce3050d8ddd4b0fcb318609437afb15ac771c29de2606afd640"
+    },
+    {
+      "path": "Validation/Task001/Run-BlobChecks.ps1",
+      "bytes": 2293,
+      "sha256": "98f3dc6e4d261b09c4b9d21395dee66d8631e8b08a865209d86e25be295cd876"
+    },
+    {
+      "path": "Validation/Task002/Capture.ps1",
+      "bytes": 3585,
+      "sha256": "9f9436d9379970a172087d466a9d801135e7f9a127228a93c3a7bde5e0dd7c50"
+    },
+    {
+      "path": "Validation/Task002/NotificationChecks.cs",
+      "bytes": 29545,
+      "sha256": "c5cfbef8d7cab56e43681bad4d4d1436b8cb90a5e1a340e4d39090ba122d5348"
+    },
+    {
+      "path": "Validation/Task002/README.md",
+      "bytes": 4467,
+      "sha256": "94e19a760dd903f09e0e64945c00e13df55885fc5da59f7939a422ba2bba8ee4"
+    },
+    {
+      "path": "Validation/Task002/result.json",
+      "bytes": 4571,
+      "sha256": "d30a31f40d3f7248b22e4d17928c63502734e1e501be9da8b8eb35ae958a7397"
+    },
+    {
+      "path": "Validation/Task002/Run-Checks.ps1",
+      "bytes": 2096,
+      "sha256": "f1de5a32b7c53993eb923850c26e45a2f9478c096d1fcb70a199c0ea5a2a52cd"
+    },
+    {
+      "path": "Validation/Task002/Run-Regressions.ps1",
+      "bytes": 4068,
+      "sha256": "01ff14fe8ff98985bf1554a2e30ee586284364c6062af2465edc7d3d422ac145"
+    },
+    {
+      "path": "Validation/Task002/Verify-Differential.ps1",
+      "bytes": 12571,
+      "sha256": "dd1125c40327e2cba6a748c98ca6259ffe44d27711a42d1eb06c292c9b8eadf7"
+    },
+    {
+      "path": "Validation/Task003/Capture.ps1",
+      "bytes": 3027,
+      "sha256": "5c7909e48c56bcdcaf4f92bfe189e292594d6c11095cb3b7b9bd1bc55345182f"
+    },
+    {
+      "path": "Validation/Task003/commit-receipt.json",
+      "bytes": 14321,
+      "sha256": "54c3a351938a446f8f6c7dc400e6790ed37ff56b9da3c1308b085995d3b64f0a"
+    },
+    {
+      "path": "Validation/Task003/commit-verification.json",
+      "bytes": 3285,
+      "sha256": "49e75b2de45bbd3c78d0f37c744da7afd7e7c7c99f1189d0a01d7511afbf2eb6"
+    },
+    {
+      "path": "Validation/Task003/DemoBannerChecks.cs",
+      "bytes": 20728,
+      "sha256": "992f869e246b8a7cab1537905fb6a9f78bdd3dd8993841a9279df0b7926bdf6d"
+    },
+    {
+      "path": "Validation/Task003/Persist-Result.ps1",
+      "bytes": 6132,
+      "sha256": "2f7ce8eab120bb92235703a08184f86ae5b8c556fb91000d01330858e88de7d4"
+    },
+    {
+      "path": "Validation/Task003/README.md",
+      "bytes": 8592,
+      "sha256": "5d104367c3e36660b420f19297bbf789109c34b6df4bbc52729fd2af919f96e9"
+    },
+    {
+      "path": "Validation/Task003/result.json",
+      "bytes": 22446,
+      "sha256": "c08701430b3be9f1cd87c4d35775d15def61a4bd0b7d6d6ccd0a7dc4cb58d599"
+    },
+    {
+      "path": "Validation/Task003/Run-Checks.ps1",
+      "bytes": 1995,
+      "sha256": "061ba575766e9b139d5c6b1bbf606cfe6abb0db363d153bf98b6740d8d7ecb61"
+    },
+    {
+      "path": "Validation/Task003/Run-Regressions.ps1",
+      "bytes": 1149,
+      "sha256": "27260834f785309a0df0cea22ff648c2e5e34b27be75a6991f076dd407f557b0"
+    },
+    {
+      "path": "Validation/Task003/Verify-Union.ps1",
+      "bytes": 16156,
+      "sha256": "d9c6b072b489c5e894abbc842b88ef4ff26e90ddc1e04664ccd419e6e3654245"
+    },
+    {
+      "path": "Web.config",
+      "bytes": 9580,
+      "sha256": "555fdb9164c1362f99d1b106ca1b271310c86cef62912809f4c1abff89bf2719"
+    }
+  ],
+  "runtimeBindingsCanonicalXmlSha256": "27d5dad7897085f9f911f0df88ce01566f1cf71d99ff90c2e4bdd119285095eb",
+  "bindingHashAlgorithm": "Python ElementTree serialization of complete runtime element; Web.config byte SHA256 also preserved.",
+  "packagePins": {
+    "Antlr": "3.4.1.9004",
+    "bootstrap": "5.3.3",
+    "Azure.Core": "1.40.0",
+    "Azure.Core.Amqp": "1.3.0",
+    "Azure.Identity": "1.12.0",
+    "Azure.Messaging.ServiceBus": "7.17.2",
+    "Azure.Security.KeyVault.Secrets": "4.6.0",
+    "Azure.Storage.Blobs": "12.20.0",
+    "Azure.Storage.Common": "12.19.0",
+    "jQuery": "3.7.1",
+    "jQuery.Validation": "1.21.0",
+    "Microsoft.AspNet.Mvc": "5.2.9",
+    "Microsoft.AspNet.Razor": "3.2.9",
+    "Microsoft.AspNet.Web.Optimization": "1.1.3",
+    "Microsoft.AspNet.WebPages": "3.2.9",
+    "Microsoft.Bcl.AsyncInterfaces": "1.1.1",
+    "Microsoft.Azure.Amqp": "2.6.4",
+    "Microsoft.Bcl.HashCode": "1.1.1",
+    "Microsoft.CodeDom.Providers.DotNetCompilerPlatform": "2.0.1",
+    "Microsoft.Data.SqlClient": "2.1.4",
+    "Microsoft.Data.SqlClient.SNI.runtime": "2.1.1",
+    "Microsoft.Identity.Client": "4.61.3",
+    "Microsoft.Identity.Client.Extensions.Msal": "4.61.3",
+    "Microsoft.IdentityModel.Abstractions": "6.35.0",
+    "Microsoft.EntityFrameworkCore": "3.1.32",
+    "Microsoft.EntityFrameworkCore.Abstractions": "3.1.32",
+    "Microsoft.EntityFrameworkCore.Analyzers": "3.1.32",
+    "Microsoft.EntityFrameworkCore.Relational": "3.1.32",
+    "Microsoft.EntityFrameworkCore.SqlServer": "3.1.32",
+    "Microsoft.EntityFrameworkCore.Tools": "3.1.32",
+    "Microsoft.Extensions.Caching.Abstractions": "3.1.32",
+    "Microsoft.Extensions.Caching.Memory": "3.1.32",
+    "Microsoft.Extensions.Configuration": "3.1.32",
+    "Microsoft.Extensions.Configuration.Abstractions": "3.1.32",
+    "Microsoft.Extensions.Configuration.Binder": "3.1.32",
+    "Microsoft.Extensions.DependencyInjection": "3.1.32",
+    "Microsoft.Extensions.DependencyInjection.Abstractions": "3.1.32",
+    "Microsoft.Extensions.Logging": "3.1.32",
+    "Microsoft.Extensions.Logging.Abstractions": "3.1.32",
+    "Microsoft.Extensions.Options": "3.1.32",
+    "Microsoft.Extensions.Primitives": "3.1.32",
+    "Microsoft.jQuery.Unobtrusive.Validation": "4.0.0",
+    "Microsoft.Web.Infrastructure": "2.0.1",
+    "Modernizr": "2.6.2",
+    "NETStandard.Library": "2.0.3",
+    "Newtonsoft.Json": "13.0.3",
+    "System.Buffers": "4.5.1",
+    "System.Collections.Immutable": "1.7.1",
+    "System.ComponentModel.Annotations": "4.7.0",
+    "System.ClientModel": "1.0.0",
+    "System.Diagnostics.DiagnosticSource": "6.0.1",
+    "System.IO.FileSystem.AccessControl": "5.0.0",
+    "System.IO.Hashing": "6.0.0",
+    "System.Memory": "4.5.4",
+    "System.Memory.Data": "1.0.2",
+    "System.Numerics.Vectors": "4.5.0",
+    "System.Runtime.CompilerServices.Unsafe": "6.0.0",
+    "System.Security.AccessControl": "5.0.0",
+    "System.Security.Cryptography.ProtectedData": "4.7.0",
+    "System.Security.Principal.Windows": "5.0.0",
+    "System.Text.Encodings.Web": "4.7.2",
+    "System.Text.Json": "4.7.2",
+    "System.Threading.Tasks.Extensions": "4.5.4",
+    "System.ValueTuple": "4.5.0",
+    "WebGrease": "1.5.2"
+  },
+  "projectTarget": "v4.8",
+  "snapshotUnchangedFilesVerified": 1795
+}

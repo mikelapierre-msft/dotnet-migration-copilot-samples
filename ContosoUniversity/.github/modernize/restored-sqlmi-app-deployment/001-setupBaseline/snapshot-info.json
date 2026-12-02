@@ -1,0 +1,12 @@
+{
+  "task": "001-setupBaseline",
+  "capturedAt": "2026-12-02T02:10:14.4220773Z",
+  "workspace": "C:\\Users\\milapier\\source\\repos\\catalyst-demo\\work\\contoso\\ContosoUniversity",
+  "snapshot": "C:\\Users\\milapier\\AppData\\Local\\Temp\\cu-001-baseline-20261201T210936825\\frozen-source",
+  "fileCount": 1795,
+  "totalBytes": 355440668.0,
+  "manifestSha256": "020ddc72fd5a740ab864d550cb51673c2b85dbd23dc2b5b9e251824c485b6f90",
+  "commit": "15470df612a4aa2f8f49d325ea9ba0882653b887",
+  "branch": "modernize/dotnet-20261202020729",
+  "verification": "Each original SHA256 matched both post-copy original and frozen copy; frozen files read-only."
+}

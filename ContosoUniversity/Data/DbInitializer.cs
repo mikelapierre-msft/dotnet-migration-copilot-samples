@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using ContosoUniversity.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ContosoUniversity.Data
 {
@@ -8,6 +9,11 @@ namespace ContosoUniversity.Data
     {
         public static void Initialize(SchoolContext context)
         {
+            // A caller can bypass Application_Start or supply a different context.
+            if (!DatabaseStartupPolicy.CanInitialize() || context == null ||
+                !DatabaseStartupPolicy.IsLocalDatabase(context.Database.GetDbConnection().ConnectionString))
+                return;
+
             // Ensure the database is created
             context.Database.EnsureCreated();
 

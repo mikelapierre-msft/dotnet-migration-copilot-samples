@@ -2,13 +2,34 @@ using System;
 using System.Linq;
 using ContosoUniversity.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Data.Common;
+using System.Threading.Tasks;
 
 namespace ContosoUniversity.Data
 {
     public class SchoolContext : DbContext
     {
-        public SchoolContext(DbContextOptions<SchoolContext> options) : base(options)
+        private readonly DbConnection ownedConnection;
+
+        public SchoolContext(DbContextOptions<SchoolContext> options) : this(options, null)
         {
+        }
+
+        public SchoolContext(DbContextOptions<SchoolContext> options, DbConnection ownedConnection) : base(options)
+        {
+            this.ownedConnection = ownedConnection;
+        }
+
+        public override void Dispose()
+        {
+            try { base.Dispose(); }
+            finally { ownedConnection?.Dispose(); }
+        }
+
+        public override async ValueTask DisposeAsync()
+        {
+            try { await base.DisposeAsync().ConfigureAwait(false); }
+            finally { ownedConnection?.Dispose(); }
         }
 
         public DbSet<Course> Courses { get; set; }

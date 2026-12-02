@@ -1,0 +1,256 @@
+{
+  "taskId": "002-transform-verify-existing-target-and-private-route",
+  "observationCutoffUtc": "2026-12-02T03:19:37.6896550Z",
+  "branchSuppliedByCaller": "modernize/dotnet-20261202031129",
+  "result": "blocked",
+  "scope": {
+    "subscriptionId": "cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2",
+    "tenantId": "3151c0d6-687a-4590-a989-ca0889354841",
+    "resourceGroup": "rg-catalyst-demo-mod"
+  },
+  "authentication": {
+    "profile": "normal currently connected Azure CLI profile",
+    "firstCommand": "az account show --subscription cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2 --query {subscriptionId:id,tenantId:tenantId,state:state}",
+    "liveVerification": "GET https://management.azure.com/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2?api-version=2022-12-01",
+    "liveArmRequestSucceeded": true,
+    "subscriptionState": "Enabled",
+    "allScopedCommandsUsedExplicitSubscription": true,
+    "azureConfigDirectorySetCreatedOrRequested": false,
+    "loginLogoutAccountSetOrPersistentDefaultsChanged": false,
+    "tokenCredentialOrCacheInspection": false,
+    "permissionDenialObserved": false
+  },
+  "deployment": {
+    "source": "az deployment group show: exact contoso-infra deployment, allowlisted outputs only",
+    "name": "contoso-infra",
+    "provisioningState": "Succeeded",
+    "deploymentTimestamp": "2026-12-01T02:35:31.893814+00:00",
+    "nestedFallbackUsed": false,
+    "appId": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Web/sites/app-live-c4rhbhclrcezu",
+    "appUrl": "https://app-live-c4rhbhclrcezu.azurewebsites.net",
+    "containerId": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Storage/storageAccounts/stlivec4rhbhclrcezu/blobServices/default/containers/teaching-materials-live-c4rhbhclrcezu",
+    "queueId": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.ServiceBus/namespaces/sb-live-c4rhbhclrcezu/queues/notifications-live-c4rhbhclrcezu",
+    "bannerScope": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.KeyVault/vaults/kv-live-c4rhbhclrcezu/secrets/DemoBanner"
+  },
+  "app": {
+    "sources": [
+      "Exact site ARM GET, api-version=2023-12-01",
+      "az webapp show/config show/vnet-integration list on exact site",
+      "Allowlisted appsettings projection; DefaultConnection connection-string entry selected and parsed only in memory",
+      "Existing SCM non-starting allowlisted environment/Framework diagnostic"
+    ],
+    "name": "app-live-c4rhbhclrcezu",
+    "rootSiteNotSlot": true,
+    "defaultHostName": "app-live-c4rhbhclrcezu.azurewebsites.net",
+    "stateAtDiscovery": "Running",
+    "stateAtCutoff": "Running",
+    "stateChangedByThisTask": false,
+    "enabled": true,
+    "kind": "app",
+    "reserved": false,
+    "platform": "Windows",
+    "armNetFrameworkVersion": "v4.0",
+    "installedFrameworkReleaseFromScm": 533509,
+    "installedFrameworkVersionFromScm": "4.8.09221",
+    "deployedApplicationTargetFrameworkInspected": false,
+    "use32BitWorkerProcess": true,
+    "alwaysOn": false,
+    "serverFarmName": "asp-live-c4rhbhclrcezu",
+    "identity": {
+      "type": "SystemAssigned",
+      "principalId": "e7d75519-d154-4da3-b379-f7e5ea24758b",
+      "tenantId": "3151c0d6-687a-4590-a989-ca0889354841"
+    },
+    "defaultConnectionEntryPresent": false,
+    "databaseInitializationEnabledAppSettingPresent": false,
+    "featureSettingsMatchRootDeployment": true,
+    "featureSettings": {
+      "StorageServiceUri": "https://stlivec4rhbhclrcezu.blob.core.windows.net/",
+      "StorageContainerName": "teaching-materials-live-c4rhbhclrcezu",
+      "ServiceBusFullyQualifiedNamespace": "sb-live-c4rhbhclrcezu.servicebus.windows.net",
+      "ServiceBusQueueName": "notifications-live-c4rhbhclrcezu",
+      "KeyVaultUri": "https://kv-live-c4rhbhclrcezu.vault.azure.net/",
+      "DemoBannerSecretName": "DemoBanner",
+      "DemoStage": "live",
+      "AzureCredentialMode": "ManagedIdentity"
+    },
+    "featureSettingSlotFlags": "All eight observed false",
+    "networkAppSettingOverrides": "WEBSITE_VNET_ROUTE_ALL, WEBSITE_DNS_SERVER and WEBSITE_DNS_ALT_SERVER absent from the allowlisted appsettings result",
+    "mainApplicationRequestOrStartIssued": false
+  },
+  "managedInstance": {
+    "source": "Exact MI ARM GET, api-version=2023-08-01; matches root output",
+    "id": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Sql/managedInstances/sqlmi-live-c4rhbhclrcezu",
+    "name": "sqlmi-live-c4rhbhclrcezu",
+    "location": "westus3",
+    "state": "Ready",
+    "provisioningState": "Succeeded",
+    "fqdn": "sqlmi-live-c4rhbhclrcezu.7b66cc21e3ab.database.windows.net",
+    "port": 1433,
+    "publicDataEndpointEnabled": false,
+    "proxyOverride": "Proxy",
+    "minimalTlsVersion": "1.2",
+    "privateEndpointConnections": [],
+    "endpointMode": "VNet-local, not a separately created Private Link endpoint",
+    "entraAdministrator": {
+      "administratorType": "ActiveDirectory",
+      "principalType": "Group",
+      "objectId": "2a0d1bfe-daa9-47db-bd1e-e369480c6a98",
+      "tenantId": "3151c0d6-687a-4590-a989-ca0889354841",
+      "azureADOnlyAuthentication": true,
+      "usableExistingAdministratorSessionVerified": false
+    }
+  },
+  "restoredDatabase": {
+    "name": "ContosoUniversity",
+    "id": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Sql/managedInstances/sqlmi-live-c4rhbhclrcezu/databases/ContosoUniversity",
+    "status": "Online",
+    "creationDate": "2026-12-02T01:30:04.21Z",
+    "selectionBasis": "The exact MI databases collection returned only ContosoUniversity; the exact database restoreDetails/Default GET independently reports Completed/100 percent. Not selected by array position or the source LocalDB catalog.",
+    "restoreEvidenceSource": "GET .../managedInstances/sqlmi-live-c4rhbhclrcezu/databases/ContosoUniversity/restoreDetails/Default?api-version=2023-08-01",
+    "restoreStatus": "Completed",
+    "restorePercentCompleted": 100,
+    "numberOfFilesDetected": 1,
+    "lastRestoredFileTime": "2026-12-02T01:30:08.9410068Z",
+    "restoreSourceDatabaseId": null,
+    "sqlLoginOrDataInspectionPerformed": false,
+    "applicationEffectiveConnectionToThisDatabaseVerified": false
+  },
+  "privateNetwork": {
+    "sources": [
+      "Exact root-output VNet GET including subnet metadata",
+      "Exact MI/app/jumpbox subnet NSG GETs and MI route-table GET",
+      "Exact jumpbox NIC effective route-table and effective NSG read operations"
+    ],
+    "vnetName": "vnet-live-c4rhbhclrcezu",
+    "vnetAddressSpace": "10.42.0.0/16",
+    "customVnetDnsServers": [],
+    "appSubnet": {
+      "name": "snet-app-live-c4rhbhclrcezu",
+      "prefix": "10.42.1.0/26",
+      "delegation": "Microsoft.Web/serverFarms",
+      "serviceAssociationPlanName": "asp-live-c4rhbhclrcezu",
+      "nsgName": "vnet-live-c4rhbhclrcezu-snet-app-live-c4rhbhclrcezu-nsg-westus3",
+      "customNsgRules": [],
+      "routeTableId": null,
+      "siteRegionalIntegrationMatches": true,
+      "vnetRouteAllEnabled": false
+    },
+    "miSubnet": {
+      "name": "snet-mi-live-c4rhbhclrcezu",
+      "prefix": "10.42.0.0/26",
+      "delegation": "Microsoft.Sql/managedInstances",
+      "nsgName": "nsg-mi-live-c4rhbhclrcezu",
+      "routeTableName": "rt-mi-live-c4rhbhclrcezu",
+      "tdsAppRule": "allow-app-tds: inbound Allow Tcp, priority 1000, 10.42.1.0/26 to 10.42.0.0/26:1433",
+      "existingAdminTdsRule": "allow-ssms: inbound Allow *, priority 1001, VirtualNetwork to VirtualNetwork:1433",
+      "denyOtherInboundPriority": 4096,
+      "platformDnsRules": "Outbound TCP/UDP 53 to 168.63.129.16, priorities 1020/1021",
+      "localRoute": "10.42.0.0/26 -> VnetLocal, Microsoft.Sql-managedInstances_UseOnly_subnet-10-42-0-0-26-to-vnetlocal",
+      "disableBgpRoutePropagation": false
+    }
+  },
+  "appContextDiagnostic": {
+    "scmHost": "app-live-c4rhbhclrcezu.scm.azurewebsites.net",
+    "controlPlaneScmBinding": "Exact site enabledHostNames includes this hostname; hostNameSslStates hostType=Repository",
+    "executionFacility": "Existing SCM /api/command; noninteractive PowerShell in D:\\home, no persisted script, no wwwroot execution or main-site request",
+    "contextAssertionsBeforeProbe": {
+      "siteName": "app-live-c4rhbhclrcezu",
+      "resourceGroup": "rg-catalyst-demo-mod",
+      "hostName": "app-live-c4rhbhclrcezu.azurewebsites.net",
+      "slotName": null,
+      "privateIntegrationIP": "10.42.1.62"
+    },
+    "networkEquivalenceEvidence": "Same root-site SCM hostname and system-assigned identity binding in ARM; SCM environment matches exact site/RG/hostname and IP in the site's integrated app subnet. Context was reasserted in the probe. No SQL-identity token test was performed.",
+    "observedAtUtc": "2026-12-02T03:18:58.2025294Z",
+    "fqdn": "sqlmi-live-c4rhbhclrcezu.7b66cc21e3ab.database.windows.net",
+    "dnsTimeoutMs": 5000,
+    "resolvedAddresses": [
+      "10.42.0.9"
+    ],
+    "allResolvedInSelectedMiSubnet": true,
+    "tcpPolicy": "At most four addresses; only IPv4 addresses within selected 10.42.0.0/26 allowed; connect then close, no TDS/login/query bytes",
+    "tcpTimeoutMs": 5000,
+    "tcpResults": [
+      {
+        "address": "10.42.0.9",
+        "port": 1433,
+        "connected": true,
+        "elapsedMs": 35,
+        "error": null
+      }
+    ],
+    "exitCode": 0,
+    "error": "",
+    "workstationDnsOrTcpUsedAsProof": false
+  },
+  "existingPrivateRunner": {
+    "discoveryChain": "Selected VNet snet-jumpbox.ipConfigurations -> exact NIC -> virtualMachine.id; selected AzureBastionSubnet references -> exact Bastion. No RG/tenant/VM scan or inferred VM name.",
+    "vmName": "vm-jump-sqlmi",
+    "vmId": "/subscriptions/cbc6ae87-6c2e-47ce-8809-5c90c22f0ff2/resourceGroups/rg-catalyst-demo-mod/providers/Microsoft.Compute/virtualMachines/vm-jump-sqlmi",
+    "provisioningState": "Succeeded",
+    "powerState": "PowerState/running",
+    "osName": "Windows Server 2022 Datacenter Azure Edition",
+    "osVersion": "10.0.20348.5773",
+    "vmAgentReady": true,
+    "vmManagedIdentityType": null,
+    "nicName": "nic-vm-jump-sqlmi-westus3-01",
+    "privateIPAddress": "10.42.2.68",
+    "publicIPAddressId": null,
+    "subnetName": "snet-jumpbox",
+    "subnetPrefix": "10.42.2.64/27",
+    "nicCustomDnsServers": [],
+    "nicAppliedDnsServers": [],
+    "subnetRouteTableId": null,
+    "effectiveRouteToMiNetwork": {
+      "addressPrefix": "10.42.0.0/16",
+      "nextHopType": "VnetLocal",
+      "state": "Active",
+      "source": "Default"
+    },
+    "effectiveNsgName": "nsg-snet-jumpbox-westus3-01",
+    "nicNsgId": null,
+    "effectiveNsgOutbound": "AllowVnetOutBound, priority 65000, all protocols/ports; no higher-priority custom outbound rule",
+    "bastionName": "bas-jump-sqlmi-westus3-01",
+    "bastionProvisioningState": "Succeeded",
+    "bastionSku": "Standard",
+    "bastionEnableTunneling": true,
+    "guestCommandLoginOrTunnelOpened": false,
+    "guestOriginDnsTcpObserved": false,
+    "usableExistingEntraSqlAdminSessionVerified": false,
+    "availabilityConclusion": "Existing running private runner and configured/effective network path located; authorized guest/admin execution and guest-origin DNS/TCP are not established by ARM metadata."
+  },
+  "remainingBlockers": [
+    {
+      "gate": "Existing authorized administrator runner/private route",
+      "observed": "vm-jump-sqlmi exists and runs at 10.42.2.68 with ready agent, existing Bastion, active VNet-local effective route and applicable TCP1433 NSG allowances. MI Entra administrator is an existing group.",
+      "unknown": "DNS/TCP1433 observed from that guest and an available authorized Entra SQL-admin session on that runner.",
+      "missingPrerequisite": "Established access to an existing authorized administrator guest/session on the discovered vm-jump-sqlmi for separate bounded DNS/TCP validation. No such session/invocation was established from the approved artifacts or read-only ARM metadata; no VM guest action, login or tunnel was attempted in this no-mutation preflight.",
+      "permissionDenialClaimed": false
+    }
+  ],
+  "laterTaskObservationsNotAdditionalTask002Failures": [
+    "Existing app is Running, not stopped. Its state was not modified; later target-affecting settings/grants/startup remain subject to the approved stopped-app interlock.",
+    "DefaultConnection connection-string entry and DatabaseInitializationEnabled app setting are absent. Effective deployed file connection/startup policy and live SQL identity access were not inspected or tested.",
+    "Windows/net4 hosting and installed Framework release/version observed; no deployed artifact/framework provenance or build claim.",
+    "Completed restore/Online status is control-plane evidence, not data integrity, schema, SQL authentication or application readiness."
+  ],
+  "boundaries": {
+    "onlyTask002Executed": true,
+    "task001BaselineRerunOrChanged": false,
+    "tasks003Through007Executed": false,
+    "cloudConfigurationResourceNetworkOrAppStateMutation": false,
+    "sqlQueriesOrLogins": false,
+    "mainSiteHttpRequests": false,
+    "publishingCredentialOrExplicitAccessTokenFetch": false,
+    "connectionStringsOrSettingsDumped": false,
+    "secretValuesRead": false,
+    "packageRestoreBuildAssessmentOrInfrastructureReapply": false,
+    "versionControlOperations": false
+  },
+  "operationalNotes": [
+    "One Windows az.cmd parsing failure for the field-names-only keys(@) query was corrected using in-memory JSON property-name selection; it was not an authentication/permission denial.",
+    "The first SCM context diagnostic exited 0 with PowerShell module-preparation progress on its error stream; the DNS/TCP diagnostic exited 0 with an empty error stream.",
+    "The former isolated-directory prerequisite is superseded by the latest explicit current-profile override, not carried forward."
+  ]
+}

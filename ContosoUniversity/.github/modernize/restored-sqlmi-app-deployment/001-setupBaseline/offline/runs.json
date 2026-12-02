@@ -1,0 +1,46 @@
+[
+  {
+    "id": "notification",
+    "sourceSha256": "f1de5a32b7c53993eb923850c26e45a2f9478c096d1fcb70a199c0ea5a2a52cd",
+    "endedAt": "2026-12-02T02:18:03.4845738Z",
+    "source": "Validation\\Task002\\Run-Checks.ps1",
+    "exitCode": 0,
+    "startedAt": "2026-12-02T02:18:01.3404186Z",
+    "summaries": []
+  },
+  {
+    "id": "regressions",
+    "sourceSha256": "01ff14fe8ff98985bf1554a2e30ee586284364c6062af2465edc7d3d422ac145",
+    "endedAt": "2026-12-02T02:18:08.8244579Z",
+    "source": "Validation\\Task002\\Run-Regressions.ps1",
+    "exitCode": 0,
+    "startedAt": "2026-12-02T02:18:03.5282939Z",
+    "summaries": [
+      "PASS Save error does not leak exception",
+      "PASS Upload exception hidden",
+      "SUMMARY checks=178 passed=178 failed=0",
+      "SUMMARY checks=11 passed=11 failed=0 signatures=596",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols.OpenIdConnect 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Protocols 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Tokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> System.IdentityModel.Tokens.Jwt 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.JsonWebTokens 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.Data.SqlClient -> Microsoft.IdentityModel.Logging 6.8.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.Relational -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "UNRESOLVED Microsoft.EntityFrameworkCore.SqlServer -> Microsoft.Bcl.HashCode 1.0.0.0 FileNotFoundException",
+      "SUMMARY checks=73 passed=73 failed=0 assemblyEdges=385 resolved=376 unresolved=9"
+    ]
+  },
+  {
+    "id": "banner",
+    "sourceSha256": "061ba575766e9b139d5c6b1bbf606cfe6abb0db363d153bf98b6740d8d7ecb61",
+    "endedAt": "2026-12-02T02:18:19.5218422Z",
+    "source": "Validation\\Task003\\Run-Checks.ps1",
+    "exitCode": 0,
+    "startedAt": "2026-12-02T02:18:08.8901455Z",
+    "summaries": [
+      "SUMMARY DemoBanner checks=512 passed=512 failed=0"
+    ]
+  }
+]

@@ -3,9 +3,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
-using Microsoft.EntityFrameworkCore;
 using ContosoUniversity.Data;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace ContosoUniversity
 {
@@ -18,17 +16,15 @@ namespace ContosoUniversity
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             
-            // Initialize database with EF Core
-            InitializeDatabase();
+            // Azure/MI and missing/malformed policy return before connection resolution.
+            if (DatabaseStartupPolicy.CanInitialize())
+                InitializeDatabase();
         }
 
         private void InitializeDatabase()
         {
-            var connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-            var optionsBuilder = new DbContextOptionsBuilder<SchoolContext>();
-            optionsBuilder.UseSqlServer(connectionString);
-            
-            using (var context = new SchoolContext(optionsBuilder.Options))
+            if (!DatabaseStartupPolicy.CanInitialize()) return;
+            using (var context = SchoolContextFactory.Create())
             {
                 DbInitializer.Initialize(context);
             }

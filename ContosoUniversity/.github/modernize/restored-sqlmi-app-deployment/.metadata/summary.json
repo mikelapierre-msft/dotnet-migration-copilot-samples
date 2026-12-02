@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "taskSummaries": [
+    {
+      "id": "001-setupBaseline",
+      "type": "setupBaseline",
+      "goalStatus": {
+        "totalTestCases": 42,
+        "passed": 8,
+        "failed": 22,
+        "allCasesPassed": false,
+        "testCasesFile": "Validation/test-cases/test-cases.md"
+      },
+      "risks": [
+        "22 original-source startup/direct-entry safety cases are expected-red; no safe live startup is established.",
+        "Nine SQL/EF assembly gaps reproduced; inherited SqlClient GHSA-98g6-xh36-x2p7 and unavailable CVE audit remain unremediated.",
+        "12 future real cases remain blocked/not run: live target/private identity runner and exclusive existing-queue isolation are unverified."
+      ],
+      "followUps": [
+        "Preserve the temporary snapshot and frozen bundle hashes; do not rebaseline expected-red cases or overwrite historical receipts.",
+        "Only on separate authorization, execute task 002 prerequisites; task 003 must turn the same 22 safety cases green without provider/config drift.",
+        "Before task 007, prove same-site identity/private route and exclusive existing queue; otherwise block checks before send without consuming messages."
+      ]
+    },
+    {
+      "id": "002-transform-verify-existing-target-and-private-route",
+      "type": "transform",
+      "status": "pending",
+      "taskSummary": "BLOCKED on fresh 2026-12-02T13:20:42Z read-only evidence: existing administrator VM vm-jump-sqlmi is deallocated; effective-network reads fail with NIC-not-attached-to-running-VM codes. All seven frozen Validation/test-cases bundle files are also absent, despite retained task001 success metadata. Exact current root app/MI/restored ContosoUniversity/identity/stage bindings verified; same-site SCM private DNS/TCP1433 succeeded in 28ms. ARM collection 8 Succeeded/0 active. Original snapshot 1795/1795 and 62 critical hashes match; actual production code and old receipts preserved without suite reruns. No obsolete profile/worktree/tracker gate, main-app request/start, SQL, cloud mutation or later task.",
+      "evidenceFile": "002-transform-verify-existing-target-and-private-route/20261202T132042Z-readonly-preflight.json",
+      "summaryFile": "002-transform-verify-existing-target-and-private-route/summary.md",
+      "risks": [
+        "Current administrator runner is PowerState/deallocated, not the historical running state. Exact effective-route/NSG reads fail with NicMustBeAttachedToRunningVmToGetEffectiveRoutes / NicMustBeAttachedToRunningVmToGetEffectiveSecurityGroups; guest route/admin session unavailable to this preflight. No auth denial claimed.",
+        "Seven frozen baseline specification/fixture files under Validation/test-cases are missing. Retained snapshot, original source/provider/receipt hashes and result logs verify, but task001 success alone does not establish reusable frozen specifications.",
+        "App remains Running and no DefaultConnection connection-string or DatabaseInitializationEnabled app-setting entry was observed; no main-site request, app-state/configuration change or SQL authentication occurred.",
+        "Observed restore completion and app-context TCP success are not application readiness, SQL authentication or data-integrity verification."
+      ],
+      "followUps": [
+        "Remaining task002 gate: an already available authorized private administrator execution session and separately observed DNS/TCP; no permission here to start/replace/provision the deallocated runner.",
+        "Before task003 recover the exact seven frozen artifacts and verify frozen-bundle-manifest.json hashes; do not regenerate expectations or rerun/rebaseline suites.",
+        "Do not reinstate the superseded isolated-directory requirement or request discoverable generated resource/catalog names.",
+        "Tasks 003-007 were not executed; task-001 baseline and prior receipts remain unchanged."
+      ]
+    },
+    {
+      "id": "003-transform-safe-startup-and-existing-provider-auth",
+      "type": "transform",
+      "status": "failed",
+      "taskSummary": "BLOCKED: task003 startup/auth implementation builds (Windows MSBuild Release 0 warnings/errors), but actual EF direct-entry probe cannot load Microsoft.Bcl.HashCode1.0.0.0. This reproduces the retained EF unresolved edges; pinned1.1.1 package exists, original csproj omits reference/copy. No dependency repair or provider upgrade. Exact frozen assertions24/25 (one necessary shared-target local config read disclosed); safety-intent25/25; focused actual-provider97/98; Blob178/178, notifications311/311, DemoBanner512/512. Original red evidence reused, original seven-fixture temp bundle located and all hashes match. No SQL/cloud/start/deploy or later tasks; app state unchanged from task002.",
+      "summaryFile": "003-transform-safe-startup-and-existing-provider-auth/summary.md",
+      "risks": [
+        "Actual changed-path EF runtime load blocker, not waived by successful compilation or startup stubs.",
+        "Unrelaxed frozen TC-CU-014 remains failed because rejecting a non-Azure shared target requires one config read; zero database actions verified.",
+        "CVE lookup unavailable; inherited SqlClient advisory and nine SQL/EF resolution gaps retained. No clean-scan or live SQL identity/permissions claim."
+      ],
+      "followUps": [
+        "Task003 is not successful. Preserve exact original snapshot, recovered temp bundle and raw logs; no rebaseline.",
+        "Resolve the explicit runtime-reference blocker within separately authorized scope, without provider/package/binding upgrades.",
+        "Do not execute tasks004-007, change cloud state or infer missing app SQL permissions from the deallocated administrator runner."
+      ]
+    }
+  ]
+}

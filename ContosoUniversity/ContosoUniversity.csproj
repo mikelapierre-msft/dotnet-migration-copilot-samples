@@ -315,6 +315,8 @@
     <Compile Include="Data\SchoolContext.cs" />
     <Compile Include="Data\DbInitializer.cs" />
     <Compile Include="Data\SchoolContextFactory.cs" />
+    <Compile Include="Data\DatabaseStartupPolicy.cs" />
+    <Compile Include="Data\SchoolSqlConnection.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

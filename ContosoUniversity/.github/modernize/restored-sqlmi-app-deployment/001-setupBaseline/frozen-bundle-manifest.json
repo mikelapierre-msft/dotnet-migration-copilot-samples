@@ -1,0 +1,37 @@
+[
+  {
+    "path": "infra-decision-table.md",
+    "bytes": 2992,
+    "sha256": "34c0cb0dda192d4ed03bff1c34fa10dd82ff3c51b04e05ee4fb3c599e292ccd8"
+  },
+  {
+    "path": "test-cases.md",
+    "bytes": 57994,
+    "sha256": "7a1da0a3c02a86028c866ca77985cd6754d762992ddcc1c56c3144d708b375aa"
+  },
+  {
+    "path": "testdata/configuration/fixture-policy.json",
+    "bytes": 1950,
+    "sha256": "055cc9836a4a9c4e712ceaa7e219569de73cf18df28678bbbefe87051d1d4501"
+  },
+  {
+    "path": "testdata/configuration/startup-matrix.json",
+    "bytes": 14248,
+    "sha256": "46a88d786eafdc0a3947f88066000e8ccb1a506cd0216bdf173c59b76e6d5ac9"
+  },
+  {
+    "path": "testdata/expectations/page-structures.json",
+    "bytes": 5963,
+    "sha256": "04eedfb7b579ecae6caa4e0fca57c8273684be8d3233341b0c3c91c9f0844f64"
+  },
+  {
+    "path": "testdata/inputs/notification.json",
+    "bytes": 286,
+    "sha256": "c4ad726eeed1d7fe3a26785c25c2d816182ccb3a1a7a4f171b11f60129466ed5"
+  },
+  {
+    "path": "testdata/inputs/owned-fixture.png",
+    "bytes": 69,
+    "sha256": "fdf040aaee9270aef6cf03752d51615cf6025c72081820fe0945f0c9c9cbdd9c"
+  }
+]
