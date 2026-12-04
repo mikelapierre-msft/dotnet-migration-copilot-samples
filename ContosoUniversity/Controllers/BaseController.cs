@@ -27,7 +27,7 @@ namespace ContosoUniversity.Controllers
         {
             try
             {
-                var userName = "System"; // No authentication, use System as default user
+                var userName = AppUserIdentity.DisplayName(User);
                 using (var budget = new CancellationTokenSource(TimeSpan.FromSeconds(8)))
                     await notificationService.SendNotificationAsync(entityType, entityId, entityDisplayName, operation, userName, budget.Token);
             }

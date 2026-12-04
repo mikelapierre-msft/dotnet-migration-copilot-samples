@@ -14,7 +14,7 @@ $runtime=([xml][IO.File]::ReadAllText("$root\Web.config")).configuration.runtime
 [IO.File]::WriteAllText("$sandbox\NotificationChecks.exe.config",("<configuration>"+$runtime+"</configuration>"))
 $compiler='C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\Roslyn\csc.exe'
 $sources=@("$PSScriptRoot\NotificationChecks.cs","$root\Services\NotificationService.cs","$root\Services\ServiceBusNotificationTransport.cs",
-    "$root\Services\AzureClientConfiguration.cs","$root\Services\TeachingMaterialReference.cs","$root\Models\Notification.cs",
+    "$root\Services\AzureClientConfiguration.cs","$root\Services\TeachingMaterialReference.cs","$root\Services\AppUserIdentity.cs","$root\Services\AppAuthorizeAttribute.cs","$root\Models\Notification.cs",
     "$root\Controllers\BaseController.cs","$root\Controllers\NotificationsController.cs")
 $compile=@(& $compiler /nologo /target:exe /define:TRACE /langversion:latest "/out:$sandbox\NotificationChecks.exe" /r:System.Configuration.dll /r:System.ComponentModel.DataAnnotations.dll /r:System.Web.dll /r:System.Web.Extensions.dll /r:System.Web.Abstractions.dll /r:System.Web.Routing.dll /r:System.Xml.Linq.dll /r:System.Net.Http.dll @references @sources 2>&1)
 $exit=$LASTEXITCODE

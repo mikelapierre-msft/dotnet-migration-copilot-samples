@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "branch": "modernize/dotnet-20261202151712",
+  "sourceHead": "7a4bfce",
+  "sourceChangesUncommitted": true,
+  "runtime": ".NET Framework 4.8 / ASP.NET MVC 5 / Windows App Service",
+  "localValidation": {
+    "releaseBuildAndPublish": "passed",
+    "publishedRazorCompilation": "passed",
+    "authenticationChecks": { "passed": 12, "failed": 0 },
+    "notificationBrowserTests": { "passed": 5, "failed": 0 },
+    "existingNotificationChecks": { "passed": 311, "failed": 0 },
+    "hosts": ["Windows PowerShell 5.1", "PowerShell 7"],
+    "infrastructure": "PowerShell parser, Bicep build/lint, and offline Validate/WhatIf passed",
+    "knownWarnings": ["Existing notification harness CS1701/CS1702 binding assumptions"],
+    "packageRestoreRequired": false
+  },
+  "platform": {
+    "app": "app-live-c4rhbhclrcezu",
+    "clientId": "a1d877c4-e18f-41db-9c76-60df1735ee4f",
+    "audience": "AzureADMyOrg",
+    "userAssignmentRequired": false,
+    "currentCliUserAssignedAdmin": true,
+    "signInIdentity": "id-auth-6wi4g3gi2k5c2",
+    "federatedTokenExchange": "passed",
+    "clientSecrets": 0,
+    "certificates": 0,
+    "backendSystemIdentityPreserved": true
+  },
+  "deployment": {
+    "id": "d2ff7ac3acaa485cb7b9b73f86ae4459",
+    "status": "Succeeded",
+    "artifactSha256": "C994D50637DDEC611C27DA2C724EE8E8F799D43269191B9E184E2AC509B4F4A7",
+    "expectedFiles": 124,
+    "matchedFiles": 124,
+    "initializationDisabled": true,
+    "backendAppSettingsAndConnectionStringsUnchangedDuringDeployment": true,
+    "finalAppState": "Running",
+    "anonymousBrowserRoutes": { "/": 302, "/Courses": 302 },
+    "anonymousNotificationEndpoint": 302,
+    "loginAuthorityTenantClientAndCallbackMatched": true,
+    "interactiveUserSignIn": "Not performed; requires the user's browser sign-in/MFA",
+    "liveAuthenticatedFormAndRoleTests": "Pending interactive sign-in"
+  },
+  "sqlSchemaOrApplicationDataWritesPerformed": false,
+  "gitStageCommitOrPushPerformed": false
+}

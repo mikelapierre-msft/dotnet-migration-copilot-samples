@@ -1,4 +1,8 @@
+using System.Security.Claims;
+using System.Web.Helpers;
 using System.Web.Mvc;
+using ContosoUniversity.Data;
+using ContosoUniversity.Services;
 
 namespace ContosoUniversity
 {
@@ -7,8 +11,9 @@ namespace ContosoUniversity
         public static void RegisterGlobalFilters(GlobalFilterCollection filters)
         {
             filters.Add(new HandleErrorAttribute());
-            // Remove the global authorization filter since we're implementing role-based authorization
-            // filters.Add(new AuthorizeAttribute()); // Require authentication for all controllers
+            filters.Add(new AppAuthorizeAttribute());
+            if (DatabaseStartupPolicy.IsAzureHost)
+                AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier;
         }
     }
 }

@@ -343,6 +343,8 @@
     <Compile Include="Services\ServiceBusNotificationTransport.cs" />
     <Compile Include="Services\AzureClientConfiguration.cs" />
     <Compile Include="Services\DemoBannerService.cs" />
+    <Compile Include="Services\AppUserIdentity.cs" />
+    <Compile Include="Services\AppAuthorizeAttribute.cs" />
     <Compile Include="Services\TeachingMaterialReference.cs" />
     <Compile Include="Services\BlobTeachingMaterialStore.cs" />
     <Compile Include="Services\TeachingMaterialWorkflow.cs" />

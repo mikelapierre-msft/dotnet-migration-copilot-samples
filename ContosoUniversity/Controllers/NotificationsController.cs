@@ -7,6 +7,7 @@ using ContosoUniversity.Models;
 
 namespace ContosoUniversity.Controllers
 {
+    [AppAuthorize(Roles = AppUserIdentity.AdminRole)]
     public class NotificationsController : BaseController
     {
         // GET: api/notifications - Get pending notifications for admin

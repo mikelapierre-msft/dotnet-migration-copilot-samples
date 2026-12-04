@@ -21,8 +21,16 @@
                     <li class="nav-item">@Html.ActionLink("Courses", "Index", "Courses", null, new { @class = "nav-link" })</li>
                     <li class="nav-item">@Html.ActionLink("Instructors", "Index", "Instructors", null, new { @class = "nav-link" })</li>
                     <li class="nav-item">@Html.ActionLink("Departments", "Index", "Departments", null, new { @class = "nav-link" })</li>
-                    <li class="nav-item">@Html.ActionLink("Notifications", "Index", "Notifications", null, new { @class = "nav-link", title = "Notification Dashboard" })</li>
+                    @if (User.IsInRole(ContosoUniversity.Services.AppUserIdentity.AdminRole))
+                    {
+                        <li class="nav-item">@Html.ActionLink("Notifications", "Index", "Notifications", null, new { @class = "nav-link", title = "Notification Dashboard" })</li>
+                    }
                 </ul>
+                @if (Request.IsAuthenticated)
+                {
+                    <span class="navbar-text">@ContosoUniversity.Services.AppUserIdentity.DisplayName(User)</span>
+                    <a class="nav-link" href="/.auth/logout">Sign out</a>
+                }
             </div>
         </div>
     </nav>
@@ -40,7 +48,10 @@
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
-    <script src="~/Scripts/notifications.js"></script>
+    @if (User.IsInRole(ContosoUniversity.Services.AppUserIdentity.AdminRole))
+    {
+        <script src="~/Scripts/notifications.js"></script>
+    }
     @RenderSection("scripts", required: false)
 </body>
 </html>

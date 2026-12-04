@@ -5,6 +5,8 @@
     var NotificationSystem = {
         container: null,
         notificationCount: 0,
+        pollTimer: null,
+        signInNoticeShown: false,
         checkInterval: 5000, // Check every 5 seconds
         maxNotifications: 5,
 
@@ -25,9 +27,31 @@
             this.checkForNotifications();
             
             // Then check every interval
-            setInterval(function() {
+            this.pollTimer = setInterval(function() {
                 self.checkForNotifications();
             }, this.checkInterval);
+        },
+
+        stopPolling: function() {
+            if (this.pollTimer !== null) {
+                clearInterval(this.pollTimer);
+                this.pollTimer = null;
+            }
+        },
+
+        showSignInNotice: function() {
+            if (this.signInNoticeShown) return;
+            this.signInNoticeShown = true;
+            var notice = document.createElement('div');
+            notice.className = 'alert alert-warning';
+            notice.setAttribute('role', 'alert');
+            notice.appendChild(document.createTextNode('Your session expired. '));
+            var link = document.createElement('a');
+            link.href = '/.auth/login/aad?post_login_redirect_uri=' +
+                encodeURIComponent(window.location.pathname + window.location.search);
+            link.textContent = 'Sign in again';
+            notice.appendChild(link);
+            this.container.appendChild(notice);
         },
 
         checkForNotifications: function() {
@@ -38,16 +62,26 @@
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                credentials: 'same-origin'
+                credentials: 'same-origin',
+                redirect: 'manual'
             })
             .then(function(response) {
+                if (response.status === 401 || response.type === 'opaqueredirect') {
+                    self.stopPolling();
+                    self.showSignInNotice();
+                    return null;
+                }
+                if (response.status === 403) {
+                    self.stopPolling();
+                    return null;
+                }
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
                 return response.json();
             })
             .then(function(data) {
-                if (data.success && data.notifications && data.notifications.length > 0) {
+                if (data && data.success && data.notifications && data.notifications.length > 0) {
                     data.notifications.forEach(function(notification) {
                         self.showNotification(notification);
                     });
@@ -77,11 +111,23 @@
             
             var timeAgo = this.getTimeAgo(new Date(notification.CreatedAt));
             
-            notificationEl.innerHTML = 
-                '<button class="notification-close" onclick="NotificationSystem.closeNotification(this)">&times;</button>' +
-                '<div class="notification-title">' + notification.Operation + ' - ' + notification.EntityType + '</div>' +
-                '<div class="notification-message">' + notification.Message + '</div>' +
-                '<div class="notification-time">By ' + notification.CreatedBy + ' • ' + timeAgo + '</div>';
+            var close = document.createElement('button');
+            close.className = 'notification-close';
+            close.type = 'button';
+            close.setAttribute('aria-label', 'Dismiss notification');
+            close.textContent = '\u00d7';
+            close.onclick = function() { self.closeNotification(close); };
+            notificationEl.appendChild(close);
+            [
+                ['notification-title', notification.Operation + ' - ' + notification.EntityType],
+                ['notification-message', notification.Message],
+                ['notification-time', 'By ' + notification.CreatedBy + ' \u2022 ' + timeAgo]
+            ].forEach(function(part) {
+                var element = document.createElement('div');
+                element.className = part[0];
+                element.textContent = part[1];
+                notificationEl.appendChild(element);
+            });
             
             // Add to container
             this.container.appendChild(notificationEl);
@@ -113,10 +159,10 @@
 
         limitNotifications: function() {
             var notifications = this.container.querySelectorAll('.notification');
-            while (notifications.length > this.maxNotifications) {
-                var oldest = notifications[0];
+            var excess = notifications.length - this.maxNotifications;
+            for (var i = 0; i < excess; i++) {
+                var oldest = notifications[i];
                 this.closeNotification(oldest.querySelector('.notification-close'));
-                notifications = this.container.querySelectorAll('.notification');
             }
         },
 

@@ -105,6 +105,7 @@ class Context : HttpContextBase
 {
     public readonly Response Output=new Response();
     public override HttpResponseBase Response => Output;
+    public override System.Security.Principal.IPrincipal User { get; set; }
 }
 class HelperController : BaseController
 {
